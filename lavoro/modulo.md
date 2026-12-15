@@ -52,7 +52,7 @@ Valori di `attivita`: i codici sono fissi, le etichette le può cambiare `copywr
 Riuscita, 200:
 
 ```json
-{ "ok": true, "conferma": true, "messaggio": "Richiesta ricevuta. Ti abbiamo mandato un'email di conferma." }
+{ "ok": true, "conferma": true, "messaggio": "Ti abbiamo mandato un'email di conferma." }
 ```
 
 `conferma: false` significa che **la richiesta ci è arrivata** ma non è partita la conferma a chi scrive. Si mostra la riuscita, con il `messaggio` ricevuto.
@@ -80,7 +80,7 @@ Errore:
 | 415 | `formato_non_ammesso` | Content-Type diverso dai due ammessi |
 | 422 | `dati_non_validi` | Uno o più campi da correggere |
 | 422 | `non_accettata` | Campo trappola riempito |
-| 422 | `troppo_veloce` | Meno di 3 secondi; basta inviare di nuovo |
+| 422 | `troppo_veloce` | Campi giusti ma inviati in meno di 3 secondi; basta inviare di nuovo. Se ci sono campi da correggere, vince `dati_non_validi` |
 | 429 | `troppi_invii` | Limite raggiunto; intestazione `Retry-After` in secondi |
 | 502 | `invio_fallito` | Il servizio email non ha accettato il messaggio per noi |
 | 503 | `servizio_non_configurato` | Mancano variabili d'ambiente |
@@ -93,13 +93,13 @@ Anche lo spam riceve un errore vero: se sbagliamo a giudicare, la persona lo sa 
 1. Mostrare la riuscita **solo** con stato 200 e `ok === true`.
 2. Con `dati_non_validi`: ogni messaggio sotto il suo campo (`aria-invalid`, `aria-describedby`) e focus sul primo campo sbagliato.
 3. Per ogni altro errore: mostrare `messaggio` e `contatto`, senza svuotare i campi.
-4. Se `fetch` fallisce, o la risposta non è JSON: «Non sappiamo se la richiesta è arrivata. Riprova o scrivici a …», con il contatto scritto nella pagina.
+4. Se `fetch` fallisce, o la risposta non è JSON: titolo «Invio non confermato» e testo «Non sappiamo se la richiesta è arrivata. Riprova o scrivici a …», con il contatto scritto nella pagina.
 5. Pulsante disattivato durante l'invio. Il server risponde entro circa 30 secondi: un eventuale limite nella pagina deve essere di almeno 35.
 6. Pagina statica `/richiesta-ricevuta/` (`noindex`) per l'invio senza JavaScript. Testo proposto: «Richiesta ricevuta. Ti mandiamo un'email di conferma: se non la trovi, la richiesta ci è arrivata lo stesso.»
 
 L'invio senza JavaScript funziona solo con `security: { checkOrigin: false }` in `astro.config.ts`: altrimenti Astro risponde 403 prima dell'endpoint, che l'origine la controlla già da sé.
 
-Senza JavaScript la pagina degli errori arriva dall'endpoint: i dati si ritrovano con il tasto Indietro del browser. Nessun dato personale finisce negli indirizzi.
+Senza JavaScript la pagina degli errori arriva dall'endpoint: i dati si ritrovano con il tasto Indietro del browser. Nessun dato personale finisce negli indirizzi. Un doppio clic, qui, può mandarci due email uguali: è accettato, la richiesta non si perde.
 
 ## Limiti di invio
 
