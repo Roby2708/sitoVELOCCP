@@ -22,6 +22,10 @@ Voci che aspettano una risposta. Finché mancano, nel sito resta `[DA DEFINIRE: 
 | 11 | Si possono importare i registri passati? | Non se ne parla |
 | 12 | Che cosa si può stampare o esportare per un'ispezione? | Solo ciò che si vede nell'anteprima |
 | 13 | Quanto durano avvio e formazione? | Si rimanda alla demo, senza tempi |
+| 14 | Il preventivo arriva dopo la demo, e la demo non impegna a comprare: è giusto? | Il sito dice così |
+| 15 | I dati del modulo servono solo a rispondere, senza pubblicità? | La bozza di privacy dice così |
+| 16 | Per quanto tempo si conservano le email di richiesta? C'è un DPO? | `[DA DEFINIRE]` nella privacy |
+| 17 | Dove si trova l'informativa sui cookie del programma? | `[DA DEFINIRE]` nella pagina cookie |
 
 ## Scelte da confermare
 

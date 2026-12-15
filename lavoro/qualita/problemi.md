@@ -10,7 +10,7 @@ Schermate in `schermate-problemi/`. Un problema si chiude solo dopo averlo ripro
 | 3 | Minore | frontend | Con Tab si esce dal menu aperto e il focus finisce nascosto dietro | Chiuso al secondo giro; resta il caso all'indietro, problema 6 |
 | 4 | Minore | frontend | Senza sfocatura, barra e menu lasciano leggere il testo sotto | Chiuso al secondo giro; aspetto da vedere su Safari e Firefox veri |
 | 5 | Minore | frontend | Il menu del telefono resta aperto passando alla larghezza da computer | Chiuso al secondo giro |
-| 6 | Minore | frontend | Maiusc+Tab a menu appena aperto porta il focus sul logo, coperto dal menu | Aperto |
+| 6 | Minore | frontend | Maiusc+Tab a menu appena aperto porta il focus sul logo, coperto dal menu | Chiuso: riprovato nei tre browser |
 
 ## Secondo giro, 15 dicembre 2026
 
@@ -35,6 +35,7 @@ Rifatte anche le altre prove: 58 test su 58, sette larghezze, console, tastiera,
 - **Ottenuto:** il menu resta aperto e il focus va sul logo, coperto dalla voce «Funzioni». Uguale nei tre browser.
 - **Causa:** all'apertura il focus resta sul pulsante «Apri il menu», fuori dal pannello, quindi la chiusura all'uscita non scatta.
 - **Nota:** il difetto c'era già al primo giro; allora avevo provato solo Tab in avanti.
+- **Riprova:** ora il focus entra nel menu all'apertura. La prova automatica fallisce sulla versione vecchia e passa su quella corretta, nei tre browser.
 - **Schermata:** `06-shift-tab-logo-coperto.png`
 
 ## 1. Testo al 200%: contenuti fuori dallo schermo

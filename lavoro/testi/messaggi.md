@@ -72,3 +72,7 @@ Da `lavoro/qualita/concorrenti.md`, da applicare dopo l'ok dell'utente.
 - Il consulente ha un blocco suo in home: più aziende, documenti, scadenze.
 - Vicino a ogni invito alla demo si dice che cosa succede dopo, senza promettere durata, tempi di risposta o prove gratuite.
 - Le domande frequenti rispondono su prezzo, dispositivi e «sostituisce il piano o il consulente?».
+
+## Dove stanno i testi definitivi
+
+Dal 15/12/2026 i testi del sito sono in `src/content/`: se differiscono da questo file o da `aperture.md`, valgono quelli.

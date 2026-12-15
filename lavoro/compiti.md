@@ -26,13 +26,13 @@ Lo aggiorna solo il coordinatore. Stati: da fare, in corso, fatto, bloccato. «F
 
 | # | Chi | Compito | Dipende da | Stato |
 |---|---|---|---|---|
-| 3.1 | copywriter | Navigazione, apertura, funzioni, come funziona | 2.2 | in corso |
-| 3.2 | copywriter | Per chi è, prezzi, domande frequenti, invito, piè di pagina | 2.2 | in corso |
-| 3.3 | copywriter | Modulo, errori, conferma, 404 | 1.7, 2.2 | in corso |
-| 3.4 | copywriter | Meta tag e testi alternativi | 3.1, 3.2 | in corso |
-| 3.5 | copywriter | Bozze di privacy e cookie | 1.7, 2.2 | in corso |
-| 3.6 | frontend | Funzioni e come funziona | 3.1 | da fare |
-| 3.7 | frontend | Per chi è, prezzi, domande, invito, piè di pagina | 3.2 | da fare |
+| 3.1 | copywriter | Navigazione, apertura, funzioni, come funziona | 2.2 | fatto, letto dal coordinatore |
+| 3.2 | copywriter | Per chi è, prezzi, domande frequenti, invito, piè di pagina | 2.2 | fatto, letto dal coordinatore |
+| 3.3 | copywriter | Modulo, errori, conferma, 404 | 1.7, 2.2 | fatto, letto dal coordinatore |
+| 3.4 | copywriter | Meta tag e testi alternativi | 3.1, 3.2 | fatto, letto dal coordinatore |
+| 3.5 | copywriter | Bozze di privacy e cookie | 1.7, 2.2 | fatto, letto dal coordinatore |
+| 3.6 | frontend | Funzioni e come funziona | 3.1 | in corso |
+| 3.7 | frontend | Per chi è, prezzi, domande, invito, piè di pagina | 3.2 | in corso |
 | 3.8 | frontend | Pagina demo, privacy, cookie, 404 | 3.3, 3.5 | in corso |
 | 3.9 | backend | Collegamento del modulo con `frontend` | 3.8 | da fare |
 | 3.10 | backend | Intestazioni, sitemap, robots, dati strutturati, guida | 3.4 | parte di backend fatta (61 test su 61), da inserire in pagina da frontend |

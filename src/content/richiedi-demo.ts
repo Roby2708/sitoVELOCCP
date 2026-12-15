@@ -1,0 +1,48 @@
+import type { RichiestaDemo } from '../server/campi.ts';
+
+type CampoVisibile = keyof RichiestaDemo;
+
+/** Le voci di «Tipo di attività» e gli errori dei singoli campi sono in src/server/campi.ts: non vanno riscritti qui. */
+export const richiediDemo = {
+  titolo: 'Richiedi una demo di veloCCP',
+  testo: "Raccontaci che attività hai. Ti scriviamo all'email che indichi per metterci d'accordo sulla demo.",
+  dopo: {
+    titolo: "Che cosa succede dopo l'invio",
+    passi: [
+      "Ricevi un'email che conferma l'arrivo della richiesta.",
+      "Ti scriviamo per metterci d'accordo sulla demo.",
+      'Vedi il programma, fai le tue domande e ricevi il preventivo.',
+    ],
+    nota: 'Chiedere la demo non ti impegna a comprare.',
+  },
+  modulo: {
+    obbligatori: 'Compila tutti i campi, tranne quelli segnati come facoltativi.',
+    facoltativo: 'facoltativo',
+    campi: {
+      nome: { etichetta: 'Nome' },
+      email: { etichetta: 'Email', aiuto: "La usiamo per rispondere a questa richiesta." },
+      telefono: { etichetta: 'Telefono', aiuto: 'Se preferisci una telefonata.' },
+      attivita: { etichetta: 'Tipo di attività', vuoto: "Scegli dall'elenco" },
+      sedi: { etichetta: 'Numero di sedi', aiuto: 'Se sei un consulente, scrivi quante aziende segui.' },
+      messaggio: { etichetta: 'Messaggio', aiuto: 'Per esempio: come tieni i registri oggi, che cosa vuoi vedere nella demo.' },
+    } satisfies Record<CampoVisibile, { etichetta: string; aiuto?: string; vuoto?: string }>,
+    /** Testo della casella: prima + collegamento + dopo. */
+    privacy: { prima: "Ho letto l'", collegamento: { testo: 'informativa sulla privacy', href: '/privacy/' }, dopo: '.' },
+    trappola: 'Lascia vuoto questo campo',
+    invia: 'Richiedi una demo',
+    inCorso: 'Invio in corso…',
+  },
+  errori: {
+    titolo: 'Richiesta non inviata',
+    /** Prima del contatto ricevuto dal server, sotto il messaggio di errore. */
+    contatto: 'Puoi anche scriverci a',
+    /** `fetch` fallito o risposta illeggibile: seguito dal contatto. */
+    esitoIncerto: 'Non sappiamo se la richiesta è arrivata. Riprova, oppure scrivici a',
+  },
+  /** Solo con stato 200 e `ok: true`, insieme al `messaggio` del server. */
+  riuscita: {
+    titolo: 'Richiesta ricevuta',
+    testo: "Ti scriviamo all'email che hai indicato per metterci d'accordo sulla demo.",
+    ritorno: { testo: 'Torna alla pagina iniziale', href: '/' },
+  },
+} as const;
