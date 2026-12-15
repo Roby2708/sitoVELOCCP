@@ -12,7 +12,7 @@ Aggiornato il 15/12/2026, ore 23:15. Sei il coordinatore: riparti da qui, non da
 - Logo vettoriale e schermate vere li metterà più avanti in `materiali-veloccp/`. Fino ad allora quelli presenti sono provvisori.
 - Ogni agente scrive solo nei propri file: regola tassativa, tabella in `.claude/agents/`.
 - Ha chiesto di seguire https://code.claude.com/docs/en/agent-teams.
-- Non ha ancora dato l'ok alla prima verifica: **le sezioni della fase 3 restano ferme.**
+- **15/12/2026, notte: ok dell'utente ad apertura 1 e a completare tutte le sezioni.** Ha chiesto di proseguire e migliorare il sito tutta la notte, ripartendo da soli dopo ogni limite.
 - Pubblicare il sito, creare account, spedire email vere, comprare: solo con il suo sì.
 
 - Il repository GitHub è **pubblico per scelta dell'utente**: mai metterci password, chiavi, dati di clienti veri o la sua email.
@@ -29,7 +29,7 @@ Aggiornato il 15/12/2026, ore 23:15. Sei il coordinatore: riparti da qui, non da
 ## Prossimo passo
 L'utente ha chiesto di lavorare tutta la notte **in questa sessione sul suo PC**, con ripresa automatica dopo ogni limite: non aprire una seconda sessione finché questa lavora.
 
-Finire l'apertura, controllarla, poi mostrare all'utente logo, tre aperture e prima schermata (computer e telefono) e aspettare il suo ok.
+Fase 3 in corso: vedi `compiti.md`. Poi fase 4, consegna e miglioramenti.
 
 ## Differenze tra il PC e il cloud
 La sezione «Ambiente» degli agenti descrive il PC dell'utente (`/mnt/c/…`, `~/strumenti-veloccp`, cartella temporanea, «niente git»). Nel cloud va aggiornata: percorsi del repository, `npm ci`, Playwright e sharp da installare fuori dal progetto. Se gli agenti non possono scriversi tra loro, i messaggi passano dal coordinatore. Salva spesso con commit e push sul repository.

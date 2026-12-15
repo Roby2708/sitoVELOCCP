@@ -5,11 +5,37 @@ Schermate in `schermate-problemi/`. Un problema si chiude solo dopo averlo ripro
 
 | # | Gravità | A chi | Problema | Stato |
 |---|---|---|---|---|
-| 1 | Grave | frontend | Con il testo al 200% pulsanti e menu escono dallo schermo | Aperto |
-| 2 | Grave | frontend | La nota «valori di esempio» ha contrasto insufficiente | Aperto |
-| 3 | Minore | frontend | Con Tab si esce dal menu aperto e il focus finisce nascosto dietro | Aperto |
-| 4 | Minore | frontend | Senza sfocatura, barra e menu lasciano leggere il testo sotto | Aperto, da vedere anche su Safari e Firefox veri |
-| 5 | Minore | frontend | Il menu del telefono resta aperto passando alla larghezza da computer | Aperto |
+| 1 | Grave | frontend | Con il testo al 200% pulsanti e menu escono dallo schermo | Chiuso al secondo giro |
+| 2 | Grave | frontend | La nota «valori di esempio» ha contrasto insufficiente | Chiuso al secondo giro |
+| 3 | Minore | frontend | Con Tab si esce dal menu aperto e il focus finisce nascosto dietro | Chiuso al secondo giro; resta il caso all'indietro, problema 6 |
+| 4 | Minore | frontend | Senza sfocatura, barra e menu lasciano leggere il testo sotto | Chiuso al secondo giro; aspetto da vedere su Safari e Firefox veri |
+| 5 | Minore | frontend | Il menu del telefono resta aperto passando alla larghezza da computer | Chiuso al secondo giro |
+| 6 | Minore | frontend | Maiusc+Tab a menu appena aperto porta il focus sul logo, coperto dal menu | Aperto |
+
+## Secondo giro, 15 dicembre 2026
+
+Build da una copia nuova, stesse prove nei tre browser. Le descrizioni dei problemi 1–5 più sotto sono quelle del primo giro.
+
+| # | Che cosa ho riprovato | Risultato |
+|---|---|---|
+| 1 | Testo al 200% a 320, 360, 390, 768, 1024, 1280, 1440 e 1920 px; 125, 150 e 175% da 360 a 1280 px | Nessuno scorrimento orizzontale né elementi fuori. Barra alta 60–63 px. A 320 px il titolo arriva a circa 64 px invece di 72, cioè meno del 200%: scelta di `frontend` per non spezzare le parole, accettabile |
+| 2 | Contrasto della nota a 390, 768 e 1440 px | Minimo 7,89:1 |
+| 3 | Tab in avanti, pagina a 0, 120, 250 e 320 px | Il menu si chiude e l'elemento con il focus è visibile |
+| 4 | Barra e menu nei motori che qui non disegnano la sfocatura | Il testo sotto si intravede appena; voci del menu almeno 9,3:1 |
+| 5 | Da 768 a 1024 px e da 390 a 1280 px con il menu aperto | Il menu si chiude |
+
+Rifatte anche le altre prove: 58 test su 58, sette larghezze, console, tastiera, contrasti (minimo 5,7:1), meno movimento, meno trasparenza (Chromium), axe senza violazioni, Lighthouse 100 nelle quattro categorie in tre giri. Il menu, ora più alto, scorre al suo interno sui telefoni in orizzontale.
+
+**Da decidere, non è un errore:** barra all'88% e menu al 96% di bianco invece di 72% e 86% delle linee guida. Lo porta `frontend` al coordinatore.
+
+## 6. Maiusc+Tab dal menu appena aperto
+
+- **Passi:** 390 px, apri il menu con Invio, premi Maiusc+Tab.
+- **Atteso:** il focus resta su un elemento visibile, oppure il menu si chiude.
+- **Ottenuto:** il menu resta aperto e il focus va sul logo, coperto dalla voce «Funzioni». Uguale nei tre browser.
+- **Causa:** all'apertura il focus resta sul pulsante «Apri il menu», fuori dal pannello, quindi la chiusura all'uscita non scatta.
+- **Nota:** il difetto c'era già al primo giro; allora avevo provato solo Tab in avanti.
+- **Schermata:** `06-shift-tab-logo-coperto.png`
 
 ## 1. Testo al 200%: contenuti fuori dallo schermo
 
@@ -56,7 +82,7 @@ Schermate in `schermate-problemi/`. Un problema si chiude solo dopo averlo ripro
 - **Ottenuto:** resta aperto a tutta larghezza e copre la barra, nei tre browser.
 - **Schermata:** `05-menu-aperto-1280.png`
 
-## Prove superate
+## Prove superate al primo giro
 
 | Prova | Risultato |
 |---|---|
