@@ -194,6 +194,13 @@ const app: string | undefined = import.meta.env.PUBLIC_APP_URL || undefined;
       overlay var(--durata) allow-discrete;
   }
 
+  /* Firefox non sfoca dietro i popover: lì il pannello è pieno, altrimenti il testo non si legge. */
+  @supports (-moz-appearance: none) {
+    .pannello {
+      background: var(--superficie-tenue);
+    }
+  }
+
   .pannello:popover-open {
     opacity: 1;
     transform: none;

@@ -15,13 +15,15 @@ Aggiornato il 15/12/2026, ore 22:20. Sei il coordinatore: riparti da qui, non da
 - Non ha ancora dato l'ok alla prima verifica: **le sezioni della fase 3 restano ferme.**
 - Pubblicare il sito, creare account, spedire email vere, comprare: solo con il suo sì.
 
+- Il repository GitHub è **pubblico per scelta dell'utente**: mai metterci password, chiavi, dati di clienti veri o la sua email.
+
 ## A che punto siamo
 - **Concorrenti:** fatto, 7 siti visti. Quasi tutti offrono prova gratuita o download; 5 su 7 mostrano i prezzi. Chiesto all'utente se c'è una prova gratuita: nessuna risposta.
 - **Aperture:** fatte. Preferita la 1, «Vedi subito quali controlli HACCP mancano oggi». La scelta è dell'utente.
 - **Modulo demo:** lato server fatto, 58 test su 58. Mancano il modulo in pagina, `/richiesta-ricevuta/` e il sì di `frontend` a `lavoro/modulo.md`.
-- **`security: { checkOrigin: false }` in `astro.config.ts`:** approvato dal coordinatore, perché l'origine la controlla `src/server/protezioni.ts`. Serve all'invio senza JavaScript. Verificare che `frontend` l'abbia messo.
+- **`security: { checkOrigin: false }` in `astro.config.ts`:** approvato dal coordinatore, perché l'origine la controlla `src/server/protezioni.ts`. Serve all'invio senza JavaScript. **Alle 22:25 non c'era ancora:** va aggiunto da `frontend`.
 - **Logo SVG:** pronto, `lavoro/verifica-1/logo-confronto.png`.
-- **Apertura e schermate:** `frontend` ci stava ancora lavorando; non consegnate né controllate.
+- **Apertura:** montata, immagini in `lavoro/verifica-1/apertura-*.png` (360, 390, 768, 1440, 1920). Il coordinatore ha guardato 1440 e 390: buone. `frontend` stava ancora rifinendo; build finale e altre larghezze da controllare.
 - `npm audit`: 5 avvisi medi nella catena `css-what` → `svgo` → Astro. Da ricontrollare prima di pubblicare.
 
 ## Prossimo passo
