@@ -37,7 +37,7 @@ const app: string | undefined = import.meta.env.PUBLIC_APP_URL || undefined;
 
 <div id="menu-telefono" class="pannello" popover>
   <nav aria-label="Menu">
-    <button class="chiudi" type="button" popovertarget="menu-telefono" popovertargetaction="hide" aria-label="Chiudi il menu">
+    <button class="chiudi" type="button" popovertarget="menu-telefono" popovertargetaction="hide" aria-label="Chiudi il menu" autofocus>
       <X size={22} stroke-width={2} aria-hidden="true" />
     </button>
     <ul>
@@ -54,7 +54,8 @@ const app: string | undefined = import.meta.env.PUBLIC_APP_URL || undefined;
     if ((e.target as Element).closest('a[href]')) menu.hidePopover();
   });
 
-  // Con Tab si può uscire dal menu: si chiude, così non copre l'elemento che riceve il focus.
+  // All'apertura il focus entra nel pannello (autofocus su «Chiudi il menu»).
+  // Con Tab o Maiusc+Tab si può uscire dal menu: si chiude, così non copre l'elemento che riceve il focus.
   menu?.addEventListener('focusout', (e) => {
     const verso = e.relatedTarget as Node | null;
     if (verso && !menu.contains(verso) && menu.matches(':popover-open')) menu.hidePopover();
