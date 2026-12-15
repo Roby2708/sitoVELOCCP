@@ -11,7 +11,7 @@ Lo aggiorna solo il coordinatore. Stati: da fare, in corso, fatto, bloccato. «F
 | 1.3 | frontend | Progetto, variabili, componenti di base | `package.json`, `src/` | — | fatto |
 | 1.4 | frontend | Logo in SVG e confronto | `lavoro/verifica-1/logo-confronto.png` | — | fatto |
 | 1.5 | frontend | Schermate provvisorie | `src/schermate/` (provvisorie) | 1.4 | fatto |
-| 1.6 | frontend | Prima apertura | `lavoro/verifica-1/apertura-*.png` | 1.2, 1.4, 1.5 | in corso |
+| 1.6 | frontend | Prima apertura | `lavoro/verifica-1/apertura-*.png` | 1.2, 1.4, 1.5 | fatto (in prova da qualita) |
 | 1.7 | backend | Modulo, endpoint e test | `lavoro/modulo.md`, `src/server/`, `tests/api/` | 1.3 | fatto (58 test su 58, rilanciati dal coordinatore) |
 | 1.8 | qualita | Prova di navigazione e apertura | `lavoro/qualita/problemi.md` | 1.6 | in corso |
 
