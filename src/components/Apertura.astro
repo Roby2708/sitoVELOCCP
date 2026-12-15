@@ -55,6 +55,7 @@ import Pulsante from './Pulsante.astro';
 <style>
   .apertura {
     overflow: clip;
+    container: apertura / inline-size;
     /* la barra fissa ci passa sopra: lo sfondo parte dal bordo dello schermo */
     margin-top: calc(-1 * (var(--altezza-barra) + 12px));
     padding: calc(var(--altezza-barra) + 12px + 28px) 0 var(--tra-sezioni);
@@ -63,6 +64,7 @@ import Pulsante from './Pulsante.astro';
 
   h1 {
     max-width: 780px;
+    overflow-wrap: break-word;
     font: var(--titolo-principale);
     letter-spacing: -0.03em;
   }
@@ -119,7 +121,7 @@ import Pulsante from './Pulsante.astro';
     text-align: center;
   }
 
-  @media (min-width: 480px) {
+  @container apertura (width >= 30em) {
     .azioni {
       display: flex;
       flex-wrap: wrap;
@@ -162,11 +164,13 @@ import Pulsante from './Pulsante.astro';
     }
   }
 
-  @media (min-width: 1024px) {
+  @media (min-width: 64em) {
     .apertura {
       padding-top: calc(var(--altezza-barra) + 12px + 48px);
     }
+  }
 
+  @container apertura (width >= 64em) {
     .sotto {
       display: flex;
       align-items: end;

@@ -57,6 +57,10 @@
   /* vetro */
   --vetro-scheda: rgb(255 255 255 / 0.72);
   --vetro-pannello: rgb(255 255 255 / 0.86);
+  /* Più pieni del 72% e 86% delle linee guida: sotto scorre del testo, e le voci devono
+     leggersi anche nei browser che non disegnano la sfocatura. */
+  --vetro-barra: rgb(255 255 255 / 0.88);
+  --vetro-menu: rgb(255 255 255 / 0.96);
   --vetro-bordo: rgb(255 255 255 / 0.85);
   --vetro-sfocatura: 18px;
   --vetro-sfocatura-forte: 28px;
@@ -79,7 +83,8 @@
 
   /* carattere */
   --carattere: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  --titolo-principale: 750 2.25rem / 1.1112 var(--carattere);
+  /* il limite in vw serve solo con il testo molto ingrandito, per non spezzare le parole */
+  --titolo-principale: 750 min(2.25rem, 20vw) / 1.1112 var(--carattere);
   --titolo-sezione: 750 1.75rem / 1.2143 var(--carattere);
   --titolo-card: 700 1.25rem / 1.4 var(--carattere);
   --testo-introduttivo: 450 1.0625rem / 1.5883 var(--carattere);
@@ -105,7 +110,7 @@
   }
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 64em) {
   :root {
     --titolo-principale: 750 3.5rem / 1.0715 var(--carattere);
     --titolo-sezione: 750 2.25rem / 1.1667 var(--carattere);
@@ -120,6 +125,8 @@
   :root {
     --vetro-scheda: var(--superficie);
     --vetro-pannello: var(--superficie);
+    --vetro-barra: var(--superficie);
+    --vetro-menu: var(--superficie);
     --vetro-bordo: var(--bordo);
     --filtro-barra: none;
     --filtro-pannello: none;
@@ -131,6 +138,8 @@
     --sfondo-pagina: none;
     --vetro-scheda: var(--superficie);
     --vetro-pannello: var(--superficie);
+    --vetro-barra: var(--superficie);
+    --vetro-menu: var(--superficie);
     --vetro-bordo: var(--bordo);
     --filtro-barra: none;
     --filtro-pannello: none;

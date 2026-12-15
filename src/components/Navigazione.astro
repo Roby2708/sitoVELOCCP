@@ -42,6 +42,7 @@ const app: string | undefined = import.meta.env.PUBLIC_APP_URL || undefined;
     </button>
     <ul>
       {voci.map((v) => <li><a href={v.href}>{v.testo}</a></li>)}
+      <li><a href="/richiedi-demo/">Richiedi una demo</a></li>
       <li class="stacco"><a href={app}>Accedi</a></li>
     </ul>
   </nav>
@@ -52,6 +53,21 @@ const app: string | undefined = import.meta.env.PUBLIC_APP_URL || undefined;
   menu?.addEventListener('click', (e) => {
     if ((e.target as Element).closest('a[href]')) menu.hidePopover();
   });
+
+  // Con Tab si può uscire dal menu: si chiude, così non copre l'elemento che riceve il focus.
+  menu?.addEventListener('focusout', (e) => {
+    const verso = e.relatedTarget as Node | null;
+    if (verso && !menu.contains(verso) && menu.matches(':popover-open')) menu.hidePopover();
+  });
+
+  // Se la barra si allarga e mostra le voci, il menu del telefono non serve più.
+  const testata = document.querySelector('.testata');
+  const apri = document.querySelector<HTMLElement>('.apri');
+  if (menu && testata && apri) {
+    new ResizeObserver(() => {
+      if (!apri.checkVisibility() && menu.matches(':popover-open')) menu.hidePopover();
+    }).observe(testata);
+  }
 
   // Un solo pulsante primario per schermata: quello della barra si accende
   // quando un pulsante primario della pagina non è più in vista.
@@ -75,7 +91,7 @@ const app: string | undefined = import.meta.env.PUBLIC_APP_URL || undefined;
     padding: 12px 16px;
     border-radius: var(--raggio-controllo);
     background: var(--superficie);
-    transform: translateY(-80px);
+    transform: translateY(calc(-100% - 16px));
   }
 
   .salta:focus {
@@ -88,6 +104,8 @@ const app: string | undefined = import.meta.env.PUBLIC_APP_URL || undefined;
     top: 12px;
     width: min(100% - 24px, calc(var(--contenuto) + 32px));
     margin: 12px auto 0;
+    /* Le soglie della barra sono in em: con il testo ingrandito torna da sola alla forma compatta. */
+    container: testata / inline-size;
   }
 
   .barra {
@@ -98,7 +116,7 @@ const app: string | undefined = import.meta.env.PUBLIC_APP_URL || undefined;
     min-height: var(--altezza-barra);
     padding: 6px 6px 6px 14px;
     border-radius: var(--raggio-barra);
-    background: var(--vetro-scheda);
+    background: var(--vetro-barra);
     -webkit-backdrop-filter: var(--filtro-barra);
     backdrop-filter: var(--filtro-barra);
     box-shadow: var(--filo-vetro), var(--ombra-scheda);
@@ -146,6 +164,7 @@ const app: string | undefined = import.meta.env.PUBLIC_APP_URL || undefined;
   .azioni :global(.pulsante) {
     padding-inline: 10px;
     font-size: 0.875rem;
+    white-space: nowrap;
   }
 
   .azioni :global(.accedi) {
@@ -177,11 +196,13 @@ const app: string | undefined = import.meta.env.PUBLIC_APP_URL || undefined;
     position: fixed;
     inset: 12px 12px auto;
     width: auto;
+    max-height: calc(100dvh - 24px);
+    overflow: auto;
     padding: 8px;
     border: 0;
     border-radius: var(--raggio-pannello);
     color: var(--testo);
-    background: var(--vetro-pannello);
+    background: var(--vetro-menu);
     -webkit-backdrop-filter: var(--filtro-pannello);
     backdrop-filter: var(--filtro-pannello);
     box-shadow: var(--filo-vetro), var(--ombra-pannello);
@@ -192,13 +213,6 @@ const app: string | undefined = import.meta.env.PUBLIC_APP_URL || undefined;
       transform var(--durata) var(--andamento),
       display var(--durata) allow-discrete,
       overlay var(--durata) allow-discrete;
-  }
-
-  /* Firefox non sfoca dietro i popover: lì il pannello è pieno, altrimenti il testo non si legge. */
-  @supports (-moz-appearance: none) {
-    .pannello {
-      background: var(--superficie-tenue);
-    }
   }
 
   .pannello:popover-open {
@@ -231,19 +245,20 @@ const app: string | undefined = import.meta.env.PUBLIC_APP_URL || undefined;
   }
 
   /* Su telefono starebbe a pochi pixel da quello dell'apertura: compare quando serve. */
-  @media (max-width: 767px) {
+  @container testata (width < 44em) {
     :global([data-primario-in-vista]) .azioni :global(.demo) {
       visibility: hidden;
     }
   }
 
-  @media (max-width: 359px) {
+  /* Dove non ci sta, la demo resta nel menu. */
+  @container testata (width < 20.5em) {
     .azioni :global(.demo) {
       display: none;
     }
   }
 
-  @media (min-width: 768px) {
+  @container testata (width >= 44em) {
     .marchio :global(img) {
       height: 28px;
     }
@@ -258,7 +273,7 @@ const app: string | undefined = import.meta.env.PUBLIC_APP_URL || undefined;
     }
   }
 
-  @media (min-width: 1024px) {
+  @container testata (width >= 60em) {
     .voci {
       display: flex;
     }
