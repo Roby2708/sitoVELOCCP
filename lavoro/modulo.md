@@ -23,7 +23,7 @@ Gli spazi all'inizio e alla fine vengono tolti. In JSON i valori possono essere 
 | `email` | sì | indirizzo valido, al massimo 254 caratteri | `type="email" autocomplete="email" maxlength="254"` |
 | `telefono` | no | 6–15 cifre; ammessi `+`, spazi, punti, trattini, barre, parentesi; al massimo 30 caratteri | `type="tel" autocomplete="tel" maxlength="30"` |
 | `attivita` | sì | uno dei valori qui sotto | `<select>` con prima voce vuota |
-| `sedi` | sì | numero intero da 1 a 999 | `type="number" min="1" max="999" step="1" inputmode="numeric"` |
+| `sedi` | sì | numero intero da 1 a 999; per i consulenti, le aziende seguite | `type="number" min="1" max="999" step="1" inputmode="numeric"` |
 | `messaggio` | no | al massimo 2000 caratteri | `maxlength="2000"` |
 | `privacy` | sì | `si` (o `true` in JSON) | casella con `value="si"`, mai già spuntata |
 | `nota_interna` | – | campo trappola: deve restare vuoto | vedi sotto |

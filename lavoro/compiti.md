@@ -13,7 +13,7 @@ Lo aggiorna solo il coordinatore. Stati: da fare, in corso, fatto, bloccato. «F
 | 1.5 | frontend | Schermate provvisorie | `src/schermate/` (provvisorie) | 1.4 | fatto |
 | 1.6 | frontend | Prima apertura | `lavoro/verifica-1/apertura-*.png` | 1.2, 1.4, 1.5 | fatto |
 | 1.7 | backend | Modulo, endpoint e test | `lavoro/modulo.md`, `src/server/`, `tests/api/` | 1.3 | fatto (58 test su 58, rilanciati dal coordinatore) |
-| 1.8 | qualita | Prova di navigazione e apertura | `lavoro/qualita/problemi.md` | 1.6 | fatto: 5 problemi chiusi, 1 minore aperto (Maiusc+Tab dal menu) |
+| 1.8 | qualita | Prova di navigazione e apertura | `lavoro/qualita/problemi.md` | 1.6 | fatto: 6 problemi trovati e chiusi |
 
 ## Fase 2 · Verifica con l'utente
 
@@ -36,7 +36,7 @@ Lo aggiorna solo il coordinatore. Stati: da fare, in corso, fatto, bloccato. «F
 | 3.8 | frontend | Pagina demo, privacy, cookie, 404 | 3.3, 3.5 | in corso |
 | 3.9 | backend | Collegamento del modulo con `frontend` | 3.8 | da fare |
 | 3.10 | backend | Intestazioni, sitemap, robots, dati strutturati, guida | 3.4 | parte di backend fatta (61 test su 61), da inserire in pagina da frontend |
-| 3.11 | qualita | Test automatici in `tests/` | 1.7, 2.2 | in corso |
+| 3.11 | qualita | Test automatici in `tests/` | 1.7, 2.2 | pronti: 101 prove per browser, da lanciare sul sito montato |
 
 ## Fase 4 · Controllo (massimo 3 giri)
 
