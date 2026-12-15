@@ -5,7 +5,7 @@ type CampoVisibile = keyof RichiestaDemo;
 /** Le voci di «Tipo di attività» e gli errori dei singoli campi sono in src/server/campi.ts: non vanno riscritti qui. */
 export const richiediDemo = {
   titolo: 'Richiedi una demo di veloCCP',
-  testo: "Raccontaci che attività hai. Ti scriviamo all'email che indichi per metterci d'accordo sulla demo.",
+  testo: "Raccontaci che attività hai e che cosa vuoi vedere del programma.",
   dopo: {
     titolo: "Che cosa succede dopo l'invio",
     passi: [

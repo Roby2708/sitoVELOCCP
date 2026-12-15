@@ -1,12 +1,12 @@
 /** Qui e nel piè di pagina sono ammesse, solo in forma negativa, le parole sulla conformità. */
 export const domande = {
-  titolo: 'Costi, tempi, dipendenti: le risposte prima della demo',
+  titolo: 'Domande su costi, tempi e dipendenti',
   voci: [
     {
       id: 'costo',
       domanda: 'Quanto costa veloCCP?',
       risposta:
-        'Il prezzo lo trovi nel preventivo che ricevi con la demo. Nel modulo ti chiediamo il tipo di attività e il numero di sedi, così il preventivo riguarda il tuo caso. Chiedere la demo non ti impegna a comprare.',
+        'Il prezzo lo trovi nel preventivo che ricevi con la demo. Nel modulo ti chiediamo il tipo di attività e il numero di sedi, così il preventivo riguarda il tuo caso.',
     },
     {
       id: 'tempo',
