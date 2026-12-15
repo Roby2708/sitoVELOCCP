@@ -74,7 +74,7 @@ export function controllaCampi(
 
   const sedi = testo(dati.sedi);
   if (!/^\d{1,3}$/.test(sedi) || Number(sedi) < 1) {
-    errori.sedi = 'Scrivi quante sedi hai: un numero intero da 1 a 999.';
+    errori.sedi = 'Scrivi quante sedi hai, o quante aziende segui: un numero intero da 1 a 999.';
   }
 
   // Il browser manda gli a capo come CRLF ma ne conta uno solo nel limite del campo.

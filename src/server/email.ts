@@ -27,7 +27,7 @@ export function emailPerNoi(r: RichiestaDemo, c: ConfigurazioneEmail): Messaggio
       `Email: ${r.email}`,
       `Telefono: ${r.telefono || 'non indicato'}`,
       `Tipo di attività: ${ATTIVITA[r.attivita]}`,
-      `Numero di sedi: ${r.sedi}`,
+      `${r.attivita === 'consulente' ? "Aziende seguite" : "Numero di sedi"}: ${r.sedi}`,
       "Informativa privacy: presa visione confermata",
       '',
       'Messaggio:',

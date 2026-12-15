@@ -79,7 +79,7 @@ export function errore(
   const recapito = contatto.includes('@')
     ? `<a href="mailto:${html(encodeURIComponent(contatto).replace('%40', '@'))}">${html(contatto)}</a>`
     : html(contatto);
-  const pagina = `<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Richiesta non inviata – veloCCP</title><style>${STILE}</style></head><body><main><h1>Richiesta non inviata</h1><p>${html(messaggio)}</p>${voci && `<ul>${voci}</ul>`}<p>Torna al modulo con il tasto Indietro del browser: di solito ritrovi ciò che avevi scritto.</p><p>Puoi anche scriverci a ${recapito}.</p><p><a href="/">Vai alla pagina iniziale</a></p></main></body></html>`;
+  const pagina = `<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Richiesta non inviata | veloCCP</title><style>${STILE}</style></head><body><main><h1>Richiesta non inviata</h1><p>${html(messaggio)}</p>${voci && `<ul>${voci}</ul>`}<p>Torna al modulo con il tasto Indietro del browser: di solito ritrovi ciò che avevi scritto.</p><p>Puoi anche scriverci a ${recapito}.</p><p><a href="/">Vai alla pagina iniziale</a></p></main></body></html>`;
   return new Response(pagina, {
     status: stato,
     headers: {
