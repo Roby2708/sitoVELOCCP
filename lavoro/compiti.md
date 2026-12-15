@@ -20,7 +20,7 @@ Lo aggiorna solo il coordinatore. Stati: da fare, in corso, fatto, bloccato. «F
 | # | Chi | Compito | Dipende da | Stato |
 |---|---|---|---|---|
 | 2.1 | coordinatore | Mostrare logo, tre aperture, prima schermata | fase 1 | fatto il 15/12, ore 23:15 |
-| 2.2 | utente | Ok o correzioni | 2.1 | fatto il 15/12, ore 23:15 |
+| 2.2 | utente | Ok o correzioni | 2.1 | IN ATTESA dell’utente |
 
 ## Fase 3 · Costruzione (bloccata fino a 2.2)
 
