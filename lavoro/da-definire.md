@@ -22,3 +22,9 @@ Voci che aspettano una risposta. Finché mancano, nel sito resta `[DA DEFINIRE: 
 | 11 | Si possono importare i registri passati? | Non se ne parla |
 | 12 | Che cosa si può stampare o esportare per un'ispezione? | Solo ciò che si vede nell'anteprima |
 | 13 | Quanto durano avvio e formazione? | Si rimanda alla demo, senza tempi |
+
+## Scelte da confermare
+
+| # | Scelta | Motivo |
+|---|---|---|
+| A | Barra di navigazione all'88% di bianco (linee guida: 72%), menu al 96% (linee guida: 86%) | Le voci restano leggibili anche nei browser che non disegnano la sfocatura |
