@@ -1,0 +1,138 @@
+/* Unica fonte di colori, raggi, ombre e misure del sito.
+   Valori dalle linee guida: sezioni 2.3, 2.4, 3, 4.2, 5, 6, 7 e 11. */
+:root {
+  /* palette */
+  --blu-ghiaccio: #97dff7;
+  --blu-cielo: #84c7e4;
+  --blu-riflesso: #72b0d1;
+  --blu-acciaio: #5f98bf;
+  --blu-acciaio-2: #4c80ac;
+  --blu-baltico: #3a6999;
+  --blu-crepuscolo: #275186;
+
+  /* testo e superfici */
+  --testo: #10294a;
+  --testo-secondario: #3f5576;
+  --testo-terziario: #566b8a;
+  --primario: #275186;
+  --primario-chiaro: #31629a;
+  --primario-premuto: #1f4372;
+  --su-primario: #ffffff;
+  --fondo-pieno: #dcedf8;
+  --superficie: #ffffff;
+  --superficie-tenue: #f1f7fb;
+  --bordo: #d3e1ed;
+  --bordo-controllo: #6f87a6;
+  --bordo-secondario: rgb(39 81 134 / 0.2);
+  --divisore: rgb(39 81 134 / 0.09);
+  --passaggio: rgb(39 81 134 / 0.08);
+  --selezione: #cfeaf8;
+  --testo-fantasma: #2c4263;
+  --blu-notte: #0d1a2e;
+  --testo-notte: #c7d5e6;
+
+  /* stati: sempre con icona e parola */
+  --ok: #0c5132;
+  --ok-fondo: #b4f3c8;
+  --attenzione: #4f4200;
+  --attenzione-fondo: #ffe680;
+  --critico: #8e1022;
+  --critico-fondo: #fecdd3;
+  --critico-pieno: #c41230;
+
+  /* sfumature */
+  --sfondo-pagina:
+    radial-gradient(58% 48% at 10% 0%, rgb(151 223 247 / 0.6), transparent 70%),
+    radial-gradient(46% 42% at 100% 28%, rgb(132 199 228 / 0.5), transparent 70%),
+    radial-gradient(52% 46% at 58% 100%, rgb(95 152 191 / 0.3), transparent 70%),
+    linear-gradient(160deg, #f0f9fd, #deeef8 55%, #d3e6f3);
+  --sfumatura-banner: linear-gradient(112deg, #275186 0%, #2d5a90 45%, #3a6999 100%);
+  --luce-banner: radial-gradient(circle, rgb(151 223 247 / 0.62), transparent 66%);
+  --sfumatura-laterale: linear-gradient(180deg, rgb(39 81 134 / 0.95), rgb(47 93 145 / 0.95) 58%, rgb(58 105 153 / 0.95));
+  --sfumatura-marchio: linear-gradient(135deg, #97dff7, #5f98bf);
+  --sfumatura-avatar: linear-gradient(135deg, #5f98bf, #275186);
+  --sfumatura-dato: linear-gradient(180deg, #5f98bf, #275186);
+  --sfumatura-primario: linear-gradient(180deg, var(--primario-chiaro), var(--primario));
+
+  /* vetro */
+  --vetro-scheda: rgb(255 255 255 / 0.72);
+  --vetro-pannello: rgb(255 255 255 / 0.86);
+  --vetro-bordo: rgb(255 255 255 / 0.85);
+  --vetro-sfocatura: 18px;
+  --vetro-sfocatura-forte: 28px;
+  --filtro-barra: blur(var(--vetro-sfocatura)) saturate(1.5);
+  --filtro-pannello: blur(var(--vetro-sfocatura-forte)) saturate(1.6);
+
+  /* ombre */
+  --filo-vetro: inset 0 0 0 1px var(--vetro-bordo);
+  --ombra-scheda: 0 12px 28px -18px rgb(39 81 134 / 0.4);
+  --ombra-pannello: 0 24px 48px -16px rgb(16 41 74 / 0.45);
+  --ombra-primario: inset 0 1px 0 rgb(255 255 255 / 0.28), 0 8px 16px -10px rgb(39 81 134 / 0.9);
+  --ombra-secondario: inset 0 0 0 1px var(--bordo-secondario), inset 0 1px 0 var(--superficie);
+
+  /* forme */
+  --raggio-controllo: 12px;
+  --raggio-scheda: 16px;
+  --raggio-barra: 18px;
+  --raggio-pannello: 22px;
+  --raggio-tondo: 999px;
+
+  /* carattere */
+  --carattere: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --titolo-principale: 750 2.25rem / 1.1112 var(--carattere);
+  --titolo-sezione: 750 1.75rem / 1.2143 var(--carattere);
+  --titolo-card: 700 1.25rem / 1.4 var(--carattere);
+  --testo-introduttivo: 450 1.0625rem / 1.5883 var(--carattere);
+  --testo-corrente: 400 1rem / 1.625 var(--carattere);
+  --testo-nota: 400 0.875rem / 1.5715 var(--carattere);
+  --testo-pulsante: 650 1rem / 1.25 var(--carattere);
+
+  /* misure */
+  --contenuto: 1200px;
+  --margine: 16px;
+  --tra-sezioni: 56px;
+  --altezza-controllo: 48px;
+  --altezza-barra: 60px;
+
+  /* movimento */
+  --durata: 200ms;
+  --andamento: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (min-width: 768px) {
+  :root {
+    --margine: 32px;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --titolo-principale: 750 3.5rem / 1.0715 var(--carattere);
+    --titolo-sezione: 750 2.25rem / 1.1667 var(--carattere);
+    --titolo-card: 700 1.375rem / 1.3637 var(--carattere);
+    --testo-introduttivo: 450 1.1875rem / 1.579 var(--carattere);
+    --tra-sezioni: 96px;
+  }
+}
+
+/* Meno trasparenza, e stampa: superfici piene, nessuna sfocatura. */
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --vetro-scheda: var(--superficie);
+    --vetro-pannello: var(--superficie);
+    --vetro-bordo: var(--bordo);
+    --filtro-barra: none;
+    --filtro-pannello: none;
+  }
+}
+
+@media print {
+  :root {
+    --sfondo-pagina: none;
+    --vetro-scheda: var(--superficie);
+    --vetro-pannello: var(--superficie);
+    --vetro-bordo: var(--bordo);
+    --filtro-barra: none;
+    --filtro-pannello: none;
+  }
+}

@@ -1,0 +1,188 @@
+---
+import { Picture } from 'astro:assets';
+import cruscotto from '@/schermate/cruscotto.png';
+import telefono from '@/schermate/telefono.png';
+import Giornata from './Giornata.astro';
+import Pulsante from './Pulsante.astro';
+---
+
+<section class="apertura">
+  <div class="contenitore">
+    <h1>Vedi subito quali controlli HACCP mancano oggi</h1>
+    <div class="sotto">
+      <p class="testo">
+        Per ristoranti, bar e laboratori: veloCCP elenca i controlli del giorno e li registri dal telefono. Se un valore è
+        fuori limite, la non conformità si apre da sola.
+      </p>
+      <div class="azioni">
+        <Pulsante href="/richiedi-demo/" data-primario>Richiedi una demo</Pulsante>
+        <Pulsante tipo="secondario" href="#come-funziona">Guarda come funziona</Pulsante>
+      </div>
+    </div>
+
+    <Giornata />
+
+    <figure class="prodotto">
+      <div class="computer">
+        <Picture
+          src={cruscotto}
+          formats={['avif', 'webp']}
+          fallbackFormat="webp"
+          widths={[640, 960, 1280, 1920]}
+          sizes="(min-width: 1264px) 898px, 72vw"
+          quality={72}
+          loading="lazy"
+          alt="Cruscotto di veloCCP sul computer: 9 controlli fatti su 16, 10 non conformità aperte, 2 valori fuori limite e le prossime scadenze."
+        />
+      </div>
+      <div class="telefono">
+        <Picture
+          src={telefono}
+          formats={['avif', 'webp']}
+          fallbackFormat="webp"
+          widths={[300, 450, 600, 900, 1125]}
+          sizes="(min-width: 1264px) 284px, (min-width: 768px) 24vw, min(100vw - 64px, 360px)"
+          quality={72}
+          loading="eager"
+          alt="veloCCP sul telefono: 7 controlli da fare, le azioni rapide e l'elenco «Da fare oggi»."
+        />
+      </div>
+      <figcaption>Schermate con dati e valori di esempio. Limiti e frequenze si definiscono con il consulente.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+  .apertura {
+    overflow: clip;
+    /* la barra fissa ci passa sopra: lo sfondo parte dal bordo dello schermo */
+    margin-top: calc(-1 * (var(--altezza-barra) + 12px));
+    padding: calc(var(--altezza-barra) + 12px + 28px) 0 var(--tra-sezioni);
+    background: var(--sfondo-pagina);
+  }
+
+  h1 {
+    max-width: 780px;
+    font: var(--titolo-principale);
+    letter-spacing: -0.03em;
+  }
+
+  .testo {
+    max-width: 620px;
+    margin-top: 14px;
+    font: var(--testo-introduttivo);
+    color: var(--testo-secondario);
+  }
+
+  .azioni {
+    display: grid;
+    gap: 8px;
+    margin-top: 20px;
+  }
+
+  .apertura :global(.giornata) {
+    margin-top: 24px;
+  }
+
+  .prodotto {
+    position: relative;
+    margin-top: 20px;
+  }
+
+  .computer {
+    display: none;
+  }
+
+  .telefono {
+    width: min(100%, 360px);
+    margin-inline: auto;
+    padding: 8px;
+    border-radius: var(--raggio-pannello);
+    background: var(--blu-notte);
+    box-shadow: var(--ombra-pannello);
+  }
+
+  .prodotto :global(img) {
+    width: 100%;
+    height: auto;
+  }
+
+  .telefono :global(img) {
+    border-radius: var(--raggio-scheda);
+  }
+
+  figcaption {
+    margin-top: 16px;
+    font: var(--testo-nota);
+    color: var(--testo-secondario);
+    text-align: center;
+  }
+
+  @media (min-width: 480px) {
+    .azioni {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+  }
+
+  @media (min-width: 768px) {
+    .apertura :global(.giornata) {
+      margin-top: 36px;
+    }
+
+    .prodotto {
+      margin-top: 28px;
+    }
+
+    .computer {
+      display: block;
+      /* il telefono si appoggia al bordo della cornice senza coprire testo */
+      width: 76.5%;
+      padding: 10px;
+      border-radius: var(--raggio-pannello);
+      background: var(--vetro-scheda);
+      box-shadow: var(--filo-vetro), var(--ombra-pannello);
+    }
+
+    .computer :global(img) {
+      border-radius: var(--raggio-controllo);
+    }
+
+    .telefono {
+      position: absolute;
+      top: 24px;
+      right: 0;
+      width: 25%;
+    }
+
+    figcaption {
+      text-align: left;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .apertura {
+      padding-top: calc(var(--altezza-barra) + 12px + 48px);
+    }
+
+    .sotto {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 48px;
+      margin-top: 20px;
+    }
+
+    .testo,
+    .azioni {
+      margin-top: 0;
+    }
+
+    .azioni {
+      flex: none;
+      flex-wrap: nowrap;
+      padding-bottom: 6px;
+    }
+  }
+</style>

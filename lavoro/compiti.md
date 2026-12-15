@@ -1,0 +1,46 @@
+# Compiti del team
+
+Lo aggiorna solo il coordinatore. Stati: da fare, in corso, fatto, bloccato. «Fatto» vuol dire controllato.
+
+## Fase 1 · Base
+
+| # | Chi | Compito | Consegna | Dipende da | Stato |
+|---|---|---|---|---|---|
+| 1.1 | qualita | Analisi dei concorrenti | `lavoro/qualita/concorrenti.md` | — | fatto |
+| 1.2 | copywriter | Messaggi e tre aperture | `lavoro/testi/messaggi.md`, `aperture.md` | — | fatto |
+| 1.3 | frontend | Progetto, variabili, componenti di base | `package.json`, `src/` | — | in corso |
+| 1.4 | frontend | Logo in SVG e confronto | `lavoro/verifica-1/logo-confronto.png` | — | in corso |
+| 1.5 | frontend | Schermate provvisorie | `lavoro/schermate/` | 1.4 | in corso |
+| 1.6 | frontend | Prima apertura | `lavoro/verifica-1/apertura-*.png` | 1.2, 1.4, 1.5 | in corso |
+| 1.7 | backend | Modulo, endpoint e test | `lavoro/modulo.md`, `src/server/`, `tests/api/` | 1.3 | fatto (58 test su 58, rilanciati dal coordinatore) |
+
+## Fase 2 · Verifica con l'utente
+
+| # | Chi | Compito | Dipende da | Stato |
+|---|---|---|---|---|
+| 2.1 | coordinatore | Mostrare logo, tre aperture, prima schermata | fase 1 | bloccato |
+| 2.2 | utente | Ok o correzioni | 2.1 | bloccato |
+
+## Fase 3 · Costruzione (bloccata fino a 2.2)
+
+| # | Chi | Compito | Dipende da |
+|---|---|---|---|
+| 3.1 | copywriter | Navigazione, apertura, funzioni, come funziona | 2.2 |
+| 3.2 | copywriter | Per chi è, prezzi, domande frequenti, invito, piè di pagina | 2.2 |
+| 3.3 | copywriter | Modulo, errori, conferma, 404 | 1.7, 2.2 |
+| 3.4 | copywriter | Meta tag e testi alternativi | 3.1, 3.2 |
+| 3.5 | copywriter | Bozze di privacy e cookie | 1.7, 2.2 |
+| 3.6 | frontend | Funzioni e come funziona | 3.1 |
+| 3.7 | frontend | Per chi è, prezzi, domande, invito, piè di pagina | 3.2 |
+| 3.8 | frontend | Pagina demo, privacy, cookie, 404 | 3.3, 3.5 |
+| 3.9 | backend | Collegamento del modulo con `frontend` | 3.8 |
+| 3.10 | backend | Intestazioni, sitemap, robots, dati strutturati, guida | 3.4 |
+| 3.11 | qualita | Test automatici in `tests/` | 1.7, 2.2 |
+
+## Fase 4 · Controllo (massimo 3 giri)
+
+| # | Chi | Compito | Dipende da |
+|---|---|---|---|
+| 4.1 | qualita | Prova completa, sezione B | fase 3 |
+| 4.2 | tutti | Correzioni, ognuno nei propri file | 4.1 |
+| 4.3 | qualita | Riprova sulla versione finale | 4.2 |

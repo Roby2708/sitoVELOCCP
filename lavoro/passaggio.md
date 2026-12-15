@@ -1,0 +1,31 @@
+# Passaggio di consegne per la nuova sessione
+
+Aggiornato il 15/12/2026, ore 22:20. Sei il coordinatore: riparti da qui, non da capo.
+
+## Leggi in quest'ordine
+1. `PROMPT-SITO-VELOCCP.md`: il mandato dell'utente, vale per intero.
+2. Questo file, poi `lavoro/compiti.md` (compiti e dipendenze) e `lavoro/da-definire.md` (risposte che mancano).
+3. `materiali-veloccp/`, poi `.claude/agents/` (istruzioni dei quattro agenti, con i proprietari dei file).
+
+## Decisioni e risposte dell'utente
+- Il software è finito: tutte le funzioni della sezione 1 sono disponibili.
+- Logo vettoriale e schermate vere li metterà più avanti in `materiali-veloccp/`. Fino ad allora quelli presenti sono provvisori.
+- Ogni agente scrive solo nei propri file: regola tassativa, tabella in `.claude/agents/`.
+- Ha chiesto di seguire https://code.claude.com/docs/en/agent-teams.
+- Non ha ancora dato l'ok alla prima verifica: **le sezioni della fase 3 restano ferme.**
+- Pubblicare il sito, creare account, spedire email vere, comprare: solo con il suo sì.
+
+## A che punto siamo
+- **Concorrenti:** fatto, 7 siti visti. Quasi tutti offrono prova gratuita o download; 5 su 7 mostrano i prezzi. Chiesto all'utente se c'è una prova gratuita: nessuna risposta.
+- **Aperture:** fatte. Preferita la 1, «Vedi subito quali controlli HACCP mancano oggi». La scelta è dell'utente.
+- **Modulo demo:** lato server fatto, 58 test su 58. Mancano il modulo in pagina, `/richiesta-ricevuta/` e il sì di `frontend` a `lavoro/modulo.md`.
+- **`security: { checkOrigin: false }` in `astro.config.ts`:** approvato dal coordinatore, perché l'origine la controlla `src/server/protezioni.ts`. Serve all'invio senza JavaScript. Verificare che `frontend` l'abbia messo.
+- **Logo SVG:** pronto, `lavoro/verifica-1/logo-confronto.png`.
+- **Apertura e schermate:** `frontend` ci stava ancora lavorando; non consegnate né controllate.
+- `npm audit`: 5 avvisi medi nella catena `css-what` → `svgo` → Astro. Da ricontrollare prima di pubblicare.
+
+## Prossimo passo
+Finire l'apertura, controllarla, poi mostrare all'utente logo, tre aperture e prima schermata (computer e telefono) e aspettare il suo ok.
+
+## Differenze tra il PC e il cloud
+La sezione «Ambiente» degli agenti descrive il PC dell'utente (`/mnt/c/…`, `~/strumenti-veloccp`, cartella temporanea, «niente git»). Nel cloud va aggiornata: percorsi del repository, `npm ci`, Playwright e sharp da installare fuori dal progetto. Se gli agenti non possono scriversi tra loro, i messaggi passano dal coordinatore. Salva spesso con commit e push sul repository.

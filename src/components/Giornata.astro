@@ -1,0 +1,141 @@
+---
+// I 16 controlli della giornata di esempio, gli stessi che si leggono nelle schermate sotto:
+// 9 fatti e 7 ancora da fare, dalle 23:00.
+import { Check, Clock } from '@lucide/astro';
+
+const fatti = 9;
+const mancanti = 7;
+---
+
+<div class="giornata" role="img" aria-label={`Giornata di esempio: ${fatti} controlli fatti su ${fatti + mancanti}, ${mancanti} da fare dalle 23:00.`}>
+  <div class="gruppo fatti" style={`--n:${fatti}`}>
+    <p class="etichetta"><Check size={16} stroke-width={2.6} />{`${fatti} controlli fatti`}</p>
+    <div class="fila">
+      {Array.from({ length: fatti }, () => <span class="segno"><Check stroke-width={3} /></span>)}
+    </div>
+  </div>
+  <div class="gruppo mancano" style={`--n:${mancanti}`}>
+    <p class="etichetta"><Clock size={16} stroke-width={2.4} />{`${mancanti} da fare dalle 23:00`}</p>
+    <div class="fila">
+      {Array.from({ length: mancanti }, () => <span class="segno"><Clock stroke-width={2.2} /></span>)}
+    </div>
+  </div>
+</div>
+
+<style>
+  .giornata {
+    display: grid;
+    grid-template-columns: 9fr 11fr;
+    align-items: end;
+  }
+
+  .etichetta {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 8px;
+    font-size: 0.8125rem;
+    font-weight: 650;
+    line-height: 1.4;
+    white-space: nowrap;
+  }
+
+  .fatti .etichetta {
+    color: var(--testo-secondario);
+  }
+
+  .fila {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(var(--n), 1fr);
+    align-items: center;
+    height: 36px;
+  }
+
+  /* la riga della giornata esce dai due lati dello schermo */
+  .fila::before {
+    content: '';
+    position: absolute;
+    top: calc(50% - 1.5px);
+    height: 3px;
+  }
+
+  .fatti .fila::before {
+    right: 0;
+    left: -50vw;
+    background: var(--primario);
+  }
+
+  .mancano .fila::before {
+    right: -50vw;
+    left: 0;
+    background: repeating-linear-gradient(90deg, var(--blu-acciaio) 0 6px, transparent 6px 12px);
+  }
+
+  .segno {
+    position: relative;
+    display: grid;
+    place-items: center;
+    border-radius: var(--raggio-tondo);
+  }
+
+  .fatti .segno {
+    width: 16px;
+    height: 16px;
+    color: var(--su-primario);
+    background: var(--primario);
+  }
+
+  .fatti .segno :global(svg) {
+    width: 10px;
+    height: 10px;
+  }
+
+  .mancano .segno {
+    width: calc(100% - 4px);
+    height: 32px;
+    margin-inline: auto;
+    color: var(--attenzione);
+    background: var(--attenzione-fondo);
+    box-shadow: var(--ombra-scheda);
+  }
+
+  .mancano .segno :global(svg) {
+    width: 16px;
+    height: 16px;
+  }
+
+  @media (min-width: 768px) {
+    .giornata {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .etichetta {
+      font-size: 1rem;
+    }
+
+    .fila {
+      height: 44px;
+    }
+
+    .fatti .segno {
+      width: 28px;
+      height: 28px;
+    }
+
+    .fatti .segno :global(svg) {
+      width: 16px;
+      height: 16px;
+    }
+
+    .mancano .segno {
+      width: calc(100% - 14px);
+      height: 40px;
+    }
+
+    .mancano .segno :global(svg) {
+      width: 18px;
+      height: 18px;
+    }
+  }
+</style>
