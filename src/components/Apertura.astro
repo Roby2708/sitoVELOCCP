@@ -2,21 +2,19 @@
 import { Picture } from 'astro:assets';
 import cruscotto from '@/schermate/cruscotto.png';
 import telefono from '@/schermate/telefono.png';
+import { apertura } from '@/content/apertura.ts';
 import Giornata from './Giornata.astro';
 import Pulsante from './Pulsante.astro';
 ---
 
 <section class="apertura">
   <div class="contenitore">
-    <h1>Vedi subito quali controlli HACCP mancano oggi</h1>
+    <h1>{apertura.titolo}</h1>
     <div class="sotto">
-      <p class="testo">
-        Per ristoranti, bar e laboratori: veloCCP elenca i controlli del giorno e li registri dal telefono. Se un valore è
-        fuori limite, la non conformità si apre da sola.
-      </p>
+      <p class="testo">{apertura.testo}</p>
       <div class="azioni">
-        <Pulsante href="/richiedi-demo/" data-primario>Richiedi una demo</Pulsante>
-        <Pulsante tipo="secondario" href="#come-funziona">Guarda come funziona</Pulsante>
+        <Pulsante href={apertura.primario.href} data-primario>{apertura.primario.testo}</Pulsante>
+        <Pulsante tipo="secondario" href={apertura.secondario.href}>{apertura.secondario.testo}</Pulsante>
       </div>
     </div>
 
@@ -32,7 +30,7 @@ import Pulsante from './Pulsante.astro';
           sizes="(min-width: 1264px) 898px, 72vw"
           quality={72}
           loading="lazy"
-          alt="Cruscotto di veloCCP sul computer, con dati di esempio: 9 controlli fatti su 16, 10 non conformità aperte, 2 valori fuori limite e le prossime scadenze."
+          alt={apertura.alt.cruscotto}
         />
       </div>
       <div class="telefono">
@@ -44,10 +42,10 @@ import Pulsante from './Pulsante.astro';
           sizes="(min-width: 1264px) 284px, (min-width: 768px) 24vw, min(100vw - 64px, 360px)"
           quality={72}
           loading="eager"
-          alt="veloCCP sul telefono, con dati di esempio: 7 controlli da fare, le azioni rapide e l'elenco «Da fare oggi»."
+          alt={apertura.alt.telefono}
         />
       </div>
-      <figcaption>Giornata, dati e valori di esempio. Limiti e frequenze si definiscono con il consulente.</figcaption>
+      <figcaption>{apertura.nota}</figcaption>
     </figure>
   </div>
 </section>
@@ -59,7 +57,7 @@ import Pulsante from './Pulsante.astro';
     /* la barra fissa ci passa sopra: lo sfondo parte dal bordo dello schermo */
     margin-top: calc(-1 * (var(--altezza-barra) + 12px));
     padding: calc(var(--altezza-barra) + 12px + 28px) 0 var(--tra-sezioni);
-    background: var(--sfondo-pagina);
+    background: var(--sfondo-apertura);
   }
 
   h1 {

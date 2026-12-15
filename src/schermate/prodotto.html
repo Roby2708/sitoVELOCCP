@@ -6,7 +6,8 @@
     <title>veloCCP: schermate di esempio</title>
     <!--
   Copia corretta dell'anteprima, usata solo per ricavare le schermate PROVVISORIE del sito.
-  Non viene pubblicata. Tutti i dati sono di esempio. Si apre con ?vista=cruscotto|documenti|telefono|menu|profilo.
+  Non viene pubblicata. Tutti i dati sono di esempio. Si apre con ?vista=cruscotto|documenti|telefono|menu|profilo,
+  oppure con un ritaglio: menu-computer|profilo-computer|passo-1|passo-2|passo-2-telefono|passo-3.
   Le correzioni rispetto all'anteprima sono in fondo al CSS, sotto «Valori delle linee guida».
 -->
     <style>
@@ -1496,6 +1497,14 @@
       [data-vista='documenti'] .desk { height: 1204px; }
       .top .cerca { width: 500px; }
       .nav, .content { overflow: hidden; }
+      .ritaglio { padding: 16px; overflow: hidden; background: var(--sfondo); }
+      .ritaglio .card { width: 100%; }
+      .ritaglio th, .ritaglio td { padding-inline: 14px; }
+      .ritaglio .ch + .row { border-top: 0; }
+      [hidden].stage { display: none; }
+      [data-vista='menu-computer'] .desk { height: 1184px; background: none; }
+      [data-vista='menu-computer'] .side { margin: 0; width: 284px; height: 1184px; box-shadow: inset 0 1px 0 rgb(255 255 255/0.28), inset 0 0 0 1px rgb(255 255 255/0.13); }
+      [data-vista='menu-computer'] .app { grid-template-columns: 284px 1fr; }
       .tels { padding: 0; }
       .tel { border-radius: 0; box-shadow: none; width: 375px; height: 840px; }
     </style>
@@ -2329,14 +2338,15 @@
         });
       }
       const vista = new URLSearchParams(location.search).get('vista') || 'cruscotto';
-      const desk = vista === 'cruscotto' || vista === 'documenti';
+      const diTelefono = ['telefono', 'menu', 'profilo', 'passo-1'].includes(vista);
+      const desk = !diTelefono;
       document.documentElement.dataset.vista = vista;
       document.getElementById('v-desk').hidden = !desk;
       document.getElementById('v-tel').hidden = desk;
-      document.getElementById('p-cruscotto').hidden = vista !== 'cruscotto';
+      document.getElementById('p-cruscotto').hidden = vista === 'documenti';
       document.getElementById('p-documenti').hidden = vista !== 'documenti';
       document.querySelectorAll('.telw').forEach((e, i) => {
-        e.hidden = ['telefono', 'menu', 'profilo'][i] !== vista;
+        e.hidden = ['telefono', 'menu', 'profilo'][i] !== (vista === 'passo-1' ? 'telefono' : vista);
       });
 
       disegnaNav(vista === 'documenti' ? 'Documenti' : 'Cruscotto');
@@ -2345,6 +2355,32 @@
       disegnaGrafico();
       icone();
       iconeStati();
+
+      // Ritagli per le sezioni del sito: gli stessi riquadri del cruscotto, in una cornice più stretta.
+      function ritaglio(scheda, larghezza, altezza) {
+        const r = document.createElement('div');
+        r.className = 'ritaglio';
+        r.style.cssText = `width:${larghezza}px;height:${altezza}px`;
+        r.append(scheda.cloneNode(true));
+        document.body.prepend(r);
+        document.querySelector('.stage').hidden = true;
+        return r;
+      }
+      const schede = document.querySelectorAll('#p-cruscotto .g2 > .card');
+      if (vista === 'profilo-computer') document.getElementById('menu').hidden = false;
+      if (vista === 'passo-2') ritaglio(schede[2], 560, 312);
+      if (vista === 'passo-3') ritaglio(schede[3], 392, 312);
+      if (vista === 'passo-2-telefono') {
+        // linee guida 7.5: su telefono le righe della tabella diventano un elenco
+        const r = ritaglio(schede[2], 375, 350);
+        const righe = [...r.querySelectorAll('tr')].slice(1).map((tr) => {
+          const [nome, locale, finestra, stato] = tr.cells;
+          const tipo = nome.querySelector('small').textContent.replace('·', '').trim();
+          return `<div class="row"><div><b>${nome.querySelector('b').textContent}</b><small>${locale.textContent} · ${tipo} · ${finestra.textContent}</small></div>${stato.innerHTML}</div>`;
+        });
+        r.querySelector('table').outerHTML = righe.join('');
+        r.querySelector('.ch a').textContent = 'Tutti';
+      }
     </script>
   </body>
 </html>

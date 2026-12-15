@@ -70,6 +70,12 @@ async function attesoErrore(r: Response, stato: number, codice: string) {
 }
 
 describe('invio riuscito', () => {
+  it('per un consulente conta le aziende seguite', async () => {
+    const { gestisci, spedite } = prepara();
+    await gestisci(richiesta({ ...DATI, attivita: 'consulente' }), IP);
+    expect(spedite[0]!.testo).toContain('Aziende seguite: 2');
+  });
+
   it('manda l\'email a noi e la conferma a chi scrive', async () => {
     const { gestisci, spedite, log } = prepara();
     const r = await gestisci(richiesta(DATI), IP);
@@ -189,6 +195,11 @@ describe('spam', () => {
     const { gestisci, spedite } = prepara();
     await attesoErrore(await gestisci(richiesta({ ...DATI, tempo }), IP), 422, 'troppo_veloce');
     expect(spedite).toHaveLength(0);
+  });
+
+  it('modulo vuoto inviato subito: mostra i campi da correggere', async () => {
+    const { gestisci } = prepara();
+    await attesoErrore(await gestisci(richiesta({ tempo: 500 }), IP), 422, 'dati_non_validi');
   });
 
   it('origine: solo il sito', async () => {

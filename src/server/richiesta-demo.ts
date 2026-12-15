@@ -96,13 +96,15 @@ export function creaGestoreDemo(d: Dipendenze) {
 
       const trappola = dati[CAMPO_TRAPPOLA];
       if (trappola !== undefined && trappola !== null && trappola !== '') return rifiuta('non_accettata');
-      const tempo = testo(dati.tempo);
-      if (tempo && !(Number(tempo) >= TEMPO_MINIMO_MS)) return rifiuta('troppo_veloce');
 
       const esito = controllaCampi(dati);
       if ('errori' in esito) {
         return rifiuta('dati_non_validi', { errori: esito.errori }, Object.keys(esito.errori).join(','));
       }
+
+      // Dopo i campi: chi invia subito un modulo incompleto deve vedere che cosa correggere.
+      const tempo = testo(dati.tempo);
+      if (tempo && !(Number(tempo) >= TEMPO_MINIMO_MS)) return rifiuta('troppo_veloce');
 
       const letta = leggiConfigurazioneEmail(d.leggi);
       if ('daSistemare' in letta) return rifiuta('servizio_non_configurato', {}, letta.daSistemare.join(','));

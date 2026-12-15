@@ -1,0 +1,139 @@
+---
+// Card dei piani: compaiono solo quando in src/content/prezzi.ts `piani.visibili` diventa true.
+// Se ogni prezzo ha due valori ({ mensile, annuale }) compare anche la scelta del periodo.
+import { Check } from '@lucide/astro';
+import Pulsante from './Pulsante.astro';
+
+type Prezzo = string | { mensile: string; annuale: string };
+interface Props {
+  periodi: { mensile: string; annuale: string };
+  consigliato: string;
+  pulsante: string;
+  href: string;
+  elenco: readonly { nome: string; prezzo: Prezzo; consigliato: boolean; voci: readonly string[] }[];
+}
+const { periodi, consigliato, pulsante, href, elenco } = Astro.props;
+const aPeriodi = elenco.every((p) => typeof p.prezzo === 'object');
+---
+
+<div class="piani">
+  {aPeriodi && (
+    <fieldset>
+      <legend class="solo-lettori">{periodi.mensile} / {periodi.annuale}</legend>
+      <label><input type="radio" name="periodo" value="mensile" checked />{periodi.mensile}</label>
+      <label><input type="radio" name="periodo" value="annuale" />{periodi.annuale}</label>
+    </fieldset>
+  )}
+  <ul class="elenco">
+    {elenco.map((p) => (
+      <li class:list={['piano', { scelto: p.consigliato }]}>
+        <h3 class="titolo-card">{p.nome}</h3>
+        {p.consigliato && <p class="segnale">{consigliato}</p>}
+        {typeof p.prezzo === 'object' ? (
+          <><p class="prezzo mensile">{p.prezzo.mensile}</p><p class="prezzo annuale">{p.prezzo.annuale}</p></>
+        ) : <p class="prezzo">{p.prezzo}</p>}
+        <ul class="voci">{p.voci.map((v) => <li><Check size={20} stroke-width={2.4} aria-hidden="true" />{v}</li>)}</ul>
+        <Pulsante tipo={p.consigliato ? 'su-banner' : 'secondario'} href={href}>{pulsante}</Pulsante>
+      </li>
+    ))}
+  </ul>
+</div>
+
+<style>
+  .piani {
+    margin-top: 48px;
+  }
+
+  fieldset {
+    display: flex;
+    width: fit-content;
+    margin: 0 auto 28px;
+    padding: 4px;
+    border: 0;
+    border-radius: var(--raggio-scheda);
+    background: var(--passaggio);
+  }
+
+  fieldset label {
+    display: grid;
+    place-items: center;
+    min-height: 48px;
+    padding-inline: 20px;
+    border-radius: var(--raggio-controllo);
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  fieldset input {
+    position: absolute;
+    opacity: 0;
+  }
+
+  fieldset label:has(:checked) {
+    background: var(--superficie);
+    box-shadow: var(--ombra-scheda);
+  }
+
+  fieldset label:has(:focus-visible) {
+    outline: 2px solid var(--primario);
+  }
+
+  .piani:has([value='annuale']:checked) .mensile,
+  .piani:not(:has([value='annuale']:checked)) .annuale {
+    display: none;
+  }
+
+  .elenco {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    gap: 20px;
+  }
+
+  .piano {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 28px;
+    border-radius: var(--raggio-pannello);
+    background: var(--superficie);
+    box-shadow: 0 0 0 1px var(--bordo), var(--ombra-scheda);
+    overflow-wrap: anywhere;
+  }
+
+  .scelto {
+    color: var(--su-primario);
+    background: var(--primario) var(--sfumatura-banner);
+    box-shadow: var(--ombra-banner);
+  }
+
+  .segnale {
+    font-weight: 600;
+  }
+
+  .prezzo {
+    font: var(--titolo-sezione);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .voci {
+    display: grid;
+    gap: 10px;
+    margin-bottom: auto;
+    padding-bottom: 14px;
+  }
+
+  .voci li {
+    display: flex;
+    gap: 10px;
+  }
+
+  .voci :global(svg) {
+    flex: none;
+    margin-top: 3px;
+    color: var(--ok);
+  }
+
+  .scelto .voci :global(svg) {
+    color: var(--blu-ghiaccio);
+  }
+</style>

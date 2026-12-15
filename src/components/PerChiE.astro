@@ -1,0 +1,158 @@
+---
+import { Check } from '@lucide/astro';
+import { Picture } from 'astro:assets';
+import { perChiE } from '@/content/per-chi-e.ts';
+import profilo from '@/schermate/profilo-computer.png';
+import Icona from './Icona.astro';
+import Pulsante from './Pulsante.astro';
+
+const { consulente } = perChiE;
+---
+
+<section class="sezione sezione-sfumata" id="per-chi-e" aria-labelledby="titolo-per-chi-e">
+  <div class="contenitore">
+    <h2 class="titolo" id="titolo-per-chi-e">{perChiE.titolo}</h2>
+    <p class="introduzione">{perChiE.testo}</p>
+
+    <ul class="ruoli vetro">
+      {perChiE.ruoli.map((r) => (
+        <li>
+          <p class="ruolo"><Icona nome={r.icona} />{r.ruolo}</p>
+          <h3 class="titolo-card">{r.titolo}</h3>
+          <p class="testo">{r.testo}</p>
+        </li>
+      ))}
+    </ul>
+
+    <div class="consulente">
+      <div class="testi">
+        <p class="ruolo"><Icona nome={consulente.icona} />{consulente.ruolo}</p>
+        <h3>{consulente.titolo}</h3>
+        <p class="testo">{consulente.testo}</p>
+        <ul class="punti">
+          {consulente.punti.map((p) => <li><Check size={20} stroke-width={2.4} aria-hidden="true" />{p}</li>)}
+        </ul>
+        <Pulsante tipo="secondario" href={consulente.pulsante.href}>{consulente.pulsante.testo}</Pulsante>
+      </div>
+      <div class="schermata">
+        <Picture src={profilo} formats={['avif', 'webp']} fallbackFormat="webp" widths={[400, 600, 800, 1020]} sizes="min(100vw - 32px, 400px)" quality={74} alt={consulente.altMenu} />
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .ruoli {
+    margin-top: 32px;
+    padding: 0 20px;
+  }
+
+  .ruoli li {
+    min-width: 0;
+    padding-block: 24px;
+    overflow-wrap: break-word;
+  }
+
+  .ruoli li + li {
+    border-top: 1px solid var(--bordo-secondario);
+  }
+
+  .ruolo {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--testo-secondario);
+  }
+
+  .ruoli h3 {
+    margin-top: 16px;
+  }
+
+  .testo {
+    margin-top: 8px;
+    color: var(--testo-secondario);
+  }
+
+  .consulente {
+    display: grid;
+    gap: 32px;
+    margin-top: 48px;
+  }
+
+  .testi {
+    min-width: 0;
+    overflow-wrap: break-word;
+  }
+
+  .consulente h3 {
+    max-width: 18em;
+    margin-top: 16px;
+    font: var(--titolo-sezione);
+    letter-spacing: -0.022em;
+  }
+
+  .consulente .testo {
+    max-width: 34rem;
+  }
+
+  .punti {
+    display: grid;
+    gap: 10px;
+    margin-block: 20px 28px;
+    font-weight: 550;
+  }
+
+  .punti li {
+    display: flex;
+    gap: 10px;
+  }
+
+  .punti :global(svg) {
+    flex: none;
+    margin-top: 3px;
+    color: var(--primario);
+  }
+
+  .schermata {
+    max-width: 400px;
+  }
+
+  .schermata :global(img) {
+    width: 100%;
+    height: auto;
+    border-radius: var(--raggio-pannello);
+    box-shadow: 0 0 0 8px var(--vetro-scheda), var(--ombra-pannello);
+  }
+
+  @container sezione (width >= 54em) {
+    .ruoli {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      margin-top: 44px;
+      padding: 28px 0;
+    }
+
+    .ruoli li {
+      padding: 4px 28px;
+    }
+
+    .ruoli li + li {
+      border-top: 0;
+      border-left: 1px solid var(--bordo-secondario);
+    }
+
+    .consulente {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      align-items: center;
+      gap: 64px;
+      margin-top: 80px;
+    }
+
+    .schermata {
+      justify-self: end;
+    }
+  }
+</style>

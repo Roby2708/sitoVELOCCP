@@ -29,7 +29,7 @@ Aggiornato il 15/12/2026, ore 23:15. Sei il coordinatore: riparti da qui, non da
 ## Prossimo passo
 L'utente ha chiesto di lavorare tutta la notte **in questa sessione sul suo PC**, con ripresa automatica dopo ogni limite: non aprire una seconda sessione finché questa lavora.
 
-Fase 3 in corso: vedi `compiti.md`. Poi fase 4, consegna e miglioramenti.
+Fase 3 montata il 16/12 alle 00:16. In corso la fase 4 (giro 1 su 3): vedi `compiti.md`. Poi consegna e miglioramenti.
 
 ## Differenze tra il PC e il cloud
 La sezione «Ambiente» degli agenti descrive il PC dell'utente (`/mnt/c/…`, `~/strumenti-veloccp`, cartella temporanea, «niente git»). Nel cloud va aggiornata: percorsi del repository, `npm ci`, Playwright e sharp da installare fuori dal progetto. Se gli agenti non possono scriversi tra loro, i messaggi passano dal coordinatore. Salva spesso con commit e push sul repository.

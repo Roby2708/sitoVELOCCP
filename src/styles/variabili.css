@@ -30,6 +30,7 @@
   --testo-fantasma: #2c4263;
   --blu-notte: #0d1a2e;
   --testo-notte: #c7d5e6;
+  --bordo-notte: rgb(199 213 230 / 0.2);
 
   /* stati: sempre con icona e parola */
   --ok: #0c5132;
@@ -40,12 +41,29 @@
   --critico-fondo: #fecdd3;
   --critico-pieno: #c41230;
 
+  /* riquadri delle icone: dicono di che cosa si parla, non come sta */
+  --riquadro-azzurro: rgb(151 223 247 / 0.6);
+  --riquadro-azzurro-icona: #275186;
+  --riquadro-acciaio: rgb(95 152 191 / 0.26);
+  --riquadro-acciaio-icona: #2f5d93;
+  --riquadro-ambra: #ffedc9;
+  --riquadro-ambra-icona: #a35207;
+  --riquadro-rosso: #ffe1e6;
+  --riquadro-rosso-icona: #be123c;
+
   /* sfumature */
   --sfondo-pagina:
     radial-gradient(58% 48% at 10% 0%, rgb(151 223 247 / 0.6), transparent 70%),
     radial-gradient(46% 42% at 100% 28%, rgb(132 199 228 / 0.5), transparent 70%),
     radial-gradient(52% 46% at 58% 100%, rgb(95 152 191 / 0.3), transparent 70%),
     linear-gradient(160deg, #f0f9fd, #deeef8 55%, #d3e6f3);
+  /* sezioni sotto l'apertura: una luce sola, lontana dai testi lunghi */
+  --inizio-sezione: #e6f3fa;
+  --sfondo-sezione:
+    radial-gradient(40rem 32rem at 100% 12%, rgb(132 199 228 / 0.35), transparent 70%),
+    linear-gradient(180deg, var(--inizio-sezione), var(--fondo-pieno));
+  /* l'apertura sfuma nella sezione che segue, senza stacco */
+  --sfondo-apertura: linear-gradient(0deg, var(--inizio-sezione), transparent 10rem), var(--sfondo-pagina);
   --sfumatura-banner: linear-gradient(112deg, #275186 0%, #2d5a90 45%, #3a6999 100%);
   --luce-banner: radial-gradient(circle, rgb(151 223 247 / 0.62), transparent 66%);
   --sfumatura-laterale: linear-gradient(180deg, rgb(39 81 134 / 0.95), rgb(47 93 145 / 0.95) 58%, rgb(58 105 153 / 0.95));
@@ -71,6 +89,8 @@
   --filo-vetro: inset 0 0 0 1px var(--vetro-bordo);
   --ombra-scheda: 0 12px 28px -18px rgb(39 81 134 / 0.4);
   --ombra-pannello: 0 24px 48px -16px rgb(16 41 74 / 0.45);
+  --ombra-banner: inset 0 1px 0 rgb(255 255 255 / 0.25), 0 20px 38px -20px rgb(39 81 134 / 0.85);
+  --luce-riquadro: inset 0 1px 0 rgb(255 255 255 / 0.55);
   --ombra-primario: inset 0 1px 0 rgb(255 255 255 / 0.28), 0 8px 16px -10px rgb(39 81 134 / 0.9);
   --ombra-secondario: inset 0 0 0 1px var(--bordo-secondario), inset 0 1px 0 var(--superficie);
 
@@ -90,6 +110,7 @@
   --testo-introduttivo: 450 1.0625rem / 1.5883 var(--carattere);
   --testo-corrente: 400 1rem / 1.625 var(--carattere);
   --testo-nota: 400 0.875rem / 1.5715 var(--carattere);
+  --testo-etichetta: 550 0.875rem / 1.4 var(--carattere);
   --testo-pulsante: 650 1rem / 1.25 var(--carattere);
 
   /* misure */
@@ -136,6 +157,8 @@
 @media print {
   :root {
     --sfondo-pagina: none;
+    --sfondo-apertura: none;
+    --sfondo-sezione: none;
     --vetro-scheda: var(--superficie);
     --vetro-pannello: var(--superficie);
     --vetro-barra: var(--superficie);

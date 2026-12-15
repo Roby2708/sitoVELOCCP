@@ -1,0 +1,93 @@
+---
+// L'unico banner della pagina.
+import { Picture } from 'astro:assets';
+import { invito } from '@/content/invito.ts';
+import telefono from '@/schermate/menu.png';
+import Pulsante from './Pulsante.astro';
+---
+
+<section class="banner" aria-labelledby="titolo-invito">
+  <div class="testi">
+    <h2 class="titolo" id="titolo-invito">{invito.titolo}</h2>
+    <p>{invito.testo}</p>
+    <Pulsante tipo="su-banner" href={invito.pulsante.href} data-primario>{invito.pulsante.testo}</Pulsante>
+  </div>
+  {/* Ornamento: le stesse voci sono già descritte nella sezione delle funzioni. */}
+  <div class="telefono">
+    <Picture src={telefono} formats={['avif', 'webp']} fallbackFormat="webp" widths={[300, 600, 900]} sizes="300px" quality={70} alt="" />
+  </div>
+</section>
+
+<style>
+  .banner {
+    position: relative;
+    overflow: hidden;
+    margin-top: var(--tra-sezioni);
+    padding: 36px 24px;
+    border-radius: var(--raggio-pannello);
+    color: var(--su-primario);
+    background: var(--primario) var(--sfumatura-banner);
+    box-shadow: var(--ombra-banner);
+  }
+
+  /* la luce sta nell'angolo opposto al testo */
+  .banner::before {
+    content: '';
+    position: absolute;
+    right: -140px;
+    bottom: -220px;
+    width: 460px;
+    height: 460px;
+    background: var(--luce-banner);
+  }
+
+  .testi {
+    position: relative;
+    overflow-wrap: break-word;
+  }
+
+  .testi p {
+    max-width: 30rem;
+    margin-top: 12px;
+    font: var(--testo-introduttivo);
+  }
+
+  .testi :global(.pulsante) {
+    margin-top: 24px;
+  }
+
+  .testi :global(.pulsante:focus-visible) {
+    outline-color: var(--su-primario);
+  }
+
+  .telefono {
+    display: none;
+  }
+
+  @container sezione (width >= 54em) {
+    .banner {
+      padding: 72px 64px;
+    }
+
+    .testi {
+      max-width: 60%;
+    }
+
+    .telefono {
+      position: absolute;
+      top: 40px;
+      right: 72px;
+      display: block;
+      width: 300px;
+      padding: 8px;
+      border-radius: var(--raggio-pannello);
+      background: var(--blu-notte);
+    }
+
+    .telefono :global(img) {
+      width: 100%;
+      height: auto;
+      border-radius: var(--raggio-scheda);
+    }
+  }
+</style>

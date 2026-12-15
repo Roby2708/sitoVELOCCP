@@ -1,0 +1,92 @@
+---
+import { ChevronDown } from '@lucide/astro';
+import { domande } from '@/content/domande.ts';
+---
+
+<section class="domande" id="domande" aria-labelledby="titolo-domande">
+  <h2 class="titolo" id="titolo-domande">{domande.titolo}</h2>
+  <div class="elenco vetro">
+    {domande.voci.map((v) => (
+      <details name="domande" id={`domanda-${v.id}`}>
+        <summary><span>{v.domanda}</span><ChevronDown size={22} stroke-width={2} aria-hidden="true" /></summary>
+        <p>{v.risposta}</p>
+      </details>
+    ))}
+  </div>
+</section>
+
+<style>
+  .domande {
+    max-width: 53rem;
+    margin-inline: auto;
+  }
+
+  .elenco {
+    margin-top: 28px;
+  }
+
+  details + details {
+    border-top: 1px solid var(--bordo-secondario);
+  }
+
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 60px;
+    padding: 14px 18px;
+    border-radius: var(--raggio-scheda);
+    font-size: 1.0625rem;
+    font-weight: 650;
+    line-height: 1.4;
+    list-style: none;
+    cursor: pointer;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  summary span {
+    min-width: 0;
+    overflow-wrap: break-word;
+  }
+
+  summary:hover {
+    background: var(--passaggio);
+  }
+
+  summary :global(svg) {
+    flex: none;
+    color: var(--primario);
+    transition: transform var(--durata) var(--andamento);
+  }
+
+  [open] summary :global(svg) {
+    transform: rotate(180deg);
+  }
+
+  details p {
+    max-width: 44rem;
+    padding: 0 18px 20px;
+    color: var(--testo-secondario);
+  }
+
+  @media (min-width: 768px) {
+    .elenco {
+      margin-top: 36px;
+    }
+
+    summary,
+    details p {
+      padding-inline: 28px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    summary :global(svg) {
+      transition: none;
+    }
+  }
+</style>

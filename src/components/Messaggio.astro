@@ -1,0 +1,34 @@
+---
+// Pagine con un solo messaggio: 404 e richiesta ricevuta.
+import Pulsante from './Pulsante.astro';
+
+interface Collegamento {
+  testo: string;
+  href: string;
+}
+interface Props {
+  titolo: string;
+  testi: string[];
+  primario: Collegamento;
+  secondario?: Collegamento;
+}
+const { titolo, testi, primario, secondario } = Astro.props;
+---
+
+<div>
+  <h1>{titolo}</h1>
+  {testi.map((t) => <p class="introduzione">{t}</p>)}
+  <div class="azioni">
+    <Pulsante href={primario.href} data-primario>{primario.testo}</Pulsante>
+    {secondario && <Pulsante tipo="secondario" href={secondario.href}>{secondario.testo}</Pulsante>}
+  </div>
+</div>
+
+<style>
+  .azioni {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 28px;
+  }
+</style>

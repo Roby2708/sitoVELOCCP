@@ -1,0 +1,185 @@
+---
+// La sequenza: controllo, valore, non conformità. La linea è quella della giornata in apertura,
+// e finisce in rosso dove il valore esce dal limite.
+import type { ImageMetadata } from 'astro';
+import { Picture } from 'astro:assets';
+import { comeFunziona } from '@/content/come-funziona.ts';
+import passo1 from '@/schermate/passo-1.png';
+import passo2 from '@/schermate/passo-2.png';
+import passo2Telefono from '@/schermate/passo-2-telefono.png';
+import passo3 from '@/schermate/passo-3.png';
+
+const schermate: { src: ImageMetadata; classe?: string }[][] = [[{ src: passo1 }], [{ src: passo2, classe: 'largo' }, { src: passo2Telefono, classe: 'stretto' }], [{ src: passo3 }]];
+---
+
+<section class="sezione sezione-bianca" id="come-funziona" aria-labelledby="titolo-come-funziona">
+  <div class="contenitore">
+    <h2 class="titolo" id="titolo-come-funziona">{comeFunziona.titolo}</h2>
+    <p class="introduzione">{comeFunziona.testo}</p>
+
+    <ol>
+      {comeFunziona.passi.map((p, i) => (
+        <li>
+          <span class="numero" aria-hidden="true">{i + 1}</span>
+          <div class="testi">
+            <h3 class="titolo-card">{p.titolo}</h3>
+            <p>{p.testo}</p>
+          </div>
+          <div class="schermata">
+            {schermate[i].map((s) => (
+              <Picture
+                src={s.src}
+                formats={['avif', 'webp']}
+                fallbackFormat="webp"
+                widths={[360, 560, 750, 1125]}
+                sizes="(min-width: 1024px) 480px, min(100vw - 72px, 480px)"
+                quality={74}
+                alt={p.alt}
+                pictureAttributes={{ class: s.classe }}
+              />
+            ))}
+          </div>
+        </li>
+      ))}
+    </ol>
+    <p class="nota">{comeFunziona.nota}</p>
+  </div>
+</section>
+
+<style>
+  ol {
+    padding: 0;
+    margin-top: 32px;
+    list-style: none;
+  }
+
+  li {
+    position: relative;
+    display: grid;
+    grid-template-columns: 36px minmax(0, 1fr);
+    gap: 14px;
+    padding-bottom: 40px;
+  }
+
+  /* la linea tra un passo e l'altro */
+  li::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 16.5px;
+    width: 3px;
+    background: var(--primario);
+  }
+
+  li:last-child {
+    padding-bottom: 0;
+  }
+
+  li:last-child::before {
+    display: none;
+  }
+
+  .numero {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: var(--raggio-tondo);
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--su-primario);
+    background: var(--primario);
+  }
+
+  li:last-child .numero {
+    background: var(--critico-pieno);
+  }
+
+  .testi {
+    min-width: 0;
+    padding-top: 4px;
+    overflow-wrap: break-word;
+  }
+
+  .testi p {
+    margin-top: 6px;
+    color: var(--testo-secondario);
+  }
+
+  .schermata {
+    grid-column: 2;
+    max-width: 480px;
+  }
+
+  .schermata :global(img) {
+    width: 100%;
+    height: auto;
+    border-radius: var(--raggio-scheda);
+    box-shadow: 0 0 0 1px var(--bordo), var(--ombra-scheda);
+  }
+
+  .schermata :global(.largo) {
+    display: none;
+  }
+
+  .nota {
+    margin-top: 32px;
+    font: var(--testo-nota);
+    color: var(--testo-secondario);
+  }
+
+  @media (min-width: 640px) {
+    .schermata :global(.largo) {
+      display: block;
+    }
+
+    .schermata :global(.stretto) {
+      display: none;
+    }
+  }
+
+  @container sezione (width >= 60em) {
+    /* le colonne seguono le misure delle tre schermate, che così hanno lo stesso ingrandimento */
+    ol {
+      display: grid;
+      grid-template-columns: 375fr 560fr 392fr;
+      grid-template-rows: auto auto auto;
+      gap: 0 28px;
+      margin-top: 44px;
+    }
+
+    li {
+      grid-row: 1 / 4;
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: subgrid;
+      gap: 0;
+      padding: 0;
+    }
+
+    li::before {
+      top: 16.5px;
+      right: -28px;
+      bottom: auto;
+      left: 0;
+      width: auto;
+      height: 3px;
+    }
+
+    li:nth-child(2)::before {
+      background: linear-gradient(90deg, var(--primario) 70%, var(--critico-pieno));
+    }
+
+    .testi {
+      max-width: 26rem;
+      padding-block: 16px 22px;
+    }
+
+    .schermata {
+      grid-column: 1;
+      max-width: none;
+    }
+  }
+</style>

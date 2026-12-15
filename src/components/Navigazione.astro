@@ -1,34 +1,31 @@
 ---
 import { Menu, X } from '@lucide/astro';
+import { navigazione } from '@/content/navigazione.ts';
 import Logo from './Logo.astro';
 import Pulsante from './Pulsante.astro';
 
-const voci = [
-  { testo: 'Funzioni', href: '/#funzioni' },
-  { testo: 'Come funziona', href: '/#come-funziona' },
-  { testo: 'Per chi è', href: '/#per-chi-e' },
-  { testo: 'Prezzi', href: '/#prezzi' },
-  { testo: 'Domande', href: '/#domande' },
-];
+const { voci, demo, accedi } = navigazione;
+// Sulla pagina della demo il collegamento segna dove siamo e resta in secondo piano.
+const inDemo = Astro.url.pathname.startsWith(demo.href) ? 'page' : undefined;
 
 // L'indirizzo dell'app non è deciso: finché PUBLIC_APP_URL manca, «Accedi» non porta da nessuna parte.
 const app: string | undefined = import.meta.env.PUBLIC_APP_URL || undefined;
 ---
 
-<a class="salta" href="#contenuto">Vai al contenuto</a>
+<a class="salta" href="#contenuto">{navigazione.salta}</a>
 
 <header class="testata">
-  <nav class="barra" aria-label="Principale">
-    <a class="marchio" href="/" aria-label="veloCCP, pagina iniziale"><Logo altezza={28} /></a>
+  <nav class="barra" aria-label={navigazione.etichettaBarra}>
+    <a class="marchio" href="/" aria-label={navigazione.marchio}><Logo altezza={28} /></a>
 
     <ul class="voci">
       {voci.map((v) => <li><a href={v.href}>{v.testo}</a></li>)}
     </ul>
 
     <div class="azioni">
-      <Pulsante tipo="fantasma" class="accedi" href={app}>Accedi</Pulsante>
-      <Pulsante tipo="primario" class="demo" href="/richiedi-demo/">Richiedi una demo</Pulsante>
-      <button class="apri" type="button" popovertarget="menu-telefono" aria-label="Apri il menu">
+      <Pulsante tipo="fantasma" class="accedi" href={app}>{accedi}</Pulsante>
+      <Pulsante tipo="primario" class="demo" href={demo.href} aria-current={inDemo}>{demo.testo}</Pulsante>
+      <button class="apri" type="button" popovertarget="menu-telefono" aria-label={navigazione.apriMenu}>
         <Menu size={22} stroke-width={2} aria-hidden="true" />
       </button>
     </div>
@@ -36,14 +33,14 @@ const app: string | undefined = import.meta.env.PUBLIC_APP_URL || undefined;
 </header>
 
 <div id="menu-telefono" class="pannello" popover>
-  <nav aria-label="Menu">
-    <button class="chiudi" type="button" popovertarget="menu-telefono" popovertargetaction="hide" aria-label="Chiudi il menu" autofocus>
+  <nav aria-label={navigazione.etichettaMenu}>
+    <button class="chiudi" type="button" popovertarget="menu-telefono" popovertargetaction="hide" aria-label={navigazione.chiudiMenu} autofocus>
       <X size={22} stroke-width={2} aria-hidden="true" />
     </button>
     <ul>
       {voci.map((v) => <li><a href={v.href}>{v.testo}</a></li>)}
-      <li><a href="/richiedi-demo/">Richiedi una demo</a></li>
-      <li class="stacco"><a href={app}>Accedi</a></li>
+      <li><a href={demo.href} aria-current={inDemo}>{demo.testo}</a></li>
+      <li class="stacco"><a href={app}>{accedi}</a></li>
     </ul>
   </nav>
 </div>

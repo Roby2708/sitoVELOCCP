@@ -25,7 +25,7 @@ const ambiente = {
   PROXY_FIDATI: '1',
 };
 
-const server = { command: 'node ./dist/server/entry.mjs', cwd: '..', reuseExistingServer: false, timeout: 30_000 };
+const server = { command: 'npm start', cwd: '..', reuseExistingServer: false, timeout: 30_000 };
 
 export default defineConfig({
   testDir: './sito',

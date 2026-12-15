@@ -3,19 +3,22 @@
 // 9 fatti e 7 ancora da fare, dalle 23:00.
 import { Check, Clock } from '@lucide/astro';
 
+import { apertura } from '@/content/apertura.ts';
+
 const fatti = 9;
 const mancanti = 7;
+const testi = apertura.giornata;
 ---
 
-<div class="giornata" role="img" aria-label={`Giornata di esempio: ${fatti} controlli fatti su ${fatti + mancanti}, ${mancanti} da fare dalle 23:00.`}>
-  <div class="gruppo fatti" style={`--n:${fatti}`}>
-    <p class="etichetta"><Check size={16} stroke-width={2.6} />{`${fatti} controlli fatti`}</p>
+<div class="giornata" role="img" aria-label={testi.etichetta}>
+  <div class="gruppo fatti">
+    <p class="etichetta"><Check size={16} stroke-width={2.6} />{testi.fatti}</p>
     <div class="fila">
       {Array.from({ length: fatti }, () => <span class="segno"><Check stroke-width={3} /></span>)}
     </div>
   </div>
-  <div class="gruppo mancano" style={`--n:${mancanti}`}>
-    <p class="etichetta"><Clock size={16} stroke-width={2.4} />{`${mancanti} da fare dalle 23:00`}</p>
+  <div class="gruppo mancano">
+    <p class="etichetta"><Clock size={16} stroke-width={2.4} />{testi.mancanti}</p>
     <div class="fila">
       {Array.from({ length: mancanti }, () => <span class="segno"><Clock stroke-width={2.2} /></span>)}
     </div>
@@ -51,7 +54,8 @@ const mancanti = 7;
   .fila {
     position: relative;
     display: grid;
-    grid-template-columns: repeat(var(--n), 1fr);
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
     align-items: center;
     height: 36px;
   }

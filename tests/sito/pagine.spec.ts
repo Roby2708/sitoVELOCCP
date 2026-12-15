@@ -45,7 +45,7 @@ for (const percorso of TUTTE) {
       test(`nessuno sbordo alle sette larghezze, testo al ${testo}%`, async ({ page }) => {
         await page.setViewportSize({ width: 360, height: 800 });
         await page.goto(percorso);
-        if (testo !== 100) await page.addStyleTag({ content: `html{font-size:${testo}%!important}` });
+        await page.evaluate((t) => (document.documentElement.style.fontSize = `${t}%`), testo);
         await page.evaluate(() => document.fonts.ready);
         const difetti: string[] = [];
         for (const width of LARGHEZZE) {

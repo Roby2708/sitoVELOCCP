@@ -1,0 +1,71 @@
+---
+import { prezzi } from '@/content/prezzi.ts';
+import Piani from './Piani.astro';
+import Pulsante from './Pulsante.astro';
+
+const { piani } = prezzi;
+---
+
+<section class="sezione sezione-bianca" id="prezzi" aria-labelledby="titolo-prezzi">
+  <div class="contenitore">
+    <div class="due">
+      <div class="testi">
+        <h2 class="titolo" id="titolo-prezzi">{prezzi.titolo}</h2>
+        <p class="introduzione">{prezzi.testo}</p>
+        <Pulsante href={prezzi.pulsante.href} data-primario>{prezzi.pulsante.testo}</Pulsante>
+      </div>
+      <ol>
+        {prezzi.passi.map((p) => (
+          <li>
+            <h3 class="titolo-card">{p.titolo}</h3>
+            <p>{p.testo}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+    {piani.visibili && <Piani {...piani} href={prezzi.pulsante.href} />}
+  </div>
+</section>
+
+<style>
+  .due {
+    display: grid;
+    gap: 36px;
+  }
+
+  .testi {
+    min-width: 0;
+  }
+
+  .testi :global(.pulsante) {
+    margin-top: 24px;
+  }
+
+  ol {
+    min-width: 0;
+    padding: 0;
+    list-style: none;
+    overflow-wrap: break-word;
+  }
+
+  li {
+    padding-block: 20px;
+    border-top: 1px solid var(--bordo);
+  }
+
+  li:last-child {
+    border-bottom: 1px solid var(--bordo);
+  }
+
+  li p {
+    margin-top: 4px;
+    color: var(--testo-secondario);
+  }
+
+  @container sezione (width >= 54em) {
+    .due {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 80px;
+    }
+  }
+</style>

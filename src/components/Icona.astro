@@ -1,0 +1,55 @@
+---
+// Le icone nominate nei testi di src/content: aggiungerne una lì vuol dire aggiungerla anche qui.
+import {
+  Bell, BuildingComplex, Calculator, Calendar, ClipboardCheck, ClipboardList, Folder, Package,
+  QrCode, Siren, Smartphone, Store, Tag, TriangleAlert, Users, Wrench,
+} from '@lucide/astro';
+
+const icone = {
+  bell: Bell, 'building-2': BuildingComplex, calculator: Calculator, calendar: Calendar,
+  'clipboard-check': ClipboardCheck, 'clipboard-list': ClipboardList, folder: Folder, package: Package,
+  'qr-code': QrCode, siren: Siren, smartphone: Smartphone, store: Store, tag: Tag,
+  'triangle-alert': TriangleAlert, users: Users, wrench: Wrench,
+};
+
+interface Props {
+  nome: keyof typeof icone;
+  tono?: 'azzurro' | 'acciaio' | 'ambra' | 'rosso';
+}
+const { nome, tono = 'azzurro' } = Astro.props;
+const Segno = icone[nome];
+---
+
+<span class:list={['riquadro', tono]} aria-hidden="true"><Segno size={22} stroke-width={2} /></span>
+
+<style>
+  .riquadro {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: var(--raggio-controllo);
+    box-shadow: var(--luce-riquadro);
+  }
+
+  .azzurro {
+    color: var(--riquadro-azzurro-icona);
+    background: var(--riquadro-azzurro);
+  }
+
+  .acciaio {
+    color: var(--riquadro-acciaio-icona);
+    background: var(--riquadro-acciaio);
+  }
+
+  .ambra {
+    color: var(--riquadro-ambra-icona);
+    background: var(--riquadro-ambra);
+  }
+
+  .rosso {
+    color: var(--riquadro-rosso-icona);
+    background: var(--riquadro-rosso);
+  }
+</style>

@@ -1,7 +1,8 @@
 // Ricava le schermate provvisorie da prodotto.html.
 // Serve Playwright e sharp, che stanno fuori dal progetto:
 //   STRUMENTI=~/strumenti-veloccp node src/schermate/esporta.mjs
-// Esce: src/schermate/*.png, che Astro converte in AVIF e WebP nelle misure usate dalle pagine.
+// Esce: src/schermate/*.png, che Astro converte in AVIF e WebP nelle misure usate dalle pagine,
+// e public/condivisione.png (immagine per i social, da condivisione.html).
 import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -16,10 +17,20 @@ const VISTE = [
   ['telefono', '.telw:not([hidden]) .tel', 3],
   ['menu', '.telw:not([hidden]) .tel', 3],
   ['profilo', '.telw:not([hidden]) .tel', 3],
+  ['menu-computer', '.side', 3],
+  // quarto valore: rettangolo da ritagliare, in px, dentro l'elemento
+  ['profilo-computer', '#desk', 3, { x: 1100, y: 0, width: 340, height: 520 }],
+  ['passo-1', '.telw:not([hidden]) .tel', 3, { x: 0, y: 528, width: 375, height: 312 }],
+  ['passo-2', '.ritaglio', 3],
+  ['passo-2-telefono', '.ritaglio', 3],
+  ['passo-3', '.ritaglio', 3],
 ];
+// Per rifarne solo alcune: node src/schermate/esporta.mjs passo-1 passo-3
+const scelte = process.argv.slice(2);
 
 const browser = await chromium.launch({ args: ['--allow-file-access-from-files'] });
-for (const [vista, selettore, scala] of VISTE) {
+for (const [vista, selettore, scala, clip] of VISTE) {
+  if (scelte.length && !scelte.includes(vista)) continue;
   const pagina = await browser.newPage({ viewport: { width: 1440, height: 1100 }, deviceScaleFactor: scala });
   await pagina.goto(`${pathToFileURL(join(qui, 'prodotto.html'))}?vista=${vista}`);
   await pagina.evaluate(() => document.fonts.ready);
@@ -34,7 +45,18 @@ for (const [vista, selettore, scala] of VISTE) {
     return { inter: document.fonts.check("14px 'Inter Variable'"), tagliati, alti };
   }, selettore);
   console.log(vista, JSON.stringify(esito));
-  await pagina.locator(selettore).screenshot({ path: join(qui, `${vista}.png`) });
+  const path = join(qui, `${vista}.png`);
+  const elemento = pagina.locator(selettore);
+  if (clip) {
+    const b = await elemento.boundingBox();
+    await pagina.screenshot({ path, fullPage: true, clip: { ...clip, x: b.x + clip.x, y: b.y + clip.y } });
+  } else await elemento.screenshot({ path, omitBackground: vista === 'menu-computer' });
   await pagina.close();
+}
+if (!scelte.length || scelte.includes('condivisione')) {
+  const pagina = await browser.newPage({ viewport: { width: 1200, height: 630 } });
+  await pagina.goto(pathToFileURL(join(qui, 'condivisione.html')).href);
+  await pagina.evaluate(() => document.fonts.ready);
+  await pagina.screenshot({ path: join(qui, '../../public/condivisione.png') });
 }
 await browser.close();

@@ -1,0 +1,134 @@
+---
+// A sinistra il menu vero del programma, a destra che cosa ci fai: le card seguono lo stesso ordine.
+import { Picture } from 'astro:assets';
+import { funzioni } from '@/content/funzioni.ts';
+import menu from '@/schermate/menu-computer.png';
+import Icona from './Icona.astro';
+---
+
+<section class="funzioni sezione sezione-sfumata" id="funzioni" aria-labelledby="titolo-funzioni">
+  <div class="contenitore">
+    <h2 class="titolo" id="titolo-funzioni">{funzioni.titolo}</h2>
+    <p class="introduzione">{funzioni.testo}</p>
+
+    <div class="corpo">
+      <div class="menu">
+        <Picture src={menu} formats={['avif', 'webp']} fallbackFormat="webp" widths={[284, 568, 852]} sizes="284px" quality={72} alt={funzioni.altMenu} />
+      </div>
+      <ul class="card">
+        {funzioni.card.map((c) => (
+          <li class:list={['vetro', c.id]}>
+            <Icona nome={c.icona} tono={c.tono} />
+            <div>
+              <h3 class="titolo-card">{c.titolo}</h3>
+              <p>{c.testo}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="sempre">
+      <h3 class="titolo-card">{funzioni.sempre.titolo}</h3>
+      <ul>
+        {funzioni.sempre.voci.map((v) => <li><Icona nome={v.icona} tono={v.icona === 'siren' ? 'rosso' : 'acciaio'} />{v.testo}</li>)}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .corpo {
+    margin-top: 32px;
+  }
+
+  .menu {
+    display: none;
+  }
+
+  .card {
+    display: grid;
+    gap: 12px;
+  }
+
+  .card li {
+    display: flex;
+    gap: 14px;
+    min-width: 0;
+    padding: 18px 16px;
+  }
+
+  .card li > div {
+    min-width: 0;
+    overflow-wrap: break-word;
+  }
+
+  .card h3 {
+    font-size: 1.125rem;
+  }
+
+  .card p {
+    margin-top: 6px;
+    color: var(--testo-secondario);
+  }
+
+  .sempre {
+    margin-top: 40px;
+  }
+
+  .sempre ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: 16px 32px;
+    margin-top: 16px;
+  }
+
+  .sempre li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 550;
+    line-height: 1.4;
+  }
+
+  @container sezione (width >= 44em) {
+    .card {
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .card li {
+      flex-direction: column;
+      padding: 22px;
+    }
+
+    .card .controlli {
+      flex-direction: row;
+      grid-column: 1 / -1;
+    }
+  }
+
+  @container sezione (width >= 64em) {
+    .corpo {
+      display: grid;
+      grid-template-columns: 284px 1fr;
+      gap: 32px;
+      margin-top: 44px;
+    }
+
+    .menu {
+      display: block;
+    }
+
+    .menu :global(img) {
+      width: 284px;
+      height: auto;
+      border-radius: var(--raggio-pannello);
+      box-shadow: var(--ombra-pannello);
+    }
+
+    .sempre {
+      margin-top: 56px;
+    }
+  }
+</style>

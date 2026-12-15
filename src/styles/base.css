@@ -83,6 +83,45 @@ ul {
   white-space: nowrap;
 }
 
+/* Sezioni: le soglie interne sono in em rispetto a questo contenitore, così seguono il testo ingrandito. */
+.sezione {
+  container: sezione / inline-size;
+  padding-block: var(--tra-sezioni);
+}
+
+.sezione-sfumata {
+  background: var(--sfondo-sezione);
+}
+
+.sezione-bianca {
+  background: var(--superficie);
+}
+
+.titolo {
+  max-width: 22em;
+  overflow-wrap: break-word;
+  font: var(--titolo-sezione);
+  letter-spacing: -0.022em;
+}
+
+.titolo-card {
+  font: var(--titolo-card);
+  letter-spacing: -0.012em;
+}
+
+.introduzione {
+  max-width: 40rem;
+  margin-top: 12px;
+  font: var(--testo-introduttivo);
+  color: var(--testo-secondario);
+}
+
+.vetro {
+  border-radius: var(--raggio-scheda);
+  background: var(--vetro-scheda);
+  box-shadow: var(--filo-vetro), var(--ombra-scheda);
+}
+
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
