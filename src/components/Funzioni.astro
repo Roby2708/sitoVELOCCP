@@ -111,9 +111,13 @@ import Icona from './Icona.astro';
   @container sezione (width >= 64em) {
     .corpo {
       display: grid;
-      grid-template-columns: 284px 1fr;
+      grid-template-columns: auto 1fr;
       gap: 32px;
       margin-top: 44px;
+    }
+
+    .card {
+      align-content: start;
     }
 
     .menu {
@@ -129,6 +133,13 @@ import Icona from './Icona.astro';
 
     .sempre {
       margin-top: 56px;
+    }
+  }
+
+  /* Con più spazio i testi vanno meno a capo: il menu si stringe per finire dove finiscono le card. */
+  @container sezione (width >= 76em) {
+    .menu :global(img) {
+      width: 248px;
     }
   }
 </style>

@@ -1,6 +1,6 @@
 # Passaggio di consegne per la nuova sessione
 
-Aggiornato il 15/12/2026, ore 23:15. Sei il coordinatore: riparti da qui, non da capo.
+Aggiornato il 16/12/2026, ore 00:50. Sei il coordinatore: riparti da qui, non da capo.
 
 ## Leggi in quest'ordine
 1. `PROMPT-SITO-VELOCCP.md`: il mandato dell'utente, vale per intero.
@@ -20,16 +20,26 @@ Aggiornato il 15/12/2026, ore 23:15. Sei il coordinatore: riparti da qui, non da
 ## A che punto siamo
 - **Concorrenti:** fatto, 7 siti visti. Quasi tutti offrono prova gratuita o download; 5 su 7 mostrano i prezzi. Chiesto all'utente se c'è una prova gratuita: nessuna risposta.
 - **Aperture:** fatte. Preferita la 1, «Vedi subito quali controlli HACCP mancano oggi». La scelta è dell'utente.
-- **Modulo demo:** lato server fatto, 58 test su 58. Mancano il modulo in pagina, `/richiesta-ricevuta/` (accordo in `lavoro/modulo.md` confermato).
+- **Modulo demo:** finito e provato dall'inizio alla fine nei tre browser con un server email finto; 63 test su 63.
 - **`security: { checkOrigin: false }` in `astro.config.ts`:** approvato dal coordinatore, perché l'origine la controlla `src/server/protezioni.ts`. Serve all'invio senza JavaScript. Fatto e provato sulla build: stessa origine arriva ai controlli, altra origine 403.
 - **Logo SVG:** pronto, `lavoro/verifica-1/logo-confronto.png`.
 - **Apertura:** montata, immagini in `lavoro/verifica-1/apertura-*.png` (360, 390, 768, 1440, 1920). Il coordinatore ha guardato 1440 e 390: buone. Copia pulita: installazione, build e 58 test passano; nessuno scorrimento orizzontale né errori in console a sette larghezze in Chromium, Firefox e WebKit. `qualita` la sta provando a fondo.
 - `npm audit`: 5 avvisi medi nella catena `css-what` → `svgo` → Astro. Da ricontrollare prima di pubblicare.
 
 ## Prossimo passo
-L'utente ha chiesto di lavorare tutta la notte **in questa sessione sul suo PC**, con ripresa automatica dopo ogni limite: non aprire una seconda sessione finché questa lavora.
+**IN PAUSA dal 16/12/2026, ore 00:50, su richiesta dell'utente.** La sveglia è cancellata e gli agenti sono fermi. Si riparte solo quando l'utente scrive «riprendi».
 
-Fase 3 montata il 16/12 alle 00:16. In corso la fase 4 (giro 1 su 3): vedi `compiti.md`. Poi consegna e miglioramenti.
+Stato: sito completo e montato. Al momento della pausa: tipi senza errori, 63 test del modulo su 63. Giro 1 di 3 del controllo sospeso, non concluso.
+
+Alla ripresa, nell'ordine:
+1. Vedere se i quattro agenti rispondono; se non ci sono più, ricrearli da `.claude/agents/`.
+2. `frontend` è stato interrotto durante il controllo finale della sua consegna: deve confermare che cosa ha corretto (consulente, pulsante nella pagina demo, vuoto nelle card, titolo «Invio non confermato», problema 7) e chiudere i problemi 8 e 10.
+3. `backend`: problema 9.
+4. `qualita`: finire il giro 1 da «Da fare alla ripresa» in `lavoro/qualita/problemi.md`.
+5. Rimettere la ripresa automatica solo se l'utente la vuole ancora.
+6. Consegna finale (sezione 6 del mandato), poi miglioramenti concreti.
+
+Lavora una sola sessione per volta.
 
 ## Differenze tra il PC e il cloud
 La sezione «Ambiente» degli agenti descrive il PC dell'utente (`/mnt/c/…`, `~/strumenti-veloccp`, cartella temporanea, «niente git»). Nel cloud va aggiornata: percorsi del repository, `npm ci`, Playwright e sharp da installare fuori dal progetto. Se gli agenti non possono scriversi tra loro, i messaggi passano dal coordinatore. Salva spesso con commit e push sul repository.

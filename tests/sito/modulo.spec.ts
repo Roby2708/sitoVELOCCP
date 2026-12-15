@@ -101,6 +101,13 @@ test('vuoto: non si invia, il focus va sul primo campo e si capisce che cosa man
   await expect(riuscita(page)).toHaveCount(0);
 });
 
+test('vuoto e inviato subito: indica i campi da compilare, non di aspettare', async ({ page }) => {
+  await page.goto(PAGINA);
+  await invia(page).click();
+  await expect(campo(page, 'nome')).toBeFocused();
+  for (const nome of OBBLIGATORI) expect(await segnalato(page, nome), nome).toBe(true);
+});
+
 /** Segnalato dalla pagina (messaggio collegato al campo) o dal controllo del browser. */
 async function segnalato(page: Page, nome: string) {
   return campo(page, nome).evaluate((e) => {

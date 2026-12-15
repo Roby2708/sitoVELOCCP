@@ -37,7 +37,7 @@ export const perChiE = {
       'Scadenze di contratti, attestati e manutenzioni',
     ],
     altMenu:
-      "Menu del profilo aperto sul computer, con dati di esempio: tra le voci ci sono «I miei clienti», riservata al consulente, e «Crea un'altra azienda».",
+      "Menu del profilo di una consulente HACCP, sul computer, con dati di esempio: tra le voci ci sono «I miei clienti» e «Crea un'altra azienda».",
     pulsante: { testo: 'Richiedi una demo per consulenti', href: '/richiedi-demo/' },
   },
 } as const;

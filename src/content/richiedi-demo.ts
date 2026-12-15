@@ -36,7 +36,8 @@ export const richiediDemo = {
     titolo: 'Richiesta non inviata',
     /** Prima del contatto ricevuto dal server, sotto il messaggio di errore. */
     contatto: 'Puoi anche scriverci a',
-    /** `fetch` fallito o risposta illeggibile: seguito dal contatto. */
+    /** `fetch` fallito o risposta illeggibile: titolo al posto di `titolo`, testo seguito dal contatto. */
+    titoloIncerto: 'Invio non confermato',
     esitoIncerto: 'Non sappiamo se la richiesta è arrivata. Riprova, oppure scrivici a',
   },
   /** Solo con stato 200 e `ok: true`, insieme al `messaggio` del server. */

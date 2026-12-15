@@ -27,7 +27,7 @@ const campi = (Object.keys(regole) as Nome[]).map((nome) => {
 ---
 
 <div class="vetro foglio">
-  <form method="post" action="/api/demo" data-in-corso={modulo.inCorso} data-esito-incerto={errori.esitoIncerto} data-contatto={contatto} data-prima-del-contatto={errori.contatto}>
+  <form method="post" action="/api/demo" data-in-corso={modulo.inCorso} data-titolo-errore={errori.titolo} data-titolo-incerto={errori.titoloIncerto} data-esito-incerto={errori.esitoIncerto} data-contatto={contatto} data-prima-del-contatto={errori.contatto}>
     <p class="nota">{modulo.obbligatori}</p>
 
     {campi.map(({ nome, testi, obbligatorio, attributi }) => (
@@ -109,7 +109,8 @@ const campi = (Object.keys(regole) as Nome[]).map((nome) => {
       else campo.removeAttribute('aria-invalid');
     };
 
-    const mostraAvviso = (testo: string, contatto = '') => {
+    const mostraAvviso = (titolo: string, testo: string, contatto = '') => {
+      trova('.avviso-titolo').textContent = titolo;
       trova('.avviso-testo').textContent = testo;
       trova('.avviso-contatto').textContent = contatto;
       avviso.hidden = false;
@@ -160,13 +161,13 @@ const campi = (Object.keys(regole) as Nome[]).map((nome) => {
       }
 
       if (!risposta || typeof risposta.messaggio !== 'string') {
-        mostraAvviso(`${modulo.dataset.esitoIncerto} ${modulo.dataset.contatto}.`);
+        mostraAvviso(modulo.dataset.titoloIncerto!, `${modulo.dataset.esitoIncerto} ${modulo.dataset.contatto}.`);
         return;
       }
 
       const sbagliati = Object.entries(risposta.errori ?? {});
       if (!sbagliati.length) {
-        mostraAvviso(risposta.messaggio, `${modulo.dataset.primaDelContatto} ${risposta.contatto ?? modulo.dataset.contatto}.`);
+        mostraAvviso(modulo.dataset.titoloErrore!, risposta.messaggio, `${modulo.dataset.primaDelContatto} ${risposta.contatto ?? modulo.dataset.contatto}.`);
         return;
       }
       for (const [nome, messaggio] of sbagliati) segna(nome, messaggio);

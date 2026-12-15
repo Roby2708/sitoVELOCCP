@@ -1570,7 +1570,7 @@
                 <button class="mi"><i data-i="clock"></i>I miei accessi e i miei dati</button>
                 <hr />
                 <button class="mi">
-                  <i data-i="users"></i>I miei clienti<span class="bd n">solo consulente</span>
+                  <i data-i="users"></i>I miei clienti
                 </button>
                 <button class="mi"><i data-i="building"></i>Crea un'altra azienda</button>
                 <hr />
@@ -2367,7 +2367,18 @@
         return r;
       }
       const schede = document.querySelectorAll('#p-cruscotto .g2 > .card');
-      if (vista === 'profilo-computer') document.getElementById('menu').hidden = false;
+      if (vista === 'profilo-computer') {
+        // «I miei clienti» è una voce del consulente: il menu si mostra con una persona che ha quel ruolo.
+        const menu = document.getElementById('menu');
+        menu.hidden = false;
+        const utente = [...document.querySelectorAll('#desk .av')].find((e) => !menu.contains(e)).parentElement;
+        utente.querySelector('b').textContent = 'Elena Conti';
+        utente.querySelector('small').textContent = 'Consulente HACCP';
+        menu.querySelector('.who b').textContent = 'Elena Conti';
+        menu.querySelector('.who small').textContent = 'elena@esempio.it · Consulente HACCP';
+        document.querySelectorAll('#desk .av').forEach((e) => { e.textContent = 'EC'; });
+        document.querySelector('#p-cruscotto .hero h2').textContent = 'Buonasera, Elena';
+      }
       if (vista === 'passo-2') ritaglio(schede[2], 560, 312);
       if (vista === 'passo-3') ritaglio(schede[3], 392, 312);
       if (vista === 'passo-2-telefono') {

@@ -5,8 +5,8 @@ import Logo from './Logo.astro';
 import Pulsante from './Pulsante.astro';
 
 const { voci, demo, accedi } = navigazione;
-// Sulla pagina della demo il collegamento segna dove siamo e resta in secondo piano.
-const inDemo = Astro.url.pathname.startsWith(demo.href) ? 'page' : undefined;
+// Nella pagina della demo il collegamento porterebbe dove si è già.
+const inDemo = Astro.url.pathname.startsWith(demo.href);
 
 // L'indirizzo dell'app non è deciso: finché PUBLIC_APP_URL manca, «Accedi» non porta da nessuna parte.
 const app: string | undefined = import.meta.env.PUBLIC_APP_URL || undefined;
@@ -24,7 +24,7 @@ const app: string | undefined = import.meta.env.PUBLIC_APP_URL || undefined;
 
     <div class="azioni">
       <Pulsante tipo="fantasma" class="accedi" href={app}>{accedi}</Pulsante>
-      <Pulsante tipo="primario" class="demo" href={demo.href} aria-current={inDemo}>{demo.testo}</Pulsante>
+      {!inDemo && <Pulsante tipo="primario" class="demo" href={demo.href}>{demo.testo}</Pulsante>}
       <button class="apri" type="button" popovertarget="menu-telefono" aria-label={navigazione.apriMenu}>
         <Menu size={22} stroke-width={2} aria-hidden="true" />
       </button>
@@ -39,7 +39,7 @@ const app: string | undefined = import.meta.env.PUBLIC_APP_URL || undefined;
     </button>
     <ul>
       {voci.map((v) => <li><a href={v.href}>{v.testo}</a></li>)}
-      <li><a href={demo.href} aria-current={inDemo}>{demo.testo}</a></li>
+      {!inDemo && <li><a href={demo.href}>{demo.testo}</a></li>}
       <li class="stacco"><a href={app}>{accedi}</a></li>
     </ul>
   </nav>

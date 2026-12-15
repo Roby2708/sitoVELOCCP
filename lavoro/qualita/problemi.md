@@ -11,6 +11,95 @@ Schermate in `schermate-problemi/`. Un problema si chiude solo dopo averlo ripro
 | 4 | Minore | frontend | Senza sfocatura, barra e menu lasciano leggere il testo sotto | Chiuso al secondo giro; aspetto da vedere su Safari e Firefox veri |
 | 5 | Minore | frontend | Il menu del telefono resta aperto passando alla larghezza da computer | Chiuso al secondo giro |
 | 6 | Minore | frontend | Maiusc+Tab a menu appena aperto porta il focus sul logo, coperto dal menu | Chiuso: riprovato nei tre browser |
+| 7 | Grave | frontend | Banner su telefono: il testo sotto il titolo ha contrasto insufficiente | Corretto da `frontend` (build delle 00:41), **da riprovare** |
+| 8 | Minore | frontend | «Registri il valore dal telefono»: da computer la schermata è quella del computer | Aperto |
+| 9 | Minore | backend | Servizio email spento: il messaggio dice due volte di scrivere | Aperto |
+| 10 | Minore | frontend | `npm audit`: 5 segnalazioni moderate, da `css-what` (dentro `svgo`, dentro Astro) | Aperto, da valutare |
+
+## Controllo completo, giro 1 di 3: SOSPESO il 16 dicembre 2026 alle 00:43
+
+Pausa chiesta dall'utente. Il giro non è concluso. Prove fatte su due copie dei file di lavoro: A (00:16) e B (00:31). Non comprendono le ultime correzioni, build delle 00:41.
+
+### Prove concluse
+
+| Prova | Copia | Risultato |
+|---|---|---|
+| Installazione pulita e build | A, B | 0 errori |
+| Test di `backend` | A, B | 61 su 61, poi 63 su 63 |
+| Test del sito in Chromium, Firefox, WebKit | A, B | 303 su 303, tutte e due le volte |
+| Testo a 125, 150, 175 e 200%, sei pagine, da 320 a 1280 px; larghezze da 320 a 1940 px | A | Nessuno scorrimento orizzontale nei tre browser |
+| axe, sei pagine a 390 e 1440 px, più domande aperte, menu, errori, invio respinto e riuscito | A | Nessuna violazione nei tre browser. I contrasti che axe non sa valutare li ho misurati a parte |
+| Contrasti misurati sui pixel, home, demo, privacy e 404 a 390, 768 e 1440 px | B | Solo il problema 7. Altri testi almeno 4,59:1 |
+| Lighthouse su telefono, 3 giri per pagina | A | Home 99/100/100/100, LCP 2,0–2,1 s; demo e privacy 100 in tutto |
+| Lighthouse, pagina demo, 3 giri | B | 100 in tutto |
+| Meno movimento | A | Nessuno spostamento, solo il cambio di colore del pulsante |
+| Meno trasparenza, home e demo (solo Chromium) | A | Niente vetro; restano tenui solo i riquadri delle icone |
+| Senza JavaScript | A | Tutti i titoli di sezione visibili |
+| Modulo, stati | A | In corso, errori, invio respinto e riuscito a posto; il focus va sul messaggio |
+| Dominio e «Accedi» finti in compilazione | A | Canonical, sitemap, robots, immagine di condivisione e collegamento «Accedi» corretti |
+| Grafica a 390 e 1440 px | A, B in parte | Colori, raggi, spazi e caratteri come da linee guida, salvo le voci «Da confermare» |
+
+### Da fare alla ripresa, su una copia dello stato salvato in git
+
+- Riprovare il problema 7 nei tre browser, da 320 a 1440 px.
+- Lanciare la prova nuova «vuoto e inviato subito» in `tests/sito/modulo.spec.ts`: **aggiunta, ma non ho un risultato**. A mano, sulla copia B, il comportamento era giusto nei tre browser.
+- Ripetere axe e Lighthouse della home sulla versione nuova: li avevo avviati, ma i risultati sono andati persi.
+- Avviso «Invio non confermato» e barra della pagina demo senza pulsante, nuovi dopo la copia A.
+- Rileggere tutti i testi nella versione finale: refusi e riscontro con l'anteprima.
+- Guardare le pagine a 768, 1024 e 1920 px, privacy e cookie per intero.
+- Completare il confronto con i concorrenti e la lettura «da ristoratore».
+- Inviare l'elenco unico a tutti e il riepilogo al coordinatore.
+
+Non provabili qui: Safari e Firefox veri, telefoni veri, lettori di schermo, sfocatura in Firefox e WebKit.
+
+### Confronto finale, prime note
+
+Solo la prima schermata, accanto a SimpleHACCP, AutoHACCP e KitchenTrace (schermate del 15 dicembre).
+
+- **Più chiaro:** il titolo dice che cosa cambia oggi; il prodotto si vede dritto e leggibile, computer e telefono insieme; su telefono la demo e l'inizio della schermata stanno nella prima vista.
+- **Più debole:** mancano prezzi, prova gratuita, chi c'è dietro e un contatto. Gli altri tre mostrano almeno una di queste cose già in apertura. Sono voci che aspettano l'utente, non errori del sito.
+
+### [DA DEFINIRE] rimasti in pagina
+
+- **Piè di pagina, tutte le pagine:** ragione sociale, sede, partita IVA, email.
+- **Privacy:** data, ragione sociale, sede, partita IVA, email, responsabile della protezione dei dati, registri dell'hosting, servizio email, hosting, trasferimenti fuori dallo Spazio economico europeo, periodo di conservazione. C'è anche il riquadro «Bozza da far verificare a un legale».
+- **Cookie:** data, email, indirizzo dell'informativa del programma, stesso riquadro «Bozza».
+- **Modulo:** l'email di contatto nei messaggi di errore, finché manca `EMAIL_CONTATTO`.
+- **«Accedi»:** si vede ma non porta da nessuna parte, finché manca `PUBLIC_APP_URL`.
+
+### Da confermare, non sono errori
+
+- Titoli delle card delle funzioni a 18 px; le linee guida danno 22 px su computer e 20 px su telefono.
+- Funzioni su 2 colonne accanto al menu del programma; le linee guida dicono 3 colonne.
+
+## 7. Banner su telefono: contrasto
+
+- **Passi:** home da 320 a 600 px, ultimo banner, riga «Compila il modulo: ti scriviamo noi…».
+- **Atteso:** almeno 4,5:1.
+- **Ottenuto:** 3,79 a 320 px, 4,31 a 360, 3,75 a 390, 3,90 a 430, 4,20 a 480, 4,16 a 600 (Chromium; Firefox e WebKit quasi uguali). Da 767 px in su almeno 5,5:1.
+- **Causa:** la luce chiara del banner finisce sotto la fine del testo.
+- **Schermata:** `07-banner-390.png`
+
+## 8. Passo 2: schermata del computer per un'azione dal telefono
+
+- **Passi:** home a 1440 px, «Come funziona», passo 2.
+- **Atteso:** una schermata del telefono, come dice il titolo.
+- **Ottenuto:** la tabella «Da fare oggi» del computer. A 390 px la versione è quella stretta.
+- **Nota:** nell'anteprima non c'è la schermata in cui si scrive il valore: la soluzione piena aspetta le schermate vere.
+- **Schermata:** `08-passo-2-computer.png`
+
+## 9. Messaggio che si ripete
+
+- **Passi:** servizio email non configurato, compila e invia.
+- **Atteso:** un solo invito a scrivere, con l'indirizzo.
+- **Ottenuto:** «In questo momento il modulo non può inviare richieste. Scrivici.» e subito sotto «Puoi anche scriverci a …».
+- **Schermata:** `09-scrivici-doppio.png`
+
+## 10. Segnalazioni di npm
+
+- **Passi:** `npm audit` su una copia pulita.
+- **Ottenuto:** 5 segnalazioni moderate, tutte dalla stessa catena `css-what` → `svgo` → `astro`.
+- **Nota:** non ho verificato se quel codice gira anche a sito pubblicato. `npm audit fix --force` può cambiare versioni importanti: non lanciarlo senza provare.
 
 ## Secondo giro, 15 dicembre 2026
 
