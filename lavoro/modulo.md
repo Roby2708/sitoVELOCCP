@@ -1,6 +1,6 @@
 # Modulo «Richiedi una demo»
 
-Accordo tra `frontend` e `backend`. Il codice che fa fede è in `src/server/campi.ts`.
+Accordo tra `frontend` e `backend`, confermato da entrambi il 15/12/2026. Il modulo starà in `/richiedi-demo/`. Il codice che fa fede è in `src/server/campi.ts`.
 
 ## Richiesta
 

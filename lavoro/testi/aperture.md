@@ -57,3 +57,15 @@ Misurato in Chromium con Inter, peso 750 per il titolo e 450 per il testo, tagli
 | Telefono, 358 px | 3 / 4 righe | 3 / 4 righe | 3 / 4 righe |
 
 Su desktop tutte stanno nei limiti chiesti. Su telefono il testo supera le 3 righe in tutte e tre: a 17 px ne servirebbero circa 110 caratteri, troppo pochi per dire che cosa fa il programma.
+
+## Testi di contorno della prima schermata (proposta 1)
+
+Scritti da `frontend`, rivisti il 15/12/2026.
+
+- **Fila dei controlli:** «9 controlli fatti» e «7 da fare dalle 23:00»
+- **Nota sotto le schermate:** Giornata, dati e valori di esempio. Limiti e frequenze si definiscono con il consulente.
+- **Menu:** Funzioni, Come funziona, Per chi è, Prezzi, Domande, Accedi, Richiedi una demo
+- **Testo alternativo del cruscotto:** Cruscotto di veloCCP sul computer, con dati di esempio: 9 controlli fatti su 16, 10 non conformità aperte, 2 valori fuori limite e le prossime scadenze.
+- **Testo alternativo del telefono:** veloCCP sul telefono, con dati di esempio: 7 controlli da fare, le azioni rapide e l'elenco «Da fare oggi».
+- **Title:** veloCCP: software HACCP per ristoranti, bar e laboratori
+- **Description:** veloCCP elenca i controlli del giorno e li registri dal telefono. Se un valore è fuori limite, la non conformità si apre da sola. Richiedi una demo.

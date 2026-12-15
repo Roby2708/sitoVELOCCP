@@ -10,6 +10,10 @@ export default defineConfig({
   site: SITE_URL || undefined,
   output: 'static',
   adapter: node({ mode: 'standalone' }),
+  // Il controllo dell'origine di Astro respinge con un 403 nudo anche i moduli inviati senza JavaScript
+  // dal sito stesso. L'origine la controlla src/server/protezioni.ts, che vale solo per /api/demo, oggi
+  // l'unica rotta non statica: se se ne aggiungono altre, questa scelta va rivista.
+  security: { checkOrigin: false },
   devToolbar: { enabled: false },
   vite: {
     // Sotto /mnt/c le modifiche ai file non vengono notificate: serve il polling.

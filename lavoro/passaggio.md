@@ -1,6 +1,6 @@
 # Passaggio di consegne per la nuova sessione
 
-Aggiornato il 15/12/2026, ore 22:20. Sei il coordinatore: riparti da qui, non da capo.
+Aggiornato il 15/12/2026, ore 23:15. Sei il coordinatore: riparti da qui, non da capo.
 
 ## Leggi in quest'ordine
 1. `PROMPT-SITO-VELOCCP.md`: il mandato dell'utente, vale per intero.
@@ -20,13 +20,15 @@ Aggiornato il 15/12/2026, ore 22:20. Sei il coordinatore: riparti da qui, non da
 ## A che punto siamo
 - **Concorrenti:** fatto, 7 siti visti. Quasi tutti offrono prova gratuita o download; 5 su 7 mostrano i prezzi. Chiesto all'utente se c'è una prova gratuita: nessuna risposta.
 - **Aperture:** fatte. Preferita la 1, «Vedi subito quali controlli HACCP mancano oggi». La scelta è dell'utente.
-- **Modulo demo:** lato server fatto, 58 test su 58. Mancano il modulo in pagina, `/richiesta-ricevuta/` e il sì di `frontend` a `lavoro/modulo.md`.
-- **`security: { checkOrigin: false }` in `astro.config.ts`:** approvato dal coordinatore, perché l'origine la controlla `src/server/protezioni.ts`. Serve all'invio senza JavaScript. **Alle 22:25 non c'era ancora:** va aggiunto da `frontend`.
+- **Modulo demo:** lato server fatto, 58 test su 58. Mancano il modulo in pagina, `/richiesta-ricevuta/` (accordo in `lavoro/modulo.md` confermato).
+- **`security: { checkOrigin: false }` in `astro.config.ts`:** approvato dal coordinatore, perché l'origine la controlla `src/server/protezioni.ts`. Serve all'invio senza JavaScript. Fatto e provato sulla build: stessa origine arriva ai controlli, altra origine 403.
 - **Logo SVG:** pronto, `lavoro/verifica-1/logo-confronto.png`.
-- **Apertura:** montata, immagini in `lavoro/verifica-1/apertura-*.png` (360, 390, 768, 1440, 1920). Il coordinatore ha guardato 1440 e 390: buone. `frontend` stava ancora rifinendo; build finale e altre larghezze da controllare.
+- **Apertura:** montata, immagini in `lavoro/verifica-1/apertura-*.png` (360, 390, 768, 1440, 1920). Il coordinatore ha guardato 1440 e 390: buone. Copia pulita: installazione, build e 58 test passano; nessuno scorrimento orizzontale né errori in console a sette larghezze in Chromium, Firefox e WebKit. `qualita` la sta provando a fondo.
 - `npm audit`: 5 avvisi medi nella catena `css-what` → `svgo` → Astro. Da ricontrollare prima di pubblicare.
 
 ## Prossimo passo
+L'utente ha chiesto di lavorare tutta la notte **in questa sessione sul suo PC**, con ripresa automatica dopo ogni limite: non aprire una seconda sessione finché questa lavora.
+
 Finire l'apertura, controllarla, poi mostrare all'utente logo, tre aperture e prima schermata (computer e telefono) e aspettare il suo ok.
 
 ## Differenze tra il PC e il cloud

@@ -8,18 +8,19 @@ Lo aggiorna solo il coordinatore. Stati: da fare, in corso, fatto, bloccato. «F
 |---|---|---|---|---|---|
 | 1.1 | qualita | Analisi dei concorrenti | `lavoro/qualita/concorrenti.md` | — | fatto |
 | 1.2 | copywriter | Messaggi e tre aperture | `lavoro/testi/messaggi.md`, `aperture.md` | — | fatto |
-| 1.3 | frontend | Progetto, variabili, componenti di base | `package.json`, `src/` | — | in corso |
-| 1.4 | frontend | Logo in SVG e confronto | `lavoro/verifica-1/logo-confronto.png` | — | in corso |
-| 1.5 | frontend | Schermate provvisorie | `lavoro/schermate/` | 1.4 | in corso |
+| 1.3 | frontend | Progetto, variabili, componenti di base | `package.json`, `src/` | — | fatto |
+| 1.4 | frontend | Logo in SVG e confronto | `lavoro/verifica-1/logo-confronto.png` | — | fatto |
+| 1.5 | frontend | Schermate provvisorie | `src/schermate/` (provvisorie) | 1.4 | fatto |
 | 1.6 | frontend | Prima apertura | `lavoro/verifica-1/apertura-*.png` | 1.2, 1.4, 1.5 | in corso |
 | 1.7 | backend | Modulo, endpoint e test | `lavoro/modulo.md`, `src/server/`, `tests/api/` | 1.3 | fatto (58 test su 58, rilanciati dal coordinatore) |
+| 1.8 | qualita | Prova di navigazione e apertura | `lavoro/qualita/problemi.md` | 1.6 | in corso |
 
 ## Fase 2 · Verifica con l'utente
 
 | # | Chi | Compito | Dipende da | Stato |
 |---|---|---|---|---|
-| 2.1 | coordinatore | Mostrare logo, tre aperture, prima schermata | fase 1 | bloccato |
-| 2.2 | utente | Ok o correzioni | 2.1 | bloccato |
+| 2.1 | coordinatore | Mostrare logo, tre aperture, prima schermata | fase 1 | fatto il 15/12, ore 23:15 |
+| 2.2 | utente | Ok o correzioni | 2.1 | fatto il 15/12, ore 23:15 |
 
 ## Fase 3 · Costruzione (bloccata fino a 2.2)
 
