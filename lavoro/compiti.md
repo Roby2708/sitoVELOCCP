@@ -35,7 +35,7 @@ Lo aggiorna solo il coordinatore. Stati: da fare, in corso, fatto, bloccato. «F
 | 3.7 | frontend | Per chi è, prezzi, domande, invito, piè di pagina | 3.2 | da fare |
 | 3.8 | frontend | Pagina demo, privacy, cookie, 404 | 3.3, 3.5 | in corso |
 | 3.9 | backend | Collegamento del modulo con `frontend` | 3.8 | da fare |
-| 3.10 | backend | Intestazioni, sitemap, robots, dati strutturati, guida | 3.4 | in corso |
+| 3.10 | backend | Intestazioni, sitemap, robots, dati strutturati, guida | 3.4 | parte di backend fatta (61 test su 61), da inserire in pagina da frontend |
 | 3.11 | qualita | Test automatici in `tests/` | 1.7, 2.2 | in corso |
 
 ## Fase 4 · Controllo (massimo 3 giri)
