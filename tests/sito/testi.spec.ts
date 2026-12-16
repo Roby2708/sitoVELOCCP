@@ -24,7 +24,7 @@ const pulisci = (t: string) => t.replace(/[’‘]/g, "'").replace(/\s+/g, ' ').
 async function brani(page: Page): Promise<Brano[]> {
   const grezzi = await page.evaluate(() => {
     const r: { testo: string; zona: 'corpo' | 'piede' | 'domande' | 'dati'; nascosto: boolean }[] = [];
-    const zona = (e: Element) => (e.closest('footer') ? 'piede' : e.closest('#domande') ? 'domande' : 'corpo');
+    const zona = (e: Element) => (e.closest('footer') ? 'piede' : e.closest('main details') ? 'domande' : 'corpo');
     const blocchi = new Map<Element, string>();
     const giro = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     while (giro.nextNode()) {

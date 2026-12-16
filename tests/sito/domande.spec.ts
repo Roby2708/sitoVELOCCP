@@ -1,7 +1,7 @@
 import type { Page } from '@playwright/test';
 import { expect, osserva, test } from './aiuti';
 
-const domande = (page: Page) => page.locator('#domande').locator('summary, button[aria-expanded]');
+const domande = (page: Page) => page.locator('main').locator('summary, button[aria-expanded]');
 
 const aperte = (page: Page) =>
   domande(page).evaluateAll((lista) =>

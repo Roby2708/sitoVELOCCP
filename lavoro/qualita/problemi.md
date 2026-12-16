@@ -7,7 +7,7 @@ Un problema si chiude solo dopo averlo riprovato.
 |---|---|---|---|---|
 | 1 | Minore | frontend | Servizi: a fine corsa «Riprendi» si vede ma non fa niente | Chiuso: riprovato nei tre browser; poi il pulsante è stato tolto |
 | 2 | Grave | frontend | Servizi: se lo script non si carica, le sei scene restano vuote | Chiuso: riprovato nei tre browser |
-| 3 | Minore | frontend | Servizi: il codice QR nelle schermate porta a `localhost:5173` | **Aperto** |
+| 3 | Minore | frontend | Servizi: il codice QR nelle schermate porta a `localhost:5173` | Chiuso: riletto nelle sei schermate, ora contiene «Etichetta di esempio» |
 
 ## Giro 1, 16 dicembre 2026
 
@@ -31,15 +31,18 @@ La nuova grafica in arrivo cambia l'aspetto: contrasti, sbordi, axe, Lighthouse 
 
 In Lighthouse alcune misure escono senza punteggio di prestazioni, con l'errore `NO_NAVSTART`: è la registrazione dello strumento che fallisce, e chiede di rilanciare. Valgono le misure riuscite: almeno due per pagina.
 
+**Dopo il giro:** le prove non dipendono più dalla disposizione, ma da ruoli, nomi e testi, così reggono alla nuova grafica. Rilanciate tutte sul commit `3625c6e`: 575 superate, 4 saltate, nessuna fallita; `astro check` senza errori.
+
 ### Da decidere, non sono errori
 
-- **Servizi non si può mettere in pausa.** Chi legge piano non può fermarsi su una scena: può solo saltare e poi tornare indietro a mano. «Salta» ed Esc fermano il movimento, e con «meno movimento» le scene sono ferme. È la scelta dell'utente.
+- **Servizi non si può mettere in pausa.** Chi legge piano non può fermarsi su una scena: può solo saltare e poi tornare indietro a mano. «Salta» ed Esc fermano il movimento, e con «meno movimento» le scene sono ferme. Per il criterio WCAG 2.2.2 basta un modo per fermare il movimento: «Salta» ed Esc lo sono, e funzionano da tastiera. La pausa sarebbe più comoda, ma non è obbligatoria. È la scelta dell'utente.
 - Restano in pagina le voci `[DA DEFINIRE]`: azienda nel piè di pagina, privacy, cookie, indirizzo di «Accedi».
 
 ### Non provato
 
 - Safari, Firefox e telefoni veri; lettori di schermo.
 - Sfocatura della barra e fluidità della presentazione fuori da Chromium: qui WebKit disegna senza scheda grafica.
+- Script di Servizi molto lento: `frontend` segnala che per 3 secondi chi scorre può vedere spazio vuoto. Ho provato solo lo script che non arriva.
 - Scheda davvero in secondo piano: ho simulato il segnale che la pagina riceve.
 - Dito sullo schermo in Firefox e WebKit: lo strumento non lo trascina.
 - Invio di email vere, sito pubblicato.

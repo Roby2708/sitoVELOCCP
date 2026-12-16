@@ -93,7 +93,7 @@ test.describe('computer', () => {
       await page.waitForTimeout(250);
       // Tutto in una lettura sola: cercare gli elementi per nome a ogni giro rallenta WebKit fino a bloccarlo.
       const ora = await page.evaluate((nome) => {
-        const s = [...document.querySelectorAll('main a')].find((a) => a.textContent?.trim() === nome);
+        const s = [...document.querySelectorAll<HTMLAnchorElement>('main a')].find((a) => a.textContent?.trim() === nome);
         const r = s?.getBoundingClientRect();
         const sopra = r && document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
         return {
@@ -101,7 +101,7 @@ test.describe('computer', () => {
           scena: [...document.querySelectorAll('[data-scena]')].findIndex((e) => e.hasAttribute('data-attiva')),
           salta: !!s && !!sopra && s.contains(sopra) && r!.bottom <= innerHeight,
           // «Salta» può sparire quando l'invito sta entrando dal basso.
-          invito: document.getElementById('titolo-invito')!.closest('section')!.getBoundingClientRect().top < innerHeight * 1.1,
+          invito: document.querySelector(s!.hash)!.closest('section')!.getBoundingClientRect().top < innerHeight * 1.1,
           arrivata: [...document.querySelectorAll('main a[href="/richiedi-demo/"]')].at(-1)!.getBoundingClientRect().bottom <= innerHeight,
         };
       }, servizi.comandi.salta);
@@ -153,23 +153,26 @@ test.describe('computer', () => {
     await page.goto(PAGINA);
     await page.evaluate(() => (document.documentElement.style.fontSize = '200%'));
     await page.waitForTimeout(500);
-    if (await page.evaluate(() => getComputedStyle(document.querySelector('.palco')!).position !== 'sticky')) return leggibili(page);
     const viste = new Set<number>();
     const alto = await page.evaluate(() => document.documentElement.scrollHeight);
     for (let v = 0; v < alto; v += 300) {
       await page.evaluate((a) => scrollTo({ top: a, behavior: 'instant' }), v);
-      await page.waitForTimeout(350);
+      await page.waitForTimeout(1_300); // il cambio di scena dura poco più di un secondo
       const r = await page.evaluate(() => {
         const i = [...document.querySelectorAll('[data-scena]')].findIndex((e) => e.hasAttribute('data-attiva'));
-        const palco = document.querySelector('.palco')!.getBoundingClientRect();
-        if (i < 0 || Math.abs(palco.top) > 1) return { i: -1, tagliato: false };
-        const t = document.querySelector('[data-scena][data-attiva] .testi')!.getBoundingClientRect();
-        const barra = document.querySelector('header .barra')!.getBoundingClientRect();
-        return { i, tagliato: t.top < barra.bottom || t.bottom > innerHeight };
+        const scena = document.querySelector('[data-scena][data-attiva]');
+        // L'ultima scena sale insieme alla pagina quando arriva l'invito: lì non conta.
+        const sezione = scena?.closest('section')?.getBoundingClientRect();
+        if (!scena || !sezione || sezione.bottom < innerHeight - 1) return { i: -1, tagliato: false };
+        const righe = [...scena.querySelectorAll('h2, p')].map((e) => e.getBoundingClientRect());
+        const barra = document.querySelector('header nav')!.getBoundingClientRect();
+        return { i, tagliato: Math.min(...righe.map((r) => r.top)) < barra.bottom || Math.max(...righe.map((r) => r.bottom)) > innerHeight };
       });
       if (r.i >= 0) viste.add(r.i);
       expect(r.tagliato, `scena ${r.i + 1}: testo coperto`).toBe(false);
     }
+    // Nessuna scena attiva: stanno una sotto l'altra, e si controllano così.
+    if (!viste.size) return leggibili(page);
     expect(viste.size).toBe(6);
   });
 
@@ -178,7 +181,7 @@ test.describe('computer', () => {
     const sezione = page.locator('main section').filter({ has: page.locator('[data-scena]') });
     await expect(sezione.locator('a, button, input, [role=button]')).toHaveCount(1);
     await expect(salta(page)).toBeInViewport({ ratio: 1 });
-    await expect(sezione.locator('progress, [role=progressbar], .avanzamento')).toHaveCount(0);
+    await expect(sezione.locator('progress, [role=progressbar]')).toHaveCount(0);
     expect((await salta(page).boundingBox())!.height).toBeGreaterThanOrEqual(43.5);
   });
 
@@ -265,7 +268,10 @@ test.describe('computer', () => {
   });
 
   test('chi arriva già a metà pagina la trova libera', async ({ page }) => {
-    await page.goto(`${PAGINA}#titolo-invito`);
+    await page.goto(PAGINA);
+    const ancora = await salta(page).getAttribute('href');
+    await page.goto('/prezzi/');
+    await page.goto(`${PAGINA}${ancora}`);
     // Lo scorrimento dolce del browser deve finire.
     await expect.poll(() => spostamento(page, 1_000), { timeout: 12_000 }).toBe(0);
     expect(await y(page)).toBeGreaterThan(1_000);
@@ -295,7 +301,7 @@ test.describe('computer', () => {
     test.setTimeout(90_000);
     await avvia(page);
     const r = await page.evaluate(async () => {
-      const testi = [...document.querySelectorAll<HTMLElement>('[data-scena] .testi')];
+      const testi = [...document.querySelectorAll<HTMLElement>('[data-scena]')];
       const storia = testi.map(() => [] as { o: number; top: number }[]);
       const sovrapposti: string[] = [];
       const fine = performance.now() + 22_000;
@@ -359,7 +365,7 @@ test.describe('telefono', () => {
   test('mentre corre il menu si apre, Esc chiude solo lui e una voce cambia pagina', async ({ page }) => {
     await avvia(page);
     await page.getByRole('button', { name: /^apri.*menu/i }).click();
-    const voce = page.locator('#menu-telefono').getByRole('link', { name: 'Prezzi', exact: true });
+    const voce = page.locator('[popover]').getByRole('link', { name: 'Prezzi', exact: true });
     await expect(voce).toBeVisible();
     const prima = await y(page);
     await page.keyboard.press('Escape');

@@ -12,7 +12,7 @@ const prepara = (page: Page) =>
   page.evaluate(() => {
     const r: { testo: string; rgb: number[]; x: number; y: number; w: number; h: number }[] = [];
     const colore = (e: Element) => getComputedStyle(e).color.match(/[\d.]+/g)!.slice(0, 3).map(Number);
-    for (const e of document.querySelectorAll('header .barra a, header .barra button')) {
+    for (const e of document.querySelectorAll('header nav a, header nav button')) {
       if (!e.checkVisibility({ visibilityProperty: true }) || e.querySelector('img')) continue;
       const c = document.createRange();
       c.selectNodeContents(e.querySelector('svg') ? e : ([...e.querySelectorAll('span')].at(-1) ?? e));
@@ -59,28 +59,43 @@ const nascondi = (page: Page, si: boolean) =>
     for (let i = 0; i < 3; i++) await new Promise((r) => requestAnimationFrame(r));
   }, si);
 
-/** Il pulsante della barra cambia stile poco dopo lo scroll: si misura quando ha finito. */
+/** I comandi della barra possono cambiare stile poco dopo lo scroll: si misura quando colori e fondi sono fermi. */
 const ferma = (page: Page) =>
-  expect
-    .poll(() =>
-      page.evaluate(() => {
-        const inVista = [...document.querySelectorAll('main [data-primario]')].some((e) => {
-          const r = e.getBoundingClientRect();
-          return r.bottom > 0 && r.top < innerHeight && r.width > 0;
-        });
-        const pronto = !document.querySelector('main [data-primario]') || inVista === document.documentElement.hasAttribute('data-primario-in-vista');
-        return pronto && document.querySelector('header')!.getAnimations({ subtree: true }).length === 0;
-      }),
-    )
-    .toBe(true);
+  page.evaluate(async () => {
+    const barra = document.querySelector('header nav')!;
+    const stile = () =>
+      [barra, ...barra.querySelectorAll('a, button')].map((e) => {
+        const s = getComputedStyle(e);
+        return `${s.color} ${s.backgroundColor} ${s.backgroundImage} ${s.visibility}`;
+      }).join('|');
+    let prima = '';
+    for (let uguali = 0, giri = 0; uguali < 2 && giri < 40; giri++) {
+      await new Promise((r) => setTimeout(r, 100));
+      const ora = stile();
+      uguali = ora === prima ? uguali + 1 : 0;
+      prima = ora;
+    }
+  });
+
+/** Invito alla demo (l'ultimo nel contenuto) e piè di pagina, quando stanno proprio sotto la barra. */
+const sottoLaBarra = (page: Page) =>
+  page.evaluate(() => {
+    const barra = document.querySelector('header nav')!.getBoundingClientRect();
+    const meta = (barra.top + barra.bottom) / 2;
+    const invito = [...document.querySelectorAll('main a[href="/richiedi-demo/"]')].at(-1)?.closest('section, main > *');
+    return ([['invito', invito], ['piede', document.querySelector('footer')]] as const).flatMap(([nome, e]) => {
+      const r = e?.getBoundingClientRect();
+      return r && r.top < meta && r.bottom > meta ? [nome] : [];
+    });
+  });
 
 async function misura(page: Page, browser: Browser, percorso: string) {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto(percorso);
   await scorri(page);
   await page.addStyleTag({
-    content: `.misura header .barra :is(a, a *, button) { color: transparent !important; transition: none !important; }
-      .misura header .barra svg { opacity: 0 !important; }`,
+    content: `.misura header nav :is(a, a *, button) { color: transparent !important; transition: none !important; }
+      .misura header nav svg { opacity: 0 !important; }`,
   });
   const foglio = await (await browser.newContext()).newPage();
   const larga = page.viewportSize()!.width;
@@ -90,12 +105,7 @@ async function misura(page: Page, browser: Browser, percorso: string) {
   for (let y = 0; y <= alto; y = y === alto ? alto + 1 : Math.min(alto, y + 90)) {
     await page.evaluate((v) => scrollTo({ top: v, behavior: 'instant' }), y);
     await ferma(page);
-    for (const s of await page.evaluate(() =>
-      ['footer', 'main .banner'].filter((s) => {
-        const r = document.querySelector(s)?.getBoundingClientRect();
-        return r && r.top < 20 && r.bottom > 64;
-      }),
-    )) passati.add(s);
+    for (const s of await sottoLaBarra(page)) passati.add(s);
     const riquadri = await prepara(page);
     await nascondi(page, true);
     // «css»: i progetti con schermo a densità doppia darebbero una fotografia più grande dei riquadri.
@@ -106,8 +116,7 @@ async function misura(page: Page, browser: Browser, percorso: string) {
     }
   }
   await foglio.context().close();
-  const attesi = await page.evaluate(() => ['footer', 'main .banner'].filter((s) => document.querySelector(s)));
-  expect([...passati].sort(), 'passati sotto la barra').toEqual(attesi.sort());
+  expect([...passati].sort(), 'passati sotto la barra').toEqual(['invito', 'piede']);
   const [testo, p] = [...peggiori].sort((a, b) => a[1].minimo - b[1].minimo)[0];
   test.info().annotations.push({
     type: 'da guardare',
@@ -135,6 +144,6 @@ test('con meno trasparenza la barra è piena e senza sfocatura', async ({ page, 
   // Senza passare da emulateMedia, che cancellerebbe questa impostazione.
   await cdp.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-transparency', value: 'reduce' }, { name: 'prefers-reduced-motion', value: 'reduce' }] });
   await page.goto('/');
-  const stile = await page.locator('header .barra').evaluate((e) => ({ fondo: getComputedStyle(e).backgroundColor, filtro: getComputedStyle(e).backdropFilter }));
+  const stile = await page.locator('header nav').evaluate((e) => ({ fondo: getComputedStyle(e).backgroundColor, filtro: getComputedStyle(e).backdropFilter }));
   expect(stile).toEqual({ fondo: 'rgb(255, 255, 255)', filtro: 'none' });
 });

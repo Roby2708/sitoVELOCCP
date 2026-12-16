@@ -75,16 +75,21 @@ test.describe('computer', () => {
     test(`${percorso}: un solo pulsante primario in vista per schermata`, async ({ page }) => {
       await page.goto(percorso);
       const primari = () =>
-        page.evaluate(() =>
-          [...document.querySelectorAll('a,button')]
+        page.evaluate(() => {
+          // Il blu dei pulsanti primari, com'è definito nel sito.
+          const campione = document.body.appendChild(document.createElement('i'));
+          campione.style.color = 'var(--primario)';
+          const primario = getComputedStyle(campione).color;
+          campione.remove();
+          return [...document.querySelectorAll('a,button')]
             .filter((e) => {
               const r = e.getBoundingClientRect();
               const s = getComputedStyle(e);
-              const blu = s.backgroundColor === 'rgb(39, 81, 134)' || /rgb\(39, 81, 134\)/.test(s.backgroundImage);
+              const blu = s.backgroundColor === primario || s.backgroundImage.includes(primario);
               return blu && s.visibility !== 'hidden' && r.width > 0 && r.top < innerHeight && r.bottom > 0;
             })
-            .map((e) => e.textContent?.trim()),
-        );
+            .map((e) => e.textContent?.trim());
+        });
       const alto = await page.evaluate(() => document.documentElement.scrollHeight);
       for (let y = 0; y < alto; y += 600) {
         await page.evaluate((v) => scrollTo({ top: v, behavior: 'instant' }), y);
