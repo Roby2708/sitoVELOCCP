@@ -6,10 +6,9 @@ import { Picture } from 'astro:assets';
 import { comeFunziona } from '@/content/come-funziona.ts';
 import passo1 from '@/schermate/passo-1.png';
 import passo2 from '@/schermate/passo-2.png';
-import passo2Telefono from '@/schermate/passo-2-telefono.png';
 import passo3 from '@/schermate/passo-3.png';
 
-const schermate: { src: ImageMetadata; classe?: string }[][] = [[{ src: passo1 }], [{ src: passo2, classe: 'largo' }, { src: passo2Telefono, classe: 'stretto' }], [{ src: passo3 }]];
+const schermate: ImageMetadata[] = [passo1, passo2, passo3];
 ---
 
 <section class="sezione sezione-bianca" id="come-funziona" aria-labelledby="titolo-come-funziona">
@@ -26,18 +25,15 @@ const schermate: { src: ImageMetadata; classe?: string }[][] = [[{ src: passo1 }
             <p>{p.testo}</p>
           </div>
           <div class="schermata">
-            {schermate[i].map((s) => (
-              <Picture
-                src={s.src}
-                formats={['avif', 'webp']}
-                fallbackFormat="webp"
-                widths={[360, 560, 750, 1125]}
-                sizes="(min-width: 1024px) 480px, min(100vw - 72px, 480px)"
-                quality={74}
-                alt={p.alt}
-                pictureAttributes={{ class: s.classe }}
-              />
-            ))}
+            <Picture
+              src={schermate[i]}
+              formats={['avif', 'webp']}
+              fallbackFormat="webp"
+              widths={[360, 560, 750, 1125]}
+              sizes="(min-width: 1024px) 400px, min(100vw - 72px, 480px)"
+              quality={74}
+              alt={p.alt}
+            />
           </div>
         </li>
       ))}
@@ -121,31 +117,17 @@ const schermate: { src: ImageMetadata; classe?: string }[][] = [[{ src: passo1 }
     box-shadow: 0 0 0 1px var(--bordo), var(--ombra-scheda);
   }
 
-  .schermata :global(.largo) {
-    display: none;
-  }
-
   .nota {
     margin-top: 32px;
     font: var(--testo-nota);
     color: var(--testo-secondario);
   }
 
-  @media (min-width: 640px) {
-    .schermata :global(.largo) {
-      display: block;
-    }
-
-    .schermata :global(.stretto) {
-      display: none;
-    }
-  }
-
   @container sezione (width >= 60em) {
     /* le colonne seguono le misure delle tre schermate, che così hanno lo stesso ingrandimento */
     ol {
       display: grid;
-      grid-template-columns: 375fr 560fr 392fr;
+      grid-template-columns: 375fr 375fr 392fr;
       grid-template-rows: auto auto auto;
       gap: 0 28px;
       margin-top: 44px;

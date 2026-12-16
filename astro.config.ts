@@ -1,4 +1,5 @@
 import { defineConfig } from 'astro/config';
+import { satteri } from '@astrojs/markdown-satteri';
 import node from '@astrojs/node';
 import sitemap from '@astrojs/sitemap';
 import { loadEnv } from 'vite';
@@ -31,7 +32,8 @@ export default defineConfig({
     },
   },
   // Nei testi non c'è codice da colorare, e la colorazione userebbe stili in linea.
-  markdown: { syntaxHighlight: false },
+  // Apostrofi e virgolette restano come sono scritti, uguali al resto del sito.
+  markdown: { syntaxHighlight: false, processor: satteri({ features: { smartPunctuation: false } }) },
   devToolbar: { enabled: false },
   vite: {
     // Sotto /mnt/c le modifiche ai file non vengono notificate: serve il polling.

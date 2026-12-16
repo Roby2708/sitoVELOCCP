@@ -14,7 +14,7 @@ export const perChiE = {
       icona: 'clipboard-list',
       ruolo: 'Responsabile HACCP',
       titolo: 'Vedi che cosa manca senza cercarlo tra i fogli',
-      testo: 'Controlli da fare, valori fuori limite e attestati scaduti sono nella stessa schermata. Cominci da lì.',
+      testo: 'Controlli da fare, valori fuori limite e attestati scaduti sono nella stessa schermata. Cominci\u00a0da\u00a0lì.',
     },
     {
       id: 'dipendente',
@@ -29,7 +29,7 @@ export const perChiE = {
     icona: 'building-2',
     ruolo: 'Consulente HACCP',
     titolo: 'Segui tutti i tuoi clienti con un solo accesso',
-    testo: "Passi da un'azienda all'altra dal tuo profilo, senza chiedere fogli e foto a ciascuna.",
+    testo: "Passi da un'azienda all'altra dal tuo profilo. Di ognuna vedi, senza farti mandare fogli e foto:",
     punti: [
       'Controlli fatti e da fare',
       'Non conformità aperte',

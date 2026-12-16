@@ -4,7 +4,7 @@ type CampoVisibile = keyof RichiestaDemo;
 
 /** Le voci di «Tipo di attività» e gli errori dei singoli campi sono in src/server/campi.ts: non vanno riscritti qui. */
 export const richiediDemo = {
-  titolo: 'Richiedi una demo di veloCCP',
+  titolo: 'Richiedi una\u00a0demo di\u00a0veloCCP',
   testo: "Raccontaci che attività hai e che cosa vuoi vedere del programma.",
   dopo: {
     titolo: "Che cosa succede dopo l'invio",
@@ -35,7 +35,7 @@ export const richiediDemo = {
   errori: {
     titolo: 'Richiesta non inviata',
     /** Prima del contatto ricevuto dal server, sotto il messaggio di errore. */
-    contatto: 'Puoi anche scriverci a',
+    contatto: 'Puoi scriverci a',
     /** `fetch` fallito o risposta illeggibile: titolo al posto di `titolo`, testo seguito dal contatto. */
     titoloIncerto: 'Invio non confermato',
     esitoIncerto: 'Non sappiamo se la richiesta è arrivata. Riprova, oppure scrivici a',

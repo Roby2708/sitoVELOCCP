@@ -30,6 +30,17 @@ test.describe('computer', () => {
     });
   }
 
+  for (const id of ['prezzi', 'domande']) {
+    test(`«#${id}» si ferma nel punto giusto anche se sopra si caricano immagini`, async ({ page }) => {
+      await page.goto('/');
+      const cima = () => page.locator(`#${id}`).evaluate((e) => Math.round(e.getBoundingClientRect().top));
+      await page.locator(`header a[href="/#${id}"]`).first().click();
+      await page.waitForTimeout(2000); // scorrimento dolce e immagini
+      expect(await cima()).toBeGreaterThanOrEqual(0);
+      expect(await cima(), 'la sezione precedente occupa la cima dello schermo').toBeLessThanOrEqual(110);
+    });
+  }
+
   test('dalle altre pagine le voci riportano alla pagina iniziale', async ({ page }) => {
     await page.goto('/privacy/');
     await page.locator('header').getByRole('link', { name: 'Funzioni', exact: true }).click();
@@ -133,6 +144,13 @@ test.describe('telefono', () => {
         await page.keyboard.press(tab(browserName, indietro));
         await expect.poll(() => focusVisibile(page), { message: `dopo ${i} pressioni` }).toBe(true);
       }
+    });
+  }
+
+  for (const percorso of ['/privacy/', '/cookie/']) {
+    test(`«Richiedi una demo» è nella barra di ${percorso}`, async ({ page }) => {
+      await page.goto(percorso);
+      await expect(page.locator('header').getByRole('link', { name: 'Richiedi una demo' })).toBeVisible();
     });
   }
 

@@ -5,15 +5,15 @@ export const comeFunziona = {
   passi: [
     {
       titolo: 'Apri i controlli di oggi',
-      testo: "Vedi che cosa resta da fare, in quale locale e da che ora.",
+      testo: "Vedi che cosa resta da fare, in quale locale e da\u00a0che\u00a0ora.",
       ritaglio: 'telefono: elenco «Da fare oggi»',
       alt: 'Elenco «Da fare oggi» sul telefono, con dati di esempio: affettatrice, pavimento cucina e tavoli sala, da fare dalle 23:00.',
     },
     {
       titolo: 'Registri il valore dal telefono',
       testo: 'Misuri e scrivi il valore, veloCCP lo confronta con il limite. Se è nei limiti, il controllo è fatto e finisce lì.',
-      ritaglio: 'cruscotto: tabella «Da fare oggi», con la riga «Frigo carni · temperatura»',
-      alt: 'Elenco dei controlli di oggi, con dati di esempio: la temperatura del frigo carni risulta fatta, nei limiti.',
+      ritaglio: 'telefono: elenco «Da fare oggi», con la riga «Frigo carni · temperatura»',
+      alt: 'Elenco dei controlli di oggi sul telefono, con dati di esempio: la temperatura del frigo carni risulta fatta, nei limiti.',
     },
     {
       titolo: 'Se supera il limite, intervieni',

@@ -30,7 +30,7 @@ export const domande = {
       id: 'fuori-limite',
       domanda: 'Che cosa succede se una temperatura è fuori limite?',
       risposta:
-        'La temperatura la misura e la registra una persona. Se il valore supera il limite impostato, veloCCP apre la non conformità e la mette tra quelle da gestire, con data e ora.',
+        'La temperatura la misura e la registra una persona. Se il valore supera il limite impostato, veloCCP apre la non conformità e la mette tra quelle da gestire, con data\u00a0e\u00a0ora.',
     },
     {
       id: 'documenti',
@@ -52,9 +52,9 @@ export const domande = {
     },
     {
       id: 'ispezione',
-      domanda: "Che cosa trovo quando arriva un'ispezione?",
+      domanda: "L'ispettore chiede i registri: dove li trovo?",
       risposta:
-        'I registri, i documenti con le versioni in vigore e le non conformità aperte, tutti nello stesso programma. La sezione Preparazione al controllo serve a guardarli prima.',
+        "In veloCCP, insieme ai documenti con le versioni in vigore e alle non conformità aperte. La sezione «Preparazione al controllo» serve a guardarli prima dell'ispezione.",
     },
     {
       id: 'sedi',

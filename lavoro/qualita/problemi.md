@@ -15,6 +15,14 @@ Schermate in `schermate-problemi/`. Un problema si chiude solo dopo averlo ripro
 | 8 | Minore | frontend | «Registri il valore dal telefono»: da computer la schermata è quella del computer | Aperto |
 | 9 | Minore | backend | Servizio email spento: il messaggio dice due volte di scrivere | Aperto |
 | 10 | Minore | frontend | `npm audit`: 5 segnalazioni moderate, da `css-what` (dentro `svgo`, dentro Astro) | Aperto, da valutare |
+| 11 | Grave | frontend | Privacy e cookie su telefono: «Richiedi una demo» non compare mai nella barra | Aperto |
+| 12 | Minore | frontend | «Prezzi» e «Domande» nel menu si fermano 137–178 px troppo in alto | Aperto |
+| 13 | Minore | frontend | 1024 px: «Sempre a portata di mano» con parole sole a capo e una voce isolata nella seconda riga | Aperto |
+| 14 | Minore | frontend | 1024 px: card dei ruoli, la terza etichetta va sotto l'icona e abbassa titolo e testo | Aperto |
+| 15 | Minore | frontend | Cornice del menu del consulente: sporge di 8 px oltre il margine a tutte le larghezze | Aperto |
+| 16 | Minore | frontend | Apostrofi diversi: ’ in privacy e cookie, ' nel resto del sito | Aperto |
+| 17 | Minore | backend, copywriter | Privacy: «in memoria per circa un'ora», ma senza nuovi invii i dati restano più a lungo | Aperto |
+| 18 | Minore | copywriter | «Preparare il controllo»: «controllo» vuol dire ispezione solo in quella card, altrove è quello quotidiano | Aperto |
 
 ## Controllo completo, giro 1 di 3: SOSPESO il 16 dicembre 2026 alle 00:43
 
@@ -52,12 +60,35 @@ Pausa chiesta dall'utente. Il giro non è concluso. Prove fatte su due copie dei
 
 Non provabili qui: Safari e Firefox veri, telefoni veri, lettori di schermo, sfocatura in Firefox e WebKit.
 
-### Confronto finale, prime note
+### Confronto finale
 
-Solo la prima schermata, accanto a SimpleHACCP, AutoHACCP e KitchenTrace (schermate del 15 dicembre).
+Home intera da computer e prima schermata su telefono, accanto a SimpleHACCP, AutoHACCP e KitchenTrace. Dei concorrenti ho usato le schermate del 15 dicembre, senza tornare sui siti.
 
-- **Più chiaro:** il titolo dice che cosa cambia oggi; il prodotto si vede dritto e leggibile, computer e telefono insieme; su telefono la demo e l'inizio della schermata stanno nella prima vista.
-- **Più debole:** mancano prezzi, prova gratuita, chi c'è dietro e un contatto. Gli altri tre mostrano almeno una di queste cose già in apertura. Sono voci che aspettano l'utente, non errori del sito.
+**Dove è più chiaro**
+
+- Il titolo dice che cosa cambia oggi; gli altri tre dicono che tipo di prodotto sono.
+- Il programma si vede intero, dritto e leggibile, su computer e telefono. SimpleHACCP in home non lo mostra, AutoHACCP ha telefoni inclinati.
+- È l'unico dei quattro che mostra che cosa succede quando un valore è fuori limite.
+- Il consulente ha uno spazio suo in home.
+- Dice che cosa non promette. SimpleHACCP parla di «conformità automatica».
+- Modulo con quattro campi obbligatori e senza richieste di marketing; quello di AutoHACCP è più lungo.
+
+**Dove è più debole**
+
+- **Prezzo e prova:** qui né l'uno né l'altra. SimpleHACCP e AutoHACCP mostrano entrambi in home, KitchenTrace offre la prova.
+- **Chi c'è dietro:** nessun nome, telefono, WhatsApp o persona. AutoHACCP mostra azienda, orari e recensioni; KitchenTrace il volto dello chef.
+- **Programma in uso:** KitchenTrace ha registrazioni vere; qui le schermate sono provvisorie e manca quella in cui si scrive il valore.
+- **Parole di cucina:** KitchenTrace parte dalle domande che fa l'ispettore; i nostri testi restano più da programma.
+
+I primi tre punti dipendono da risposte o materiali dell'utente. Nessuno è un errore del sito.
+
+### Lettura da ristoratore
+
+Lettura mia, non una prova con clienti veri.
+
+- **Si capisce subito:** che è per l'HACCP, per ristoranti, bar e laboratori, che si usa dal telefono e che segnala ciò che manca.
+- **Resta senza risposta:** quanto costa più o meno; come si svolge la demo (al telefono, online, di persona) e quanto dura; chi imposta i controlli all'inizio; chi aiuta se qualcosa non va; dove stanno i dati. Servono risposte dell'utente, non vanno inventate.
+- **Frena:** per sapere il prezzo bisogna lasciare i dati. Il sito lo dice con chiarezza, ma i concorrenti non lo chiedono.
 
 ### [DA DEFINIRE] rimasti in pagina
 
@@ -71,6 +102,36 @@ Solo la prima schermata, accanto a SimpleHACCP, AutoHACCP e KitchenTrace (scherm
 
 - Titoli delle card delle funzioni a 18 px; le linee guida danno 22 px su computer e 20 px su telefono.
 - Funzioni su 2 colonne accanto al menu del programma; le linee guida dicono 3 colonne.
+
+## 11. Privacy e cookie senza pulsante demo su telefono
+
+- **Passi:** `/privacy/` o `/cookie/` a 360, 390, 480 e 600 px, in cima e dopo lo scorrimento.
+- **Atteso:** logo, pulsante primario e menu (linee guida, sezione 10).
+- **Ottenuto:** il pulsante c'è ma è nascosto, nei tre browser. Da 768 px si vede, ma bianco invece che primario.
+- **Causa:** la pagina esce con `data-primario-in-vista="false"`. Il CSS guarda solo se l'attributo c'è, quindi vale come acceso. Va tolto quando è falso.
+- **Schermata:** `11-privacy-senza-demo-390.png`
+
+## 12. Il menu si ferma nel punto sbagliato
+
+- **Passi:** home a 1024 o 1440 px, appena caricata, clic su «Prezzi» o «Domande».
+- **Atteso:** la sezione comincia a 92 px dall'alto, sotto la barra.
+- **Ottenuto:** comincia a 229 px (1024) o 270 px (1440). In Chromium sempre, in Firefox e WebKit a volte. Il titolo si vede, ma sopra resta la fine di «Consulente».
+- **Causa:** la schermata del consulente ha larghezza e altezza zero finché non si carica; quando arriva la pagina si allunga.
+- **Schermata:** `12-salto-a-prezzi-1440.png`
+
+## 13 e 14. Pagina a 1024 px
+
+- **13:** «Ruoli diversi per chi lavora con / te», «Pulsante Emergenza, per i / guasti»; tre voci in una riga e una sola sotto. Atteso: due per riga, oppure quattro. `13-sempre-1024.png`
+- **14:** «Chi lavora in cucina o in sala» va sotto l'icona, le altre due etichette restano accanto. Atteso: i tre titoli alla stessa altezza. `14-ruoli-1024.png`
+
+## 15. Cornice del consulente
+
+- **Ottenuto:** la cornice è un'ombra di 8 px attorno all'immagine: a 768 px parte da 24 px invece di 32, a 1024 e 1920 px sporge a destra. La cornice dell'apertura invece è allineata.
+
+## 17. Durata in memoria di IP ed email
+
+- **Letto nel codice, non provato:** `Limite` in `src/server/protezioni.ts` cancella i dati vecchi solo quando arriva un altro invio. Senza altri invii restano fino al riavvio.
+- **Atteso:** quello che dice l'informativa, cioè circa un'ora.
 
 ## 7. Banner su telefono: contrasto
 

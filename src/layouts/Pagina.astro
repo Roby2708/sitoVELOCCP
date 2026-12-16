@@ -7,7 +7,7 @@ import PieDiPagina from '@/components/PieDiPagina.astro';
 
 interface Props {
   meta: MetaPagina;
-  /** Il pulsante demo della barra parte in secondo piano: la pagina ha già il suo, o è quella della demo. */
+  /** Il pulsante demo della barra parte in secondo piano: la pagina ha già il suo. */
   primarioInVista?: boolean;
 }
 const { meta, primarioInVista = false } = Astro.props;
@@ -17,7 +17,7 @@ const immagine = Astro.site && new URL('/condivisione.png', Astro.site).href;
 ---
 
 <!doctype html>
-<html lang="it" data-primario-in-vista={primarioInVista}>
+<html lang="it" data-primario-in-vista={primarioInVista ? '' : undefined}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />

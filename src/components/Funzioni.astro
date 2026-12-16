@@ -78,7 +78,6 @@ import Icona from './Icona.astro';
 
   .sempre ul {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
     gap: 16px 32px;
     margin-top: 16px;
   }
@@ -89,6 +88,14 @@ import Icona from './Icona.astro';
     gap: 12px;
     font-weight: 550;
     line-height: 1.4;
+    text-wrap: balance;
+  }
+
+  /* quattro voci: una, due o quattro per riga, mai una da sola */
+  @container sezione (width >= 34em) {
+    .sempre ul {
+      grid-template-columns: 1fr 1fr;
+    }
   }
 
   @container sezione (width >= 44em) {
@@ -138,6 +145,10 @@ import Icona from './Icona.astro';
 
   /* Con più spazio i testi vanno meno a capo: il menu si stringe per finire dove finiscono le card. */
   @container sezione (width >= 76em) {
+    .sempre ul {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
     .menu :global(img) {
       width: 248px;
     }

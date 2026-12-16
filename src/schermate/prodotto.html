@@ -7,7 +7,7 @@
     <!--
   Copia corretta dell'anteprima, usata solo per ricavare le schermate PROVVISORIE del sito.
   Non viene pubblicata. Tutti i dati sono di esempio. Si apre con ?vista=cruscotto|documenti|telefono|menu|profilo,
-  oppure con un ritaglio: menu-computer|profilo-computer|passo-1|passo-2|passo-2-telefono|passo-3.
+  oppure con un ritaglio: menu-computer|profilo-computer|passo-1|passo-2|passo-3.
   Le correzioni rispetto all'anteprima sono in fondo al CSS, sotto «Valori delle linee guida».
 -->
     <style>
@@ -2338,7 +2338,7 @@
         });
       }
       const vista = new URLSearchParams(location.search).get('vista') || 'cruscotto';
-      const diTelefono = ['telefono', 'menu', 'profilo', 'passo-1'].includes(vista);
+      const diTelefono = ['telefono', 'menu', 'profilo', 'passo-1', 'passo-2'].includes(vista);
       const desk = !diTelefono;
       document.documentElement.dataset.vista = vista;
       document.getElementById('v-desk').hidden = !desk;
@@ -2346,7 +2346,7 @@
       document.getElementById('p-cruscotto').hidden = vista === 'documenti';
       document.getElementById('p-documenti').hidden = vista !== 'documenti';
       document.querySelectorAll('.telw').forEach((e, i) => {
-        e.hidden = ['telefono', 'menu', 'profilo'][i] !== (vista === 'passo-1' ? 'telefono' : vista);
+        e.hidden = ['telefono', 'menu', 'profilo'][i] !== (vista.startsWith('passo-') ? 'telefono' : vista);
       });
 
       disegnaNav(vista === 'documenti' ? 'Documenti' : 'Cruscotto');
@@ -2375,22 +2375,24 @@
         utente.querySelector('b').textContent = 'Elena Conti';
         utente.querySelector('small').textContent = 'Consulente HACCP';
         menu.querySelector('.who b').textContent = 'Elena Conti';
-        menu.querySelector('.who small').textContent = 'elena@esempio.it · Consulente HACCP';
+        menu.querySelector('.who small').innerHTML = 'elena@esempio.it<br />Consulente HACCP';
         document.querySelectorAll('#desk .av').forEach((e) => { e.textContent = 'EC'; });
         document.querySelector('#p-cruscotto .hero h2').textContent = 'Buonasera, Elena';
       }
-      if (vista === 'passo-2') ritaglio(schede[2], 560, 312);
       if (vista === 'passo-3') ritaglio(schede[3], 392, 312);
-      if (vista === 'passo-2-telefono') {
-        // linee guida 7.5: su telefono le righe della tabella diventano un elenco
-        const r = ritaglio(schede[2], 375, 350);
-        const righe = [...r.querySelectorAll('tr')].slice(1).map((tr) => {
-          const [nome, locale, finestra, stato] = tr.cells;
-          const tipo = nome.querySelector('small').textContent.replace('·', '').trim();
-          return `<div class="row"><div><b>${nome.querySelector('b').textContent}</b><small>${locale.textContent} · ${tipo} · ${finestra.textContent}</small></div>${stato.innerHTML}</div>`;
-        });
-        r.querySelector('table').outerHTML = righe.join('');
-        r.querySelector('.ch a').textContent = 'Tutti';
+      if (vista === 'passo-2') {
+        // I controlli del cruscotto sul telefono, in ordine di orario: linee guida 7.5, le righe diventano un elenco.
+        const corpo = document.querySelector('.telw:not([hidden]) .tb');
+        const righe = [...schede[2].querySelectorAll('tr')].slice(1)
+          .sort((a, b) => a.cells[2].textContent.localeCompare(b.cells[2].textContent))
+          .map(({ cells: [nome, locale, , stato] }) => {
+            const tipo = nome.querySelector('small').textContent.replace('·', '').trim();
+            return `<div class="row"><div><b>${nome.querySelector('b').textContent}</b><small>${locale.textContent} · ${tipo}</small></div>${stato.innerHTML}</div>`;
+          });
+        const elenco = corpo.querySelector('.tl');
+        elenco.innerHTML = righe.join('');
+        elenco.firstElementChild.style.borderTop = 0;
+        corpo.replaceChildren(elenco.previousElementSibling, elenco);
       }
     </script>
   </body>

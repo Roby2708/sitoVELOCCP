@@ -21,8 +21,7 @@ const VISTE = [
   // quarto valore: rettangolo da ritagliare, in px, dentro l'elemento
   ['profilo-computer', '#desk', 3, { x: 1100, y: 0, width: 340, height: 520 }],
   ['passo-1', '.telw:not([hidden]) .tel', 3, { x: 0, y: 528, width: 375, height: 312 }],
-  ['passo-2', '.ritaglio', 3],
-  ['passo-2-telefono', '.ritaglio', 3],
+  ['passo-2', '.telw:not([hidden]) .tel', 3, { x: 0, y: 0, width: 375, height: 312 }],
   ['passo-3', '.ritaglio', 3],
 ];
 // Per rifarne solo alcune: node src/schermate/esporta.mjs passo-1 passo-3
@@ -31,7 +30,9 @@ const scelte = process.argv.slice(2);
 const browser = await chromium.launch({ args: ['--allow-file-access-from-files'] });
 for (const [vista, selettore, scala, clip] of VISTE) {
   if (scelte.length && !scelte.includes(vista)) continue;
-  const pagina = await browser.newPage({ viewport: { width: 1440, height: 1100 }, deviceScaleFactor: scala });
+  // Il telefono è largo 375 px: con una finestra dispari resta centrato su un pixel intero, senza filo chiaro a sinistra.
+  const width = selettore.endsWith('.tel') ? 1441 : 1440;
+  const pagina = await browser.newPage({ viewport: { width, height: 1100 }, deviceScaleFactor: scala });
   await pagina.goto(`${pathToFileURL(join(qui, 'prodotto.html'))}?vista=${vista}`);
   await pagina.evaluate(() => document.fonts.ready);
   const esito = await pagina.evaluate((sel) => {
