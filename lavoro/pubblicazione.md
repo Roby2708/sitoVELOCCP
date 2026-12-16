@@ -53,7 +53,8 @@ Si scrivono in un file `.env`, copiato da `.env.example`, oppure nel pannello de
 | `EMAIL_MITTENTE` | sì | Indirizzo sul nostro dominio `[DA DEFINIRE]` | Il modulo risponde con un errore |
 | `EMAIL_DESTINATARIO` | sì | Chi riceve le richieste, meglio due indirizzi separati da virgola `[DA DEFINIRE]` | Il modulo risponde con un errore |
 | `EMAIL_CONTATTO` | sì | Contatto alternativo `[DA DEFINIRE: email]` | Errori ed email di conferma mostrano `[DA DEFINIRE: email]` |
-| `PROXY_FIDATI` | sì, dietro un proxy | Numero di proxy davanti al sito (punto 5) | Limite per indirizzo di rete spento |
+| **`PROXY_FIDATI`** | **sì, sempre dietro un proxy** | Numero di proxy davanti al sito (punto 5) | Limite per indirizzo di rete spento |
+| `CONFERME_ORA` | no | Email di conferma all'ora, in tutto | 30 |
 | `ORIGINI_CONSENTITE` | consigliata | `https://` + dominio; se il sito risponde anche senza `www`, tutti e due separati da virgola | Vale l'indirizzo con cui il sito è stato aperto |
 | `HOST`, `PORT` | no | Dove ascolta il sito | `127.0.0.1`, `4321` |
 | `HSTS` | dopo la prova di https | `si` | Intestazione non inviata |
@@ -62,7 +63,7 @@ Si scrivono in un file `.env`, copiato da `.env.example`, oppure nel pannello de
 
 **Hosting.** Serve Node.js 24 con un processo sempre acceso, https e connessioni in uscita verso la porta SMTP (465 o 587: alcuni fornitori le bloccano, chiedilo prima).
 
-Un hosting di soli file statici non basta, perché il modulo ha bisogno di un server. Su funzioni serverless servono quattro cambi: l'adattatore di Astro, le intestazioni del punto 5 nelle impostazioni dell'hosting, un contatore dei limiti condiviso (quello attuale è in memoria e vale per un solo processo) e, se SMTP è bloccato, un invio via API al posto di `src/server/smtp.ts`. Il resto di `src/server/` non cambia.
+Un hosting di soli file statici non basta, perché il modulo ha bisogno di un server. Su funzioni serverless servono cinque cambi: l'adattatore di Astro, le intestazioni del punto 5 nelle impostazioni dell'hosting, il blocco di `/_image` (oggi è in `src/server/avvio.mjs`), un contatore dei limiti condiviso (quello attuale è in memoria e vale per un solo processo) e, se SMTP è bloccato, un invio via API al posto di `src/server/smtp.ts`. Il resto di `src/server/` non cambia.
 
 **Dominio.** Nel DNS fai puntare il dominio, con e senza `www`, al server. **[hosting]**
 
@@ -139,7 +140,7 @@ Poi `systemctl enable --now veloccp`. I messaggi del sito si leggono con `journa
 
 Da sapere:
 
-- Non avviare direttamente `dist/server/entry.mjs`: funziona, ma le pagine restano senza intestazioni di sicurezza.
+- Non avviare direttamente `dist/server/entry.mjs`: funziona, ma le pagine restano senza intestazioni di sicurezza e `/_image` resta aperto: poche richieste a quell'indirizzo bloccano il sito e il modulo.
 - Allo spegnimento (`SIGTERM`) il sito finisce gli invii in corso: lascia almeno 30 secondi prima della chiusura forzata. In Docker, per esempio, il valore normale è 10.
 - Un solo processo: con più processi i limiti di invio valgono per ciascuno.
 - `HOST=127.0.0.1` lo rende raggiungibile solo dal proxy sullo stesso server. In un container serve `0.0.0.0`.
@@ -161,7 +162,9 @@ esempio.it {
 
 Caddy ottiene il certificato da solo e porta `http://` a `https://`: servono il DNS già attivo e le porte 80 e 443 aperte. Il proxy deve conservare l'intestazione `Host` (Caddy lo fa da solo).
 
-**`PROXY_FIDATI` va compilato.** Con un solo proxy come qui è `1`; con una CDN davanti è `2`. Valore troppo basso: tutti i visitatori contano come uno e dopo 5 richieste in un'ora il modulo respinge anche persone vere. Valore assente dietro un proxy interno, o più alto del numero vero di proxy: il limite per indirizzo di rete è spento, e nei log compare `limite_di_rete_non_attivo`.
+> **Obbligatorio: dietro un proxy compila `PROXY_FIDATI` prima di aprire il sito al pubblico.** Senza, il limite di 5 richieste all'ora per rete non funziona.
+
+Con un solo proxy come qui è `1`; con una CDN davanti è `2`. Valore troppo basso: tutti i visitatori contano come uno e dopo 5 richieste in un'ora il modulo respinge anche persone vere. Valore assente dietro un proxy interno, o più alto del numero vero di proxy: il limite per indirizzo di rete è spento, e nei log compare `limite_di_rete_non_attivo`. In quel caso una sola persona può riempirci la posta di richieste finte ed esaurire da sola le conferme dell'ora, che partirebbero verso persone che non hanno chiesto niente.
 
 Con una CDN davanti, il proxy deve anche essere impostato per fidarsi dei suoi indirizzi (in Caddy `trusted_proxies`), altrimenti cancella l'indirizzo di chi visita e il limite resta spento.
 
@@ -193,7 +196,7 @@ Usa il dominio vero al posto di `www.esempio.it`.
 4. Ripeti l'invio con JavaScript spento: si apre `/richiesta-ricevuta/`.
 5. Cambia `SMTP_HOST` con un valore sbagliato, riavvia e invia: deve comparire «Richiesta non inviata» con il contatto, mai «ricevuta». Rimetti il valore giusto, riavvia e ripeti la prova 3.
 6. `/robots.txt` e `/sitemap-index.xml` si aprono e contengono il dominio giusto.
-7. «Accedi» porta al programma.
+7. `curl -sI https://www.esempio.it/_image` risponde `404`, e «Accedi» porta al programma.
 8. Nei log non compare `limite_di_rete_non_attivo`: se c'è, rivedi `PROXY_FIDATI`.
 
 Gli invii riusciti contano per il limite di 3 richieste all'ora per indirizzo email e 5 per rete: se compare «Hai già inviato più richieste», riavvia il sito per azzerarlo.
@@ -207,6 +210,7 @@ Gli invii riusciti contano per il limite di 3 richieste all'ora per indirizzo em
 **Controllare i log.** Ci sono solo codici, mai dati delle persone.
 
 - `invio_fallito` e `servizio_non_configurato`: richieste che non ci sono arrivate. Da sistemare subito.
+- `conferma_oltre_il_tetto`: la richiesta è arrivata a noi, ma in un'ora sono già partite tutte le conferme previste. Se le richieste sono vere, rispondi tu e alza `CONFERME_ORA`; se sono finte, controlla `PROXY_FIDATI`.
 - `conferma_fallita`: la richiesta è arrivata a noi, ma chi ha scritto non ha ricevuto la conferma.
 
 **Le richieste esistono solo come email:** non c'è un archivio da cui recuperarle. Per questo conviene indicare due destinatari.
