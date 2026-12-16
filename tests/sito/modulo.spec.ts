@@ -2,7 +2,7 @@
 import type { Page, Route } from '@playwright/test';
 import { expect, test } from './aiuti';
 import { SITO_SPENTO } from './indirizzi';
-import { postaDi } from './posta-finta';
+import { postaDi, SENZA_CONFERMA } from './posta-finta';
 
 const PAGINA = '/richiedi-demo/';
 const OBBLIGATORI = ['nome', 'email', 'attivita', 'sedi', 'privacy'];
@@ -252,6 +252,19 @@ test('conferma non partita: è comunque una riuscita, con il messaggio ricevuto'
   await compila(page);
   await invia(page).click();
   await expect(page.getByText('Messaggio di prova senza conferma.')).toBeVisible();
+});
+
+test('conferma respinta dalla posta: la richiesta arriva e la pagina dice che la conferma non è partita', async ({ page }) => {
+  await page.goto(PAGINA);
+  await compila(page);
+  const email = `${SENZA_CONFERMA}${nuovaEmail()}`;
+  await campo(page, 'email').fill(email);
+  await aspetta(page);
+  await invia(page).click();
+  await expect(page.getByText(/ci è arrivata.*non devi rifare nulla.*conferma.*non è partita/i)).toBeVisible();
+  // La richiesta è una sola, per noi: nessuna conferma a chi scrive.
+  await expect.poll(() => postaDi(email).length).toBe(1);
+  expect(postaDi(email)[0]!.a).not.toContain(email);
 });
 
 test('solo con la tastiera si compila e si invia', async ({ page, browserName }) => {

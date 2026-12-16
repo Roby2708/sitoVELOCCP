@@ -6,7 +6,8 @@ import { expect, test } from './aiuti';
 import { PAGINA_ASSENTE, PAGINE, PAGINE_LEGALI } from './indirizzi';
 
 const FRASE = "veloCCP supporta il lavoro dell'azienda e del consulente; non è «certificato HACCP» e non garantisce la conformità normativa.";
-const VECCHIO_NOME = /Registri HACCP(?! digitali)|registri[-_]?haccp(?=[-_./]|$)|RegistriHACCP/;
+// «registri» e «HACCP» affiancate, con qualsiasi scrittura e separatore: richiesta dell'utente del 16/12/2026.
+const VECCHIO_NOME = /registri(?:\s|&nbsp;|&#160;|[-_./])*haccp/i;
 const VIETATE = [/\bcertificat[oaie]\b/i, /(?<!\bnon )\bconform(?:e|i|ità)\b/i, /\ba norma\b/i, /\bgaranti(?:sce|sci|amo|scono|re|to|ta|ti|te)\b|\bgaranzi[ae]\b/i];
 const NEGAZIONE = /\b(?:non|nessun\w*|né|mai)\b/i;
 const FRASI_FATTE = /soluzione innovativa|a 360 gradi|rivoluziona|semplice e intuitiv|partner ideale|era digitale|non solo\b.*\bma anche/i;

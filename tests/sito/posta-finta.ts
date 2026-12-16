@@ -7,11 +7,15 @@ import { PORTA_SMTP, SITO, SITO_SPENTO } from './indirizzi';
 const CARTELLA = join(import.meta.dirname, '../../test-results');
 const ARCHIVIO = join(CARTELLA, 'posta.jsonl');
 
+export const SENZA_CONFERMA = 'rifiutata-';
+
 export default async function avvia() {
   mkdirSync(CARTELLA, { recursive: true });
   writeFileSync(ARCHIVIO, '');
   const smtp = await avviaSmtpFinto({
     porta: PORTA_SMTP,
+    // Chi scrive con questo indirizzo non riceve la conferma: la richiesta però arriva a noi.
+    rifiuta: (destinatario) => destinatario.startsWith(SENZA_CONFERMA),
     alRicevimento: (e) => appendFileSync(ARCHIVIO, `${JSON.stringify({ a: e.a, grezzo: e.grezzo })}\n`),
   });
   // La prima richiesta carica il codice del modulo: da /mnt/c è lenta e farebbe scadere le prove.

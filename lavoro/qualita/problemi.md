@@ -1,5 +1,76 @@
 # Problemi trovati
 
+Sito a più pagine, ramo `piu-pagine`. Numerazione nuova, da 1. Schermate in `schermate-problemi/pagine/`.
+Un problema si chiude solo dopo averlo riprovato.
+
+| # | Gravità | A chi | Problema | Stato |
+|---|---|---|---|---|
+| 1 | Minore | frontend | Servizi: a fine corsa «Riprendi» si vede ma non fa niente | Chiuso: riprovato nei tre browser; poi il pulsante è stato tolto |
+| 2 | Grave | frontend | Servizi: se lo script non si carica, le sei scene restano vuote | Chiuso: riprovato nei tre browser |
+| 3 | Minore | frontend | Servizi: il codice QR nelle schermate porta a `localhost:5173` | **Aperto** |
+
+## Giro 1, 16 dicembre 2026
+
+Tutte le pagine tranne Servizi: commit `b86a7af`. Servizi: commit `3625c6e`, confrontato file per file con la copia provata.
+La nuova grafica in arrivo cambia l'aspetto: contrasti, sbordi, axe, Lighthouse e controllo a occhio andranno rifatti.
+
+| Prova | Esito |
+|---|---|
+| Build, `npm audit`, prove API | Senza errori; 0 segnalazioni; 88 su 88 |
+| Prove del sito, pagine tranne Servizi | 433 superate, 2 saltate (una per browser in Firefox e WebKit: «meno trasparenza») |
+| Prove di Servizi (`servizi.spec.ts`) | Superate nei tre browser; il dito si prova solo in Chromium. In Firefox una prova era fallita per un errore della prova stessa: corretta e ripetuta nei tre browser |
+| Servizi dentro le altre prove (testi, sbordi, barra, menu) | 72 superate, insieme alla prova nuova sulla conferma respinta |
+| Schermi e testo al 200% | Nessuno sbordo, sette larghezze, tre browser |
+| Contrasto dei testi, misurato sui pixel | Minimo 4,76:1 (soglia 4,5:1); Servizi 5,18:1 |
+| Barra in vetro al 72% | Minimo 5,14:1 sopra schermate, banner blu e piè di pagina; con meno trasparenza è bianca piena |
+| axe | Nessuna violazione: dieci pagine, tre larghezze, tre browser; più domanda aperta, menu, errori del modulo e invio respinto; più le sei scene in Chromium |
+| Lighthouse su telefono | Servizi 96 e 97, altre pagine 100; accessibilità, buone pratiche e SEO sempre 100 |
+| Durata di Servizi | 42,1–42,3 s nei tre browser |
+| «Richiesta ricevuta» e conferma non partita | Testi giusti. Provato anche con la posta che respinge davvero la conferma: la richiesta arriva, la pagina dice che la conferma non è partita |
+| Vecchio nome | Assente in testi, titoli, meta, dati strutturati e file compilati, anche in minuscolo. Guardate una per una le 56 schermate di Servizi: assente |
+
+In Lighthouse alcune misure escono senza punteggio di prestazioni, con l'errore `NO_NAVSTART`: è la registrazione dello strumento che fallisce, e chiede di rilanciare. Valgono le misure riuscite: almeno due per pagina.
+
+### Da decidere, non sono errori
+
+- **Servizi non si può mettere in pausa.** Chi legge piano non può fermarsi su una scena: può solo saltare e poi tornare indietro a mano. «Salta» ed Esc fermano il movimento, e con «meno movimento» le scene sono ferme. È la scelta dell'utente.
+- Restano in pagina le voci `[DA DEFINIRE]`: azienda nel piè di pagina, privacy, cookie, indirizzo di «Accedi».
+
+### Non provato
+
+- Safari, Firefox e telefoni veri; lettori di schermo.
+- Sfocatura della barra e fluidità della presentazione fuori da Chromium: qui WebKit disegna senza scheda grafica.
+- Scheda davvero in secondo piano: ho simulato il segnale che la pagina riceve.
+- Dito sullo schermo in Firefox e WebKit: lo strumento non lo trascina.
+- Invio di email vere, sito pubblicato.
+
+## 3. Il codice QR porta a un indirizzo che non esiste
+
+- **Passi:** apri `/servizi/`, scena «Un'etichetta per ogni lotto». Leggi il QR delle schermate `lotti-etichette-computer-2`, `-3`, `-4` e `lotti-etichette-telefono-2`, `-3`, `-4`.
+- **Atteso:** non si legge, oppure porta a una pagina che esiste.
+- **Ottenuto:** `http://localhost:5173/t/…/lotti/…`, l'indirizzo di prova del computer da cui viene la cattura. Chi lo inquadra vede un errore. Non contiene password né dati veri.
+- **Schermata:** `pagine/03-qr-localhost.png`
+
+## 2. Senza script le scene restano vuote
+
+- **Passi:** 1440×900, blocca i file `.js`, apri `/servizi/` e scorri.
+- **Atteso:** sei scene leggibili, come senza JavaScript.
+- **Ottenuto:** circa 6.600 px vuoti e «Avvia» che non risponde. Ora le scene si leggono.
+- **Schermata:** `pagine/02-senza-script.png`
+
+## 1. «Riprendi» non fa niente a fine corsa
+
+- **Passi:** 1440×900, «Salta alla demo», poi premi «Riprendi», in vista sotto la barra.
+- **Atteso:** la presentazione riparte, oppure il pulsante non c'è.
+- **Ottenuto:** nessun effetto.
+- **Schermata:** `pagine/01-riprendi-a-fine-corsa.png`
+
+---
+
+# Archivio: versione a pagina unica
+
+Problemi 1–19 della prima versione, tutti chiusi. La numerazione non c'entra con quella qui sopra.
+
 Compito 1.8, navigazione e apertura. Primo giro: 15 dicembre 2026, build da copia pulita su `127.0.0.1:4341`.
 Schermate in `schermate-problemi/`. Un problema si chiude solo dopo averlo riprovato.
 
