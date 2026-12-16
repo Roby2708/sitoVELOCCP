@@ -27,12 +27,18 @@ Commit `02d2728`. Nessun problema bloccante o grave; resta aperto il 7, minore.
 | Contrasto della barra | Minimo 5,12:1 |
 | Lighthouse su telefono, tre misure per pagina | Home 98 (chiesto almeno 95), Per chi è 99, Servizi 97, Prezzi, Domande e modulo 100; accessibilità, buone pratiche e SEO sempre 100 |
 | Servizi con lo script in ritardo | Tre browser, 390 e 1440 px. Chi scorre vede spazio vuoto al massimo per il primo secondo, poi le sei scene. Chi sta fermo non vede cambiare niente e, arrivato lo script, al primo scorrimento la presentazione parte |
+| Servizi con meno movimento e senza JavaScript | Tre browser, 390 e 1440 px: sei scene su sei visibili; sotto «Dati, limiti e valori di esempio» restano 50 px su telefono e 96 su computer |
+| Durata di Servizi | 42,2–42,3 s nei tre browser |
 | Home con lo script in ritardo | Tre browser, 390 e 1440 px: non cambia niente, la Home non carica script esterni |
 | Schermi | Dieci pagine a 360, 390, 768, 1024, 1440 e 1920 px in Chromium: nessuno sbordo, nessun errore in console |
 | A occhio | Tutte le pagine da telefono a 1920 px, più le sei righe della Home aperte. Trovato il problema 7 |
 | QR nei ritagli della Home | Contengono «Etichetta di esempio», nessun indirizzo |
 
 **Prova del modulo che falliva in WebKit** (`modulo.spec.ts:300`): era un errore della configurazione delle prove. Un giro sui tre browser consuma circa 42 email di conferma e il tetto del sito è 30 all'ora. Con `CONFERME_ORA` a 1000 solo nelle prove non fallisce più. Il tetto vero resta 30 e lo controllano le prove API.
+
+**Prove sospese.** Home, Per chi è, Prezzi, invito in fondo alle pagine e sfondi delle aperture cambiano ancora: vanno rifatti sulla versione ferma. Va rifatta anche Servizi, perché dopo `02d2728` sono cambiati il suo script (`presentazione.ts`) e gli stili comuni.
+
+**Misure di tempo.** Tra le 15:37 e le 15:41 sulla stessa macchina girava un altro browser. Lighthouse è delle 13:28–13:30 e la durata di Servizi è stata misurata dopo le 15:43: non sono toccate.
 
 Non provato: Safari, Firefox e telefoni veri, lettori di schermo, email vere, sito pubblicato.
 

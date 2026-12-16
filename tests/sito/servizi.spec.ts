@@ -25,9 +25,11 @@ async function spostamento(page: Page, ms: number) {
   return (await y(page)) - prima;
 }
 
-/** Dopo un attimo per lo scorrimento dolce, la pagina resta ferma. */
+/** Finito lo scorrimento dolce (quello di «Salta» ed Esc dura più di un secondo), la pagina resta ferma. */
 async function resta(page: Page, ms = 4_000) {
-  await page.waitForTimeout(1_000);
+  await expect
+    .poll(async () => Math.abs(await spostamento(page, 300)), { message: 'la pagina non si ferma', timeout: 4_000 })
+    .toBeLessThanOrEqual(1);
   expect(Math.abs(await spostamento(page, ms)), 'la pagina si muove da sola').toBeLessThanOrEqual(1);
 }
 
