@@ -26,7 +26,7 @@ Fase 1, 15/12/2026. In attesa dell'ok dell'utente. **Preferita: proposta 1.**
 
 ## 3. Fuori dal raccoglitore
 
-- **Titolo:** I registri HACCP escono dal raccoglitore
+- **Titolo:** I registri dell'HACCP escono dal raccoglitore
 - **Testo:** Per ristoranti, bar e laboratori: controlli, lotti, etichette e documenti stanno in veloCCP. Cerchi un lotto o una scadenza e li trovi senza sfogliare.
 - **Pulsante primario:** Richiedi una demo
 - **Pulsante secondario:** Guarda le funzioni (porta alla sezione «Funzioni»)

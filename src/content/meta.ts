@@ -15,14 +15,14 @@ export const meta = {
   home: {
     titolo: 'veloCCP: software HACCP per ristoranti, bar e laboratori',
     descrizione:
-      'Con i registri HACCP digitali di veloCCP vedi i controlli di oggi e li registri dal telefono. Se un valore è fuori limite, la non conformità si apre da sola.',
+      "Registri digitali per l'HACCP: con veloCCP vedi i controlli di oggi e li fai dal telefono. Se un valore è fuori limite, la non conformità si apre da sola.",
     condivisione: {
       titolo: 'Vedi subito quali controlli HACCP mancano oggi',
       testo: 'veloCCP elenca i controlli del giorno e li registri dal telefono. Per ristoranti, bar e laboratori.',
     },
   },
   servizi: {
-    titolo: 'Registri HACCP digitali: guarda veloCCP al lavoro',
+    titolo: "Registri digitali per l'HACCP: guarda veloCCP al lavoro",
     descrizione:
       "veloCCP in sei scene: i controlli di oggi, un frigo fuori limite, lotti ed etichette, food cost, documenti e preparazione all'ispezione.",
     condivisione: {
