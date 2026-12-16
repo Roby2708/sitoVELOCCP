@@ -1,6 +1,6 @@
 import type { Page } from '@playwright/test';
 import { expect, focusVisibile, osserva, tab, test } from './aiuti';
-import { SEZIONI } from './indirizzi';
+import { PAGINE, VOCI } from './indirizzi';
 
 const apri = (page: Page) => page.getByRole('button', { name: /^apri.*menu/i });
 const chiudi = (page: Page) => page.getByRole('button', { name: /^chiudi.*menu/i });
@@ -11,13 +11,14 @@ const voceMenu = (page: Page, name: string) => page.locator('a:not(main a, foote
 test.describe('computer', () => {
   test.use({ viewport: { width: 1440, height: 900 } });
 
-  for (const { voce, id } of SEZIONI) {
-    test(`«${voce}» porta alla sua sezione, senza che la barra copra il titolo`, async ({ page }) => {
-      await page.goto('/');
+  for (const { voce, percorso } of VOCI) {
+    test(`«${voce}» apre la sua pagina ed è la sola voce attiva`, async ({ page }) => {
+      await page.goto(percorso === '/' ? '/prezzi/' : '/');
       await page.locator('header').getByRole('link', { name: voce, exact: true }).click();
-      await expect(page).toHaveURL(new RegExp(`#${id}$`));
-      const titolo = page.locator(`#${id}`).getByRole('heading').first().or(page.locator(`h2#${id}`)).first();
+      await expect(page).toHaveURL(new RegExp(`:\\d+${percorso}$`));
+      const titolo = page.locator('h1');
       await expect(titolo).toBeInViewport();
+      // La barra non copre il titolo.
       await expect
         .poll(() =>
           titolo.evaluate((t) => {
@@ -27,25 +28,16 @@ test.describe('computer', () => {
           }),
         )
         .toBe(true);
+      await expect(page.locator('header [aria-current]')).toHaveText([voce]);
+      await expect(page.locator('header [aria-current]')).toHaveAttribute('aria-current', 'page');
     });
   }
 
-  for (const id of ['prezzi', 'domande']) {
-    test(`«#${id}» si ferma nel punto giusto anche se sopra si caricano immagini`, async ({ page }) => {
-      await page.goto('/');
-      const cima = () => page.locator(`#${id}`).evaluate((e) => Math.round(e.getBoundingClientRect().top));
-      await page.locator(`header a[href="/#${id}"]`).first().click();
-      await page.waitForTimeout(2000); // scorrimento dolce e immagini
-      expect(await cima()).toBeGreaterThanOrEqual(0);
-      expect(await cima(), 'la sezione precedente occupa la cima dello schermo').toBeLessThanOrEqual(110);
-    });
-  }
-
-  test('dalle altre pagine le voci riportano alla pagina iniziale', async ({ page }) => {
-    await page.goto('/privacy/');
-    await page.locator('header').getByRole('link', { name: 'Funzioni', exact: true }).click();
-    await expect(page).toHaveURL(/\/#funzioni$/);
-    await expect(page.locator('#funzioni')).toBeInViewport();
+  test('fuori dalle cinque pagine nessuna voce è attiva', async ({ page }) => {
+    for (const percorso of PAGINE.filter((p) => !VOCI.some((v) => v.percorso === p))) {
+      await page.goto(percorso);
+      await expect(page.locator('header [aria-current]'), percorso).toHaveCount(0);
+    }
   });
 
   test('«Richiedi una demo» apre la pagina del modulo', async ({ page }) => {
@@ -55,49 +47,51 @@ test.describe('computer', () => {
     await expect(page.locator('form')).toBeVisible();
   });
 
-  test('con la tastiera si attraversa la pagina e il focus si vede sempre', async ({ page, browserName }) => {
-    await page.emulateMedia({ reducedMotion: 'reduce' });
-    await page.goto('/');
-    await page.keyboard.press(tab(browserName));
-    await expect(page.getByRole('link', { name: 'Vai al contenuto' })).toBeFocused();
-    const difetti: string[] = [];
-    for (let i = 0; i < 80; i++) {
-      const e = await page.evaluate(() => {
-        const a = document.activeElement!;
-        const s = getComputedStyle(a);
-        return {
-          fine: a === document.body,
-          nome: (a.textContent?.trim() || a.ariaLabel || a.tagName).slice(0, 40),
-          contorno: s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) >= 2,
-        };
-      });
-      if (e.fine) break;
-      if (!e.contorno) difetti.push(`senza contorno: ${e.nome}`);
-      if (!(await focusVisibile(page))) difetti.push(`coperto: ${e.nome}`);
+  for (const percorso of VOCI.map((v) => v.percorso)) {
+    test(`${percorso}: con la tastiera si attraversa la pagina e il focus si vede sempre`, async ({ page, browserName }) => {
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await page.goto(percorso);
       await page.keyboard.press(tab(browserName));
-    }
-    expect([...new Set(difetti)]).toEqual([]);
-  });
+      await expect(page.getByRole('link', { name: 'Vai al contenuto' })).toBeFocused();
+      const difetti: string[] = [];
+      for (let i = 0; i < 80; i++) {
+        const e = await page.evaluate(() => {
+          const a = document.activeElement!;
+          const s = getComputedStyle(a);
+          return {
+            fine: a === document.body,
+            nome: (a.textContent?.trim() || a.ariaLabel || a.tagName).slice(0, 40),
+            contorno: s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) >= 2,
+          };
+        });
+        if (e.fine) break;
+        if (!e.contorno) difetti.push(`senza contorno: ${e.nome}`);
+        if (!(await focusVisibile(page))) difetti.push(`coperto: ${e.nome}`);
+        await page.keyboard.press(tab(browserName));
+      }
+      expect([...new Set(difetti)]).toEqual([]);
+    });
 
-  test('un solo pulsante primario in vista per schermata', async ({ page }) => {
-    await page.goto('/');
-    const primari = () =>
-      page.evaluate(() =>
-        [...document.querySelectorAll('a,button')]
-          .filter((e) => {
-            const r = e.getBoundingClientRect();
-            const s = getComputedStyle(e);
-            const blu = s.backgroundColor === 'rgb(39, 81, 134)' || /rgb\(39, 81, 134\)/.test(s.backgroundImage);
-            return blu && s.visibility !== 'hidden' && r.width > 0 && r.top < innerHeight && r.bottom > 0;
-          })
-          .map((e) => e.textContent?.trim()),
-      );
-    const alto = await page.evaluate(() => document.documentElement.scrollHeight);
-    for (let y = 0; y < alto; y += 600) {
-      await page.evaluate((v) => scrollTo({ top: v, behavior: 'instant' }), y);
-      await expect.poll(async () => (await primari()).length, { message: `a ${y}px` }).toBeLessThanOrEqual(1);
-    }
-  });
+    test(`${percorso}: un solo pulsante primario in vista per schermata`, async ({ page }) => {
+      await page.goto(percorso);
+      const primari = () =>
+        page.evaluate(() =>
+          [...document.querySelectorAll('a,button')]
+            .filter((e) => {
+              const r = e.getBoundingClientRect();
+              const s = getComputedStyle(e);
+              const blu = s.backgroundColor === 'rgb(39, 81, 134)' || /rgb\(39, 81, 134\)/.test(s.backgroundImage);
+              return blu && s.visibility !== 'hidden' && r.width > 0 && r.top < innerHeight && r.bottom > 0;
+            })
+            .map((e) => e.textContent?.trim()),
+        );
+      const alto = await page.evaluate(() => document.documentElement.scrollHeight);
+      for (let y = 0; y < alto; y += 600) {
+        await page.evaluate((v) => scrollTo({ top: v, behavior: 'instant' }), y);
+        await expect.poll(async () => (await primari()).length, { message: `a ${y}px` }).toBeLessThanOrEqual(1);
+      }
+    });
+  }
 });
 
 test.describe('telefono', () => {
@@ -128,8 +122,10 @@ test.describe('telefono', () => {
     await apri(page).click();
     await voce.click();
     await expect(voce).toBeHidden();
-    await expect(page).toHaveURL(/#prezzi$/);
-    await expect(page.locator('#prezzi')).toBeInViewport();
+    await expect(page).toHaveURL(/\/prezzi\/$/);
+    await expect(page.locator('h1')).toBeInViewport();
+    await apri(page).click();
+    await expect(voceMenu(page, 'Prezzi')).toHaveAttribute('aria-current', 'page');
     expect(guai).toEqual([]);
   });
 
@@ -147,10 +143,26 @@ test.describe('telefono', () => {
     });
   }
 
-  for (const percorso of ['/privacy/', '/cookie/']) {
-    test(`«Richiedi una demo» è nella barra di ${percorso}`, async ({ page }) => {
+  for (const percorso of PAGINE.filter((p) => !['/richiedi-demo/', '/richiesta-ricevuta/'].includes(p))) {
+    test(`«Richiedi una demo» è sempre a portata in ${percorso}`, async ({ page }) => {
       await page.goto(percorso);
-      await expect(page.locator('header').getByRole('link', { name: 'Richiedi una demo' })).toBeVisible();
+      // Dove il pulsante della pagina è in vista, quello della barra può aspettare.
+      const alto = await page.evaluate(() => document.documentElement.scrollHeight);
+      for (let y = 0; y < alto; y += 700) {
+        await page.evaluate((v) => scrollTo({ top: v, behavior: 'instant' }), y);
+        await expect
+          .poll(
+            () =>
+              page.getByRole('link', { name: 'Richiedi una demo' }).evaluateAll((l) =>
+                l.some((e) => {
+                  const r = e.getBoundingClientRect();
+                  return e.checkVisibility({ visibilityProperty: true }) && r.bottom > 0 && r.top < innerHeight;
+                }),
+              ),
+            { message: `a ${y}px` },
+          )
+          .toBe(true);
+      }
     });
   }
 
@@ -173,7 +185,7 @@ test.describe('telefono', () => {
 
   test('i bersagli al tocco sono alti almeno 48 px', async ({ page }) => {
     const piccoli: string[] = [];
-    for (const percorso of ['/', '/richiedi-demo/']) {
+    for (const percorso of PAGINE) {
       await page.goto(percorso);
       piccoli.push(
         ...(await page.evaluate(() =>

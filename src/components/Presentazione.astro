@@ -1,0 +1,387 @@
+---
+// Sei scene con il programma fermo in vista. La posizione di scorrimento decide scena, schermata e cursore:
+// dopo il primo scroll la pagina va avanti da sola, ma chi guarda può scorrere a mano nei due sensi.
+// Senza JavaScript, con «meno movimento» o senza spazio le scene stanno una sotto l'altra.
+import { ChevronsDown, Pause, Play } from '@lucide/astro';
+import { servizi } from '@/content/servizi.ts';
+import { scene } from '@/schermate/servizi/scene.ts';
+import Schermo from './Schermo.astro';
+
+const { comandi } = servizi;
+const elenco = servizi.scene.map((s) => {
+  const sequenze = scene[s.id];
+  if (!sequenze) throw new Error(`Servizi: manca la sequenza «${s.id}» in src/schermate/servizi/scene.ts`);
+  return { ...s, ...sequenze };
+});
+---
+
+<section class="presentazione" aria-labelledby="titolo-servizi">
+  <div class="palco">
+    <div class="spazio">
+      <div class="testi inizio" data-attiva>
+        <h1 id="titolo-servizi">{servizi.titolo}</h1>
+        <p class="introduzione">{servizi.testo}<span class="durata"> {servizi.durata}</span></p>
+      </div>
+
+      <div class="comandi">
+        <div class="pulsanti">
+          <button class="comando marcia" type="button" data-avvia={comandi.avvia} data-pausa={comandi.pausa} data-riprendi={comandi.riprendi}>
+            <Play class="icona-via" size={18} stroke-width={2.4} aria-hidden="true" />
+            <Pause class="icona-pausa" size={18} stroke-width={2.4} aria-hidden="true" />
+            <span class="scritta">{comandi.avvia}</span>
+          </button>
+          <a class="comando alla-demo" href="#titolo-invito"><ChevronsDown size={18} stroke-width={2.4} aria-hidden="true" />{comandi.salta}</a>
+        </div>
+        <div class="avanzamento" aria-hidden="true">{elenco.map(() => <span class="tratto"></span>)}</div>
+      </div>
+
+      {elenco.map((s, i) => (
+        <div class="scena" id={s.id} data-scena data-vicina={i === 0}>
+          <div class="testi">
+            <h2>{s.titolo}</h2>
+            <p>{s.testo}</p>
+          </div>
+          <div class:list={['software', { 'con-computer': s.computer }]} data-attiva={i === 0} role="img" aria-label={s.alt}>
+            {s.computer && <Schermo sequenza={s.computer} tipo="computer" prima={i === 0} />}
+            <Schermo sequenza={s.telefono} tipo="telefono" prima={i === 0} />
+          </div>
+        </div>
+      ))}
+
+      <p class="nota">{servizi.nota}</p>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Piccolo e senza import, così finisce dentro la pagina: se il motore non arriva o si rompe,
+  // le scene tornano una sotto l'altra invece di restare vuote.
+  const impila = () => {
+    if (!document.querySelector('.presentazione[data-pronta]')) document.documentElement.setAttribute('data-scene-ferme', '');
+  };
+  addEventListener('error', (e) => e.target instanceof HTMLScriptElement && impila(), true);
+  setTimeout(impila, 3000);
+</script>
+
+<script>
+  import { avviaPresentazione } from './presentazione.ts';
+  avviaPresentazione();
+</script>
+
+<style>
+  /* ---- Scene una sotto l'altra: vale per tutti, finché le regole più sotto non accendono la presentazione ---- */
+  .presentazione {
+    margin-top: calc(-1 * (var(--altezza-barra) + 12px));
+    background: var(--inizio-sezione);
+  }
+
+  .palco {
+    container: palco / inline-size;
+    padding-top: calc(var(--altezza-barra) + 12px + 40px);
+    background: var(--sfondo-apertura);
+  }
+
+  .spazio {
+    width: min(100% - 2 * var(--margine), var(--contenuto));
+    margin-inline: auto;
+  }
+
+  .testi {
+    min-width: 0;
+    overflow-wrap: break-word;
+  }
+
+  h1 {
+    font: var(--titolo-presentazione);
+    letter-spacing: -0.03em;
+  }
+
+  h2 {
+    font: var(--titolo-sezione);
+    letter-spacing: -0.022em;
+  }
+
+  .scena p {
+    max-width: 34rem;
+    margin-top: 12px;
+    font: var(--testo-introduttivo);
+    color: var(--testo-secondario);
+  }
+
+  .scena {
+    display: grid;
+    gap: 24px;
+    margin-top: var(--tra-sezioni);
+  }
+
+  .comandi {
+    margin-top: 20px;
+  }
+
+  .pulsanti {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .comando {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: var(--altezza-controllo);
+    padding: 8px 16px;
+    border: 0;
+    border-radius: var(--raggio-controllo);
+    font: var(--testo-pulsante);
+    font-size: 0.9375rem;
+    color: var(--testo);
+    text-decoration: none;
+    background: var(--vetro-scheda);
+    box-shadow: var(--ombra-secondario);
+    cursor: pointer;
+    transition: background-color var(--durata) var(--andamento);
+  }
+
+  .comando:hover,
+  .comando:active {
+    background: var(--superficie);
+  }
+
+  .comando :global(svg) {
+    flex: none;
+    color: var(--primario);
+  }
+
+  .alla-demo {
+    color: var(--testo-fantasma);
+    background: none;
+    box-shadow: none;
+  }
+
+  .alla-demo:hover,
+  .alla-demo:active {
+    background: var(--passaggio);
+  }
+
+  .durata,
+  .marcia,
+  .avanzamento,
+  .marcia :global(.icona-pausa) {
+    display: none;
+  }
+
+  .nota {
+    margin-top: 24px;
+    font: var(--testo-nota);
+    color: var(--testo);
+  }
+
+  .con-computer :global(.telefono) {
+    display: none;
+  }
+
+  @media (width < 64em) {
+    .con-computer :global(.computer) {
+      display: none;
+    }
+
+    .con-computer :global(.telefono) {
+      display: block;
+    }
+  }
+
+  @container palco (width >= 60em) {
+    .scena {
+      grid-template-columns: minmax(0, 22rem) minmax(0, 1fr);
+      align-items: center;
+      gap: 48px;
+    }
+
+    .software {
+      justify-self: center;
+    }
+  }
+
+  /* ---- Presentazione: il palco resta fermo, le scene si danno il cambio nello stesso posto ---- */
+  @media screen and (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    /* Astro non limita al componente le regole annidate: le tiene dentro «presentazione» il selettore. */
+    :root:not([data-scene-ferme]) .presentazione {
+      --scene: 6;
+      --avvio: 25svh;
+      --tratto: 100svh;
+      height: calc(var(--avvio) + var(--scene) * var(--tratto) + 100svh);
+
+      .palco {
+        position: sticky;
+        top: 0;
+        height: 100svh;
+        padding-block: calc(var(--altezza-barra) + 12px + 14px) 8px;
+        overflow: clip;
+      }
+
+      .spazio {
+        display: grid;
+        grid-template: 'testi' auto 'software' minmax(0, 1fr) 'nota' auto 'comandi' auto / minmax(0, 1fr);
+        height: 100%;
+      }
+
+      .scena {
+        display: contents;
+      }
+
+      .testi {
+        grid-area: testi;
+        opacity: 0;
+        pointer-events: none;
+        transform: translateY(8px);
+        transition: opacity 120ms linear, transform 0ms 120ms;
+      }
+
+      .testi[data-attiva] {
+        opacity: 1;
+        pointer-events: auto;
+        transform: none;
+        transition: opacity 280ms linear 120ms, transform 420ms var(--andamento) 120ms;
+      }
+
+      .testi h2 {
+        font: var(--titolo-scena);
+      }
+
+      .testi p {
+        margin-top: 6px;
+        font: var(--testo-corrente);
+        line-height: 1.5;
+      }
+
+      .software {
+        display: flex;
+        grid-area: software;
+        align-items: center;
+        justify-content: center;
+        justify-self: stretch;
+        min-width: 0;
+        container-type: size;
+        margin-top: 12px;
+        opacity: 0;
+        transition: opacity 200ms linear 120ms;
+      }
+
+      .software[data-attiva] {
+        z-index: 1;
+        opacity: 1;
+        transition: opacity 220ms linear;
+      }
+
+      /* Stesso schermo nella scena che segue: la nuova copre la vecchia, che non si schiarisce. */
+      .palco[data-continua] .software:not([data-attiva]) {
+        transition: opacity 0ms 220ms;
+      }
+
+      /* Le schermate lontane non si caricano: restano fuori dalla pagina finché la loro scena non si avvicina. */
+      .scena:not([data-vicina='true']) .software :global(.cornice) {
+        display: none;
+      }
+
+      .nota {
+        grid-area: nota;
+        margin-top: 6px;
+        text-align: center;
+      }
+
+      .comandi {
+        display: flex;
+        flex-direction: column-reverse;
+        grid-area: comandi;
+        gap: 4px;
+        margin-top: 6px;
+      }
+
+      .pulsanti {
+        justify-content: center;
+      }
+
+      .durata {
+        display: inline;
+      }
+
+      /* Larga come «Riprendi»: quando il nome cambia, il comando accanto resta dov'è. */
+      .marcia {
+        display: inline-flex;
+        min-width: 7.75rem;
+      }
+
+      .marcia[data-stato='corre'] :global(.icona-pausa) {
+        display: block;
+      }
+
+      .marcia[data-stato='corre'] :global(.icona-via) {
+        display: none;
+      }
+
+      .avanzamento {
+        display: flex;
+        gap: 4px;
+      }
+
+      .tratto {
+        flex: 1;
+        overflow: hidden;
+        height: 4px;
+        border-radius: var(--raggio-tondo);
+        background: var(--bordo-secondario);
+      }
+
+      .tratto::before {
+        content: '';
+        display: block;
+        height: 100%;
+        background: var(--primario);
+        transform: scaleX(var(--fatto, 0));
+        transform-origin: left;
+      }
+    }
+
+    @media (width >= 64em) {
+      :root:not([data-scene-ferme]) .presentazione {
+        .palco {
+          padding-block: calc(var(--altezza-barra) + 12px + 24px) 28px;
+        }
+
+        .spazio {
+          grid-template: 'testi software' minmax(0, 1fr) 'comandi software' auto 'comandi nota' auto / minmax(0, 22rem) minmax(0, 1fr);
+          column-gap: 48px;
+        }
+
+        .testi {
+          align-self: center;
+        }
+
+        .testi h2 {
+          font: var(--titolo-sezione);
+        }
+
+        .testi p {
+          margin-top: 14px;
+          font: var(--testo-introduttivo);
+        }
+
+        .software {
+          margin-block: 4px 8px;
+        }
+
+        .comandi {
+          flex-direction: column;
+          gap: 16px;
+          align-self: end;
+          margin-top: 24px;
+        }
+
+        .pulsanti {
+          justify-content: flex-start;
+        }
+      }
+    }
+  }
+</style>

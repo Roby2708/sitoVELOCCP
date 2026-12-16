@@ -22,33 +22,33 @@ export const meta = {
     },
   },
   servizi: {
-    titolo: 'Servizi: controlli, lotti, etichette e documenti HACCP | veloCCP',
+    titolo: 'Registri HACCP digitali: guarda veloCCP al lavoro',
     descrizione:
-      'Guarda veloCCP al lavoro: controlli di oggi, temperature fuori limite, lotti ed etichette, food cost, documenti e preparazione all\'ispezione.',
+      "veloCCP in sei scene: i controlli di oggi, un frigo fuori limite, lotti ed etichette, food cost, documenti e preparazione all'ispezione.",
     condivisione: {
       titolo: 'Guarda veloCCP al lavoro',
       testo: 'Dai controlli di oggi all\'ispezione, sulle schermate del programma con dati di esempio.',
     },
   },
   perChiE: {
-    titolo: 'Per titolari, responsabili HACCP, personale e consulenti | veloCCP',
+    titolo: 'Software HACCP per titolari, cucina e consulenti | veloCCP',
     descrizione:
       'Che cosa vede in veloCCP chi gestisce il locale, chi segue l\'HACCP, chi lavora in cucina o in sala e il consulente con più aziende.',
     condivisione: {
-      titolo: 'Ognuno trova il suo lavoro, secondo il ruolo',
+      titolo: 'In veloCCP ognuno trova il suo lavoro',
       testo: 'Titolare, responsabile HACCP, personale e consulente usano lo stesso programma.',
     },
   },
   prezzi: {
-    titolo: 'Prezzi: il preventivo arriva con la demo | veloCCP',
-    descrizione: 'Ci dici che attività hai e quante sedi: prima vedi veloCCP, poi ricevi un preventivo scritto per il tuo caso.',
+    titolo: 'Prezzi del software HACCP veloCCP: preventivo con la demo',
+    descrizione: 'Quanto costa il software HACCP veloCCP: ci dici che attività hai e quante sedi, vedi il programma e ricevi un preventivo scritto per il tuo caso.',
     condivisione: {
-      titolo: 'Il preventivo lo ricevi con la demo',
+      titolo: 'Quanto costa veloCCP: il preventivo arriva con la demo',
       testo: 'Prima vedi il programma, poi ricevi un prezzo scritto per la tua attività.',
     },
   },
   domande: {
-    titolo: 'Domande frequenti su costi, tempi e dipendenti | veloCCP',
+    titolo: 'Domande sul software HACCP veloCCP: costi, tempi, dipendenti',
     descrizione:
       'Quanto costa, quanto tempo porta via, chi lo usa, che cosa succede fuori limite e che ruolo ha il consulente: le risposte su veloCCP.',
     condivisione: {

@@ -279,7 +279,7 @@ describe('tetto alle email di conferma', () => {
 
     const oltre = await chiedi();
     expect(oltre).toMatchObject({ ok: true, conferma: false });
-    expect(oltre.messaggio).toMatch(/la richiesta ci è arrivata/);
+    expect(oltre.messaggio).toMatch(/^La richiesta ci è arrivata/);
     expect(spedite).toHaveLength(61);
     expect(spedite.at(-1)!.destinatari).toEqual(['demo@esempio.it', 'vendite@esempio.it']);
     expect(log.slice(-2)).toEqual(['conferma_oltre_il_tetto', 'ricevuta']);

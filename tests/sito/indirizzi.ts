@@ -6,17 +6,27 @@ export const SITO = `http://127.0.0.1:${PORTA_SITO}`;
 export const SITO_SPENTO = `http://127.0.0.1:${PORTA_SPENTO}`;
 
 /** Pagine del sito. Se se ne aggiunge una, la prova dei collegamenti lo segnala finché non è qui. */
-export const PAGINE = ['/', '/richiedi-demo/', '/richiesta-ricevuta/', '/privacy/', '/cookie/'];
+export const PAGINE = [
+  '/',
+  '/servizi/',
+  '/per-chi-e/',
+  '/prezzi/',
+  '/domande/',
+  '/richiedi-demo/',
+  '/richiesta-ricevuta/',
+  '/privacy/',
+  '/cookie/',
+];
 export const PAGINA_ASSENTE = '/pagina-che-non-esiste/';
 export const PAGINE_LEGALI = ['/privacy/', '/cookie/'];
 
-/** Voci di menu e sezioni della pagina iniziale. */
-export const SEZIONI = [
-  { voce: 'Funzioni', id: 'funzioni' },
-  { voce: 'Come funziona', id: 'come-funziona' },
-  { voce: 'Per chi è', id: 'per-chi-e' },
-  { voce: 'Prezzi', id: 'prezzi' },
-  { voce: 'Domande', id: 'domande' },
+/** Voci della barra: ognuna apre una pagina. */
+export const VOCI = [
+  { voce: 'Home', percorso: '/' },
+  { voce: 'Servizi', percorso: '/servizi/' },
+  { voce: 'Per chi è', percorso: '/per-chi-e/' },
+  { voce: 'Prezzi', percorso: '/prezzi/' },
+  { voce: 'Domande', percorso: '/domande/' },
 ];
 
 export const LARGHEZZE = [360, 390, 768, 1024, 1280, 1440, 1920];

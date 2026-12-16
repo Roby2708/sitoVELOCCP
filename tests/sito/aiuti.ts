@@ -11,6 +11,13 @@ export const test = base.extend({
 });
 export { expect };
 
+/**
+ * Avvisi del browser, non difetti del sito (controprova su pagine nude, 16/12/2026):
+ * - Firefox di prova considera nascosta la pagina nuova e salta l'animazione tra due pagine;
+ * - WebKit annota a ogni cambio di pagina che c'è Cross-Origin-Opener-Policy senza Embedder-Policy: è voluto.
+ */
+const DEL_BROWSER = /Skipped ViewTransition due to document being hidden|not cross-origin isolated because the Cross-Origin-Embedder-Policy header is missing/;
+
 /** Raccoglie errori e avvisi in console, richieste fallite e richieste ad altri siti. */
 export function osserva(page: Page) {
   const guai: string[] = [];
@@ -18,6 +25,7 @@ export function osserva(page: Page) {
     if (m.type() !== 'error' && m.type() !== 'warning') return;
     // La pagina 404 risponde 404: il browser lo scrive in console, ed è giusto così.
     if (/pagina-che-non-esiste/.test(m.location().url)) return;
+    if (DEL_BROWSER.test(m.text())) return;
     guai.push(`console: ${m.text()}`);
   });
   page.on('pageerror', (e) => guai.push(`errore: ${e.message}`));

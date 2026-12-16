@@ -100,10 +100,12 @@ for (const percorso of [...PAGINE, PAGINA_ASSENTE]) {
   });
 }
 
-test('la pagina iniziale dice che i valori mostrati sono di esempio', async ({ page }) => {
-  await page.goto('/');
-  await expect(page.getByText(/valori di esempio/i).first()).toBeVisible();
-});
+for (const percorso of ['/', '/servizi/']) {
+  test(`${percorso} dice che i valori mostrati sono di esempio`, async ({ page }) => {
+    await page.goto(percorso);
+    await expect(page.getByText(/valori di esempio/i).first()).toBeVisible();
+  });
+}
 
 test('il vecchio nome manca anche nei file compilati e nei loro nomi', () => {
   const radice = join(import.meta.dirname, '../../dist/client');

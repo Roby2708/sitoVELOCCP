@@ -59,7 +59,7 @@ export function riuscita(comeJson: boolean, conferma: boolean): Response {
     conferma,
     messaggio: conferma
       ? "Ti abbiamo mandato un'email di conferma."
-      : "Non siamo riusciti a mandarti l'email di conferma, ma la richiesta ci è arrivata: non devi rifare nulla.",
+      : "La richiesta ci è arrivata: non devi rifare nulla. L'email di conferma però non è partita.",
   });
 }
 

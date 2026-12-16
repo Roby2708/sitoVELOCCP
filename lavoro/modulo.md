@@ -95,7 +95,7 @@ Anche lo spam riceve un errore vero: se sbagliamo a giudicare, la persona lo sa 
 3. Per ogni altro errore: mostrare `messaggio` e `contatto`, senza svuotare i campi.
 4. Se `fetch` fallisce, o la risposta non è JSON: titolo «Invio non confermato» e testo «Non sappiamo se la richiesta è arrivata. Riprova o scrivici a …», con il contatto scritto nella pagina.
 5. Pulsante disattivato durante l'invio. Il server risponde entro circa 30 secondi: un eventuale limite nella pagina deve essere di almeno 35.
-6. Pagina statica `/richiesta-ricevuta/` (`noindex`) per l'invio senza JavaScript. Testo proposto: «Richiesta ricevuta. Ti mandiamo un'email di conferma: se non la trovi, la richiesta ci è arrivata lo stesso.»
+6. Pagina statica `/richiesta-ricevuta/` (`noindex`) per l'invio senza JavaScript. Il testo è in `src/content/richiesta-ricevuta.ts` e non promette la conferma, perché la pagina non sa se è partita.
 
 L'invio senza JavaScript funziona solo con `security: { checkOrigin: false }` in `astro.config.ts`: altrimenti Astro risponde 403 prima dell'endpoint, che l'origine la controlla già da sé.
 

@@ -53,7 +53,7 @@ Fase 1, 15/12/2026. Base per tutti i testi del sito. Le funzioni citate sono sol
 | «Così sono in regola?» | No, nessun programma può prometterlo. veloCCP supporta il lavoro dell'azienda e del consulente; non è «certificato HACCP» e non garantisce la conformità normativa. Limiti e frequenze si definiscono con il consulente. | — |
 | «E se arriva un controllo?» | Registri, documenti e non conformità sono nello stesso posto, e c'è una sezione per preparare il controllo. | Che cosa si stampa o si esporta |
 | «Il frigo si misura da solo?» | La temperatura la registri tu. Il confronto con il limite lo fa veloCCP. | Eventuale collegamento a sonde |
-| «E se in cucina non c'è rete?» | `[DA DEFINIRE: uso senza connessione]` | Uso senza connessione |
+| «E se in cucina non c'è rete?» | I controlli si registrano anche senza rete e partono quando torna. Serve aver già aperto veloCCP con la connessione; foto e altre sezioni richiedono la rete. | In quali piani: per ora tutti, da rivedere |
 
 ## Limiti da rispettare
 

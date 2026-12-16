@@ -9,7 +9,7 @@ export const richiediDemo = {
   dopo: {
     titolo: "Che cosa succede dopo l'invio",
     passi: [
-      "Ricevi un'email che conferma l'arrivo della richiesta.",
+      "La richiesta arriva a noi. Di solito ricevi anche un'email di conferma.",
       "Ti scriviamo per metterci d'accordo sulla demo.",
       'Vedi il programma, fai le tue domande e ricevi il preventivo.',
     ],

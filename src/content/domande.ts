@@ -1,6 +1,6 @@
 /** Qui e nel piè di pagina sono ammesse, solo in forma negativa, le parole sulla conformità. */
 export const domande = {
-  titolo: 'Domande su costi, tempi e dipendenti',
+  titolo: 'Domande su veloCCP: costi, tempi e dipendenti',
   voci: [
     {
       id: 'costo',
@@ -21,10 +21,10 @@ export const domande = {
         'Chi lavora in cucina apre i controlli di oggi sul telefono e vede le voci del suo ruolo. Alla demo fai partecipare anche uno di loro: è il modo più diretto per capire se funziona da te.',
     },
     {
-      id: 'dispositivi',
-      domanda: 'Su quali dispositivi si usa?',
+      id: 'connessione',
+      domanda: "In cucina non c'è rete: posso registrare lo stesso?",
       risposta:
-        'Su computer e telefono, con le stesse sezioni. Dal telefono registri i controlli sul posto; sul computer hai più spazio per piano, documenti e statistiche.',
+        'Sì, i controlli. Restano sul dispositivo e partono da soli quando torna la rete. Su quel dispositivo devi aver già aperto veloCCP con la connessione. Per le foto e per le altre sezioni la rete serve.',
     },
     {
       id: 'fuori-limite',
@@ -54,7 +54,7 @@ export const domande = {
       id: 'ispezione',
       domanda: "L'ispettore chiede i registri: dove li trovo?",
       risposta:
-        "In veloCCP, insieme ai documenti con le versioni in vigore e alle non conformità aperte. La sezione «Preparazione al controllo» serve a guardarli prima dell'ispezione.",
+        "In veloCCP. Scarichi i registri di un periodo in PDF, oppure un pacchetto ZIP con piano, registri e documenti. In alternativa l'amministratore o il responsabile HACCP crea un link in sola lettura per l'ispettore, e sceglie che cosa mostrare e per quanto tempo.",
     },
     {
       id: 'sedi',

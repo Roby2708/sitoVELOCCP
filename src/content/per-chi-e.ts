@@ -1,6 +1,6 @@
 export const perChiE = {
-  titolo: 'Ognuno trova il suo lavoro, secondo il ruolo',
-  testo: 'Il titolare, il responsabile e chi sta in cucina usano lo stesso programma. Nel menu vedono le voci del loro ruolo.',
+  titolo: 'In veloCCP ognuno trova il suo lavoro',
+  testo: 'Il titolare, il responsabile HACCP e chi sta in cucina usano lo stesso programma. Nel menu vedono le voci del loro ruolo.',
   ruoli: [
     {
       id: 'titolare',

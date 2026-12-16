@@ -12,7 +12,7 @@ const aperte = (page: Page) =>
 
 test('sono 8–10 e ognuna si apre, una alla volta', async ({ page }) => {
   const guai = osserva(page);
-  await page.goto('/');
+  await page.goto('/domande/');
   const quante = await domande(page).count();
   expect(quante).toBeGreaterThanOrEqual(8);
   expect(quante).toBeLessThanOrEqual(10);
@@ -31,7 +31,7 @@ test('sono 8–10 e ognuna si apre, una alla volta', async ({ page }) => {
 });
 
 test('si aprono con Invio e Spazio', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/domande/');
   for (const [i, tasto] of [[1, 'Enter'], [2, 'Space']] as const) {
     await domande(page).nth(i).focus();
     await page.keyboard.press(tasto);

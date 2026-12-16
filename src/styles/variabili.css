@@ -93,6 +93,8 @@
   --ombra-voce: inset 0 1px 0 var(--superficie), inset 0 0 0 1px rgb(39 81 134 / 0.1), 0 4px 10px -6px rgb(39 81 134 / 0.5);
   --ombra-scheda: 0 12px 28px -18px rgb(39 81 134 / 0.4);
   --ombra-pannello: 0 24px 48px -16px rgb(16 41 74 / 0.45);
+  --ombra-cursore: 0 3px 4px rgb(16 41 74 / 0.4);
+  --segno-dito: rgb(39 81 134 / 0.34);
   --ombra-pannello-tenue: 0 16px 32px -20px rgb(16 41 74 / 0.5);
   --ombra-banner: inset 0 1px 0 rgb(255 255 255 / 0.25), 0 20px 38px -20px rgb(39 81 134 / 0.85);
   --luce-riquadro: inset 0 1px 0 rgb(255 255 255 / 0.55);
@@ -110,6 +112,9 @@
   --carattere: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   /* il limite in vw serve solo con il testo molto ingrandito, per non spezzare le parole */
   --titolo-principale: 750 min(2.25rem, 20vw) / 1.1112 var(--carattere);
+  /* apertura di Servizi: sta nella colonna accanto al programma */
+  --titolo-presentazione: 750 1.75rem / 1.1429 var(--carattere);
+  --titolo-scena: 750 1.5rem / 1.1667 var(--carattere);
   --titolo-sezione: 750 1.75rem / 1.2143 var(--carattere);
   --titolo-card: 700 1.25rem / 1.4 var(--carattere);
   --testo-introduttivo: 450 1.0625rem / 1.5883 var(--carattere);
@@ -139,6 +144,7 @@
 @media (min-width: 64em) {
   :root {
     --titolo-principale: 750 3.5rem / 1.0715 var(--carattere);
+    --titolo-presentazione: 750 2.75rem / 1.0910 var(--carattere);
     --titolo-sezione: 750 2.25rem / 1.1667 var(--carattere);
     --titolo-card: 700 1.375rem / 1.3637 var(--carattere);
     --testo-introduttivo: 450 1.1875rem / 1.579 var(--carattere);

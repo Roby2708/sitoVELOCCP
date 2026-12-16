@@ -1,5 +1,5 @@
 export const prezzi = {
-  titolo: 'Il preventivo lo ricevi con la demo',
+  titolo: 'Quanto costa veloCCP: il\u00a0preventivo arriva con la demo',
   testo:
     'Qui non trovi un listino. Ci dici che attività hai e quante sedi: prima vedi il programma, poi ricevi un prezzo scritto per il tuo caso.',
   passi: [
