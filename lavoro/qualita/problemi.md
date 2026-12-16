@@ -5,16 +5,43 @@ Un problema si chiude solo dopo averlo riprovato.
 
 | # | Gravità | A chi | Problema | Stato |
 |---|---|---|---|---|
-| 10 | Minore | copywriter, con frontend per il posto | Per chi è: non c'è scritto in pagina che dati e valori sono di esempio | Aperto |
-| 9 | Grave | frontend | Per chi è: tra i clienti della schermata c'è «Zafferano Bistrot», che sembra un locale vero | Aperto |
-| 8 | Minore | copywriter | Home e Per chi è: testi alternativi che descrivono parti tagliate delle schermate | Aperto |
-| 7 | Minore | frontend | Home tra 400 e 560 px circa e tra 1024 e 1040 px: il tastierino copre gli orari di «Da fare» | Corretto e riprovato sulla versione delle 16:44; da riprovare in `7b8f54e`, dove `Blocchi.astro` è tornato indietro |
+| 10 | Minore | copywriter, con frontend per il posto | Per chi è: non c'è scritto in pagina che dati e valori sono di esempio | Chiuso in `e44e3e3`: riprovato, la nota si vede |
+| 9 | Grave | frontend | Per chi è: tra i clienti della schermata c'è «Zafferano Bistrot», che sembra un locale vero | Chiuso in `e44e3e3`: riprovato, ora «Bar di Esempio» |
+| 8 | Minore | copywriter | Home e Per chi è: testi alternativi che descrivono parti tagliate delle schermate | Chiuso in `e44e3e3`: riconfrontati testi alternativi e schermate |
+| 7 | Minore | frontend | Home tra 400 e 560 px circa e tra 1024 e 1040 px: il tastierino copre gli orari di «Da fare» | Non si corregge: tornato con la Home di prima, per scelta dell'utente |
 | 6 | Minore | copywriter, con frontend per i ritagli | Home: in tre punti l'immagine non conferma il testo accanto | Chiuso: riprovati i tre punti e i testi alternativi |
 | 5 | Minore | frontend | Home: bordi interrotti negli angoli di etichetta e azione correttiva | Chiuso: riprovato, bordi interi |
 | 4 | Minore | frontend | Home su telefono: ritagli di lotti e scadenze troppo piccoli per leggerli | Chiuso: riprovato a 360, 390 e 1440 px |
 | 1 | Minore | frontend | Servizi: a fine corsa «Riprendi» si vede ma non fa niente | Chiuso: riprovato nei tre browser; poi il pulsante è stato tolto |
 | 2 | Grave | frontend | Servizi: se lo script non si carica, le sei scene restano vuote | Chiuso: riprovato nei tre browser |
 | 3 | Minore | frontend | Servizi: il codice QR nelle schermate porta a `localhost:5173` | Chiuso: riletto nelle sei schermate, ora contiene «Etichetta di esempio» |
+
+## Giro 5, versione finale: CONCLUSO il 16 dicembre 2026
+
+Commit `e44e3e3`. Nessun problema aperto. La Home è quella di `02d2728`, tranne «Nello stesso menu trovi anche» e «Sempre a portata di mano».
+
+| Prova | Esito |
+|---|---|
+| Build, `astro check`, prove API | Senza errori; 90 su 90 |
+| Prove del sito, tre browser in un giro solo, senza altro in parallelo | Su `7b8f54e`: 596 superate, 4 saltate perché possibili solo in Chromium, nessuna fallita. Comprendono modulo, Servizi, domande e la nuova `elenco.spec.ts` |
+| Ripetute su `e44e3e3`, che cambia solo Per chi è e i testi alternativi | Pagine, testi, navigazione, barra ed elenco: 421 superate, 2 saltate, nessuna fallita |
+| Lighthouse su telefono, tre misure per pagina | Home 98, Per chi è 99, Servizi 96–97, le altre cinque 100; accessibilità, buone pratiche e SEO sempre 100 |
+| axe | Nessuna violazione: dieci pagine, tre larghezze, tre browser; più menu, domanda aperta, errori del modulo, invio respinto e, in Chromium, le sei scene di Servizi |
+| Contrasto | Testi almeno 5,02:1, barra almeno 5,12:1, nei tre browser (soglia 4,5:1) |
+| Schermi | Dieci pagine da 360 a 1920 px in Chromium: nessuno sbordo, nessun errore in console |
+| Testo al 200% | Nessuno sbordo in sei pagine; nessun testo tagliato in Home e Per chi è |
+| Altezza delle sezioni | A 1440×900, 1366×768 e 390×844 stanno nello schermo, tranne l'elenco delle domande, la presentazione di Servizi e, per scelta dell'utente, due sezioni della Home: apertura e «Controlli, lotti, etichette e documenti», quest'ultima solo su computer |
+
+I tre fallimenti di Servizi visti nel giro 4 non si sono ripetuti. In quel momento giravano altre misure e `/tmp` era piena.
+
+### Da sapere, non sono difetti aperti
+
+- Home, per scelta dell'utente: il tastierino copre gli orari di «Da fare» a 1024–1040 px e, su telefono, nelle ultime righe.
+- Per chi è, «I miei clienti»: le due aziende sono «da configurare», mentre il testo accanto promette controlli, non conformità e scadenze.
+- Elenco della Home: un clic o un tocco lo ferma, ma niente in pagina lo dice.
+- Restano i `[DA DEFINIRE]`: azienda nel piè di pagina, privacy, cookie, indirizzo di «Accedi».
+
+Non provato: Safari, Firefox e telefoni veri, lettori di schermo, email vere, sito pubblicato.
 
 ## Giro 4, 16 dicembre 2026: INTERROTTO
 
@@ -32,7 +59,7 @@ Provata la versione delle 16:44 (poi commit `6da18a8`). Alle 17:08 il commit `7b
 | «Nello stesso menu trovi anche», tre browser | Cambia ogni 4 secondi. Si ferma con il mouse sul nome o sul testo e con la tastiera, poi riprende. Clic su nome o immagine: fermo del tutto. Con meno movimento non gira. Senza JavaScript si vedono sei testi e sei immagini. La pagina non si sposta, da 360 a 1440 px. Dito, solo in Chromium: un tocco su nome o testo lo ferma del tutto |
 | Risposte, tre browser | Si aprono e si chiudono con l'animazione, una alla volta; reggono 7 clic rapidi; Invio e Spazio funzionano; con meno movimento cambiano di colpo |
 
-Nuova prova nel progetto: `tests/sito/elenco.spec.ts`. Non ancora eseguita in tutti i browser.
+Nuova prova nel progetto: `tests/sito/elenco.spec.ts`, eseguita nel giro 5.
 
 **WCAG 2.2.2, elenco senza pulsante Pausa (scelta dell'utente).** Il criterio chiede un modo per fermare ciò che si muove da solo per più di 5 secondi. Passare sopra con il mouse da solo non basterebbe, perché al tocco non esiste. Il clic, il tocco o Invio su una voce fermano il giro del tutto: il modo c'è, con mouse, dito e tastiera. Resta un limite: niente in pagina lo dice.
 

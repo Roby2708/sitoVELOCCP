@@ -90,3 +90,22 @@ Per ripartire dopo un riavvio:
 - Riferimenti grafici in `~/strumenti-veloccp/riferimento-lighter/` e `riferimento-agently/`; strumenti per le schermate in `~/strumenti-veloccp/cattura/`. Non sono su GitHub, ma restano sul disco.
 - Demo del software: `cd ~/softwarehaccp && PATH=~/strumenti-veloccp/pnpm/node_modules/.bin:$PATH pnpm demo`. Serve solo per nuove schermate.
 - L'aggiornamento automatico di Claude Code è fallito: `claude update` a sessioni chiuse.
+
+## Punto della situazione, 16/12/2026 ore 18:05
+
+**Versione ferma: `nuova-grafica`, codice del sito nel commit `e44e3e3`.** Prove finite, nessun difetto aperto (`lavoro/qualita/problemi.md`). Sostituisce il punto delle 13:40.
+
+Scelte dell'utente:
+- Home identica a `02d2728`, tranne «Nello stesso menu trovi anche» (giro automatico ogni 4 secondi, senza Pausa né barre). Altezza delle sezioni e tastierino sopra gli orari non sono difetti da correggere.
+- Sezioni intere nello schermo in Per chi è e Prezzi; effetto nel footer; «Salta» morbido; risposte animate.
+- `frontend` è tornato su Opus.
+
+In attesa dell'utente:
+1. Ok alla grafica, poi unione in `main`.
+2. Se mettere le schermate vere nella Home: cruscotto, documenti, telefono e chiusura vengono ancora da `prodotto.html`. Quelle vere sono in `src/schermate/vere/`.
+3. Se cancellare i file non usati. Non toccare `cruscotto.png`, `documenti.png`, `telefono.png`: la Home li usa.
+4. Dati di `lavoro/da-definire.md`.
+
+Da fare dopo l'ok: `DESIGN.md` con `impeccable-documenter`, unione in `main`, `dist/`.
+
+Anteprima sulla porta 4400: cartella `~/strumenti-veloccp/anteprima`, sul disco. Per riaprirla: `HOST=127.0.0.1 PORT=4400 npm start`. Le copie di prova vanno in `~/strumenti-veloccp/`, non in `/tmp`, che si era riempita.
