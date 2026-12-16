@@ -17,7 +17,7 @@ Voci che aspettano una risposta. Finché mancano, nel sito resta `[DA DEFINIRE: 
 
 | # | Domanda | Soluzione provvisoria |
 |---|---|---|
-| 9 | Funziona senza connessione? | Non se ne parla |
+| 9 | ~~Funziona senza connessione?~~ | **Risposto dall'utente il 16/12/2026:** no, la connessione serve sempre. Nel codice del software risulta invece una coda per registrare senza rete: da chiarire con chi lo sviluppa |
 | 10 | ~~Si collega a sonde di temperatura?~~ **No, letto nel software** | Si scrive che il valore lo registra la persona |
 | 11 | Si possono importare i registri passati? | Non se ne parla |
 | 12 | ~~Che cosa si può stampare o esportare per un'ispezione?~~ | **Risposta trovata nel software:** PDF, pacchetto ZIP, link in sola lettura |
@@ -30,7 +30,7 @@ Voci che aspettano una risposta. Finché mancano, nel sito resta `[DA DEFINIRE: 
 | 19 | Chi imposta i controlli all'inizio e chi aiuta se qualcosa non va? | Non lo diciamo |
 | 20 | Dove sono conservati i dati del programma? | Non lo diciamo |
 | 21 | C'è una prova gratuita? Si può dare un'idea del prezzo? | Solo preventivo dopo la demo |
-| 22 | L'uso senza connessione sarà in tutti i piani o solo in alcuni? (nel codice c'è, vedi `lavoro/software-fatti.md`) | Non se ne parla |
+| 22 | ~~Uso senza connessione nei piani~~ | Superata dalla risposta alla voce 9: sul sito non si promette |
 | 23 | Chi completa e fa controllare da un legale la pagina `/privacy` del programma? | Nessun collegamento |
 | 24 | Si possono togliere dal sito i file della vecchia sezione «Come funziona»? | Restano, non usati |
 
