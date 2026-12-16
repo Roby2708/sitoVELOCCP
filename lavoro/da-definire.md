@@ -18,9 +18,9 @@ Voci che aspettano una risposta. Finché mancano, nel sito resta `[DA DEFINIRE: 
 | # | Domanda | Soluzione provvisoria |
 |---|---|---|
 | 9 | Funziona senza connessione? | Non se ne parla |
-| 10 | Si collega a sonde di temperatura? | Si scrive che il valore lo registra la persona |
+| 10 | ~~Si collega a sonde di temperatura?~~ **No, letto nel software** | Si scrive che il valore lo registra la persona |
 | 11 | Si possono importare i registri passati? | Non se ne parla |
-| 12 | Che cosa si può stampare o esportare per un'ispezione? | Solo ciò che si vede nell'anteprima |
+| 12 | ~~Che cosa si può stampare o esportare per un'ispezione?~~ | **Risposta trovata nel software:** PDF, pacchetto ZIP, link in sola lettura |
 | 13 | Quanto durano avvio e formazione? | Si rimanda alla demo, senza tempi |
 | 14 | Il preventivo arriva dopo la demo, e la demo non impegna a comprare: è giusto? | Il sito dice così |
 | 15 | I dati del modulo servono solo a rispondere, senza pubblicità? | La bozza di privacy dice così |
@@ -30,6 +30,9 @@ Voci che aspettano una risposta. Finché mancano, nel sito resta `[DA DEFINIRE: 
 | 19 | Chi imposta i controlli all'inizio e chi aiuta se qualcosa non va? | Non lo diciamo |
 | 20 | Dove sono conservati i dati del programma? | Non lo diciamo |
 | 21 | C'è una prova gratuita? Si può dare un'idea del prezzo? | Solo preventivo dopo la demo |
+| 22 | L'uso senza connessione sarà in tutti i piani o solo in alcuni? (nel codice c'è, vedi `lavoro/software-fatti.md`) | Non se ne parla |
+| 23 | Chi completa e fa controllare da un legale la pagina `/privacy` del programma? | Nessun collegamento |
+| 24 | Si possono togliere dal sito i file della vecchia sezione «Come funziona»? | Restano, non usati |
 
 ## Scelte da confermare
 
