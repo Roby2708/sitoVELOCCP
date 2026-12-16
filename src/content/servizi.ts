@@ -3,14 +3,8 @@ export const servizi = {
   titolo: "Guarda veloCCP al lavoro, dal frigo all'ispezione",
   testo: 'Sei scene sulle schermate del programma.',
   /** Segue `testo`, solo quando la presentazione scorre da sola. */
-  durata: 'Circa 40 secondi in tutto, ti fermi quando\u00a0vuoi.',
-  comandi: {
-    /** Prima che la presentazione parta. */
-    avvia: 'Avvia',
-    pausa: 'Pausa',
-    riprendi: 'Riprendi',
-    salta: 'Salta alla demo',
-  },
+  durata: 'Circa 40 secondi, oppure salta alla\u00a0demo.',
+  comandi: { salta: 'Salta' },
   nota: 'Dati, limiti e valori di esempio.',
   scene: [
     {

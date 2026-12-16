@@ -1,8 +1,8 @@
 ---
 // Sei scene con il programma fermo in vista. La posizione di scorrimento decide scena, schermata e cursore:
-// dopo il primo scroll la pagina va avanti da sola, ma chi guarda può scorrere a mano nei due sensi.
+// dopo il primo scroll la pagina va avanti da sola fino all'invito. Poi si scorre a mano nei due sensi.
 // Senza JavaScript, con «meno movimento» o senza spazio le scene stanno una sotto l'altra.
-import { ChevronsDown, Pause, Play } from '@lucide/astro';
+import { ArrowDown } from '@lucide/astro';
 import { servizi } from '@/content/servizi.ts';
 import { scene } from '@/schermate/servizi/scene.ts';
 import Schermo from './Schermo.astro';
@@ -23,17 +23,7 @@ const elenco = servizi.scene.map((s) => {
         <p class="introduzione">{servizi.testo}<span class="durata"> {servizi.durata}</span></p>
       </div>
 
-      <div class="comandi">
-        <div class="pulsanti">
-          <button class="comando marcia" type="button" data-avvia={comandi.avvia} data-pausa={comandi.pausa} data-riprendi={comandi.riprendi}>
-            <Play class="icona-via" size={18} stroke-width={2.4} aria-hidden="true" />
-            <Pause class="icona-pausa" size={18} stroke-width={2.4} aria-hidden="true" />
-            <span class="scritta">{comandi.avvia}</span>
-          </button>
-          <a class="comando alla-demo" href="#titolo-invito"><ChevronsDown size={18} stroke-width={2.4} aria-hidden="true" />{comandi.salta}</a>
-        </div>
-        <div class="avanzamento" aria-hidden="true">{elenco.map(() => <span class="tratto"></span>)}</div>
-      </div>
+      <a class="alla-demo" href="#titolo-invito" aria-describedby="titolo-invito">{comandi.salta}<ArrowDown size={20} stroke-width={2.4} aria-hidden="true" /></a>
 
       {elenco.map((s, i) => (
         <div class="scena" id={s.id} data-scena data-vicina={i === 0}>
@@ -114,60 +104,34 @@ const elenco = servizi.scene.map((s) => {
     margin-top: var(--tra-sezioni);
   }
 
-  .comandi {
-    margin-top: 20px;
-  }
-
-  .pulsanti {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-
-  .comando {
+  .alla-demo {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 8px;
-    min-height: var(--altezza-controllo);
-    padding: 8px 16px;
-    border: 0;
-    border-radius: var(--raggio-controllo);
+    min-height: 48px;
+    margin-top: 20px;
+    padding: 8px 20px;
+    border-radius: var(--raggio-tondo);
     font: var(--testo-pulsante);
-    font-size: 0.9375rem;
     color: var(--testo);
     text-decoration: none;
     background: var(--vetro-scheda);
     box-shadow: var(--ombra-secondario);
-    cursor: pointer;
     transition: background-color var(--durata) var(--andamento);
-  }
-
-  .comando:hover,
-  .comando:active {
-    background: var(--superficie);
-  }
-
-  .comando :global(svg) {
-    flex: none;
-    color: var(--primario);
-  }
-
-  .alla-demo {
-    color: var(--testo-fantasma);
-    background: none;
-    box-shadow: none;
   }
 
   .alla-demo:hover,
   .alla-demo:active {
-    background: var(--passaggio);
+    background: var(--superficie);
   }
 
-  .durata,
-  .marcia,
-  .avanzamento,
-  .marcia :global(.icona-pausa) {
+  .alla-demo :global(svg) {
+    flex: none;
+    color: var(--primario);
+  }
+
+  .durata {
     display: none;
   }
 
@@ -208,7 +172,7 @@ const elenco = servizi.scene.map((s) => {
     /* Astro non limita al componente le regole annidate: le tiene dentro «presentazione» il selettore. */
     :root:not([data-scene-ferme]) .presentazione {
       --scene: 6;
-      --avvio: 25svh;
+      --avvio: 5svh;
       --tratto: 100svh;
       height: calc(var(--avvio) + var(--scene) * var(--tratto) + 100svh);
 
@@ -222,7 +186,7 @@ const elenco = servizi.scene.map((s) => {
 
       .spazio {
         display: grid;
-        grid-template: 'testi' auto 'software' minmax(0, 1fr) 'nota' auto 'comandi' auto / minmax(0, 1fr);
+        grid-template: 'testi' auto 'software' minmax(0, 1fr) 'nota' auto 'salta' auto / minmax(0, 1fr);
         height: 100%;
       }
 
@@ -230,19 +194,59 @@ const elenco = servizi.scene.map((s) => {
         display: contents;
       }
 
+      /* Una striscia che sale: chi esce va in alto, chi entra arriva dal basso, sempre a un passo di distanza
+         (--salita, più del testo più alto). Il titolo si muove prima, la descrizione lo segue. */
       .testi {
+        --prima: 0ms;
+        --dopo: 90ms;
         grid-area: testi;
-        opacity: 0;
+        overflow: clip;
         pointer-events: none;
-        transform: translateY(8px);
-        transition: opacity 120ms linear, transform 0ms 120ms;
+      }
+
+      .testi > * {
+        opacity: 0;
+        transform: translateY(var(--salita, 12rem));
+      }
+
+      .testi[data-dove='sopra'] > * {
+        transform: translateY(calc(-1 * var(--salita, 12rem)));
       }
 
       .testi[data-attiva] {
-        opacity: 1;
+        --prima: 180ms;
+        --dopo: 270ms;
         pointer-events: auto;
+      }
+
+      .testi[data-attiva] > * {
+        opacity: 1;
         transform: none;
-        transition: opacity 280ms linear 120ms, transform 420ms var(--andamento) 120ms;
+      }
+
+      .testi:is([data-attiva], [data-uscita]) > * {
+        --ritardo: var(--prima);
+        transition:
+          opacity 320ms linear calc(var(--ritardo) + 160ms),
+          transform var(--durata-scena) var(--andamento-scena) var(--ritardo);
+      }
+
+      /* All'indietro la striscia scende: si muove per prima la descrizione, che sta sotto. */
+      .testi:is([data-attiva], [data-uscita]) > p,
+      .palco[data-verso='giu'] .testi:is([data-attiva], [data-uscita]) > :is(h1, h2) {
+        --ritardo: var(--dopo);
+      }
+
+      .palco[data-verso='giu'] .testi:is([data-attiva], [data-uscita]) > p {
+        --ritardo: var(--prima);
+      }
+
+      .inizio > * {
+        animation: sale var(--durata-scena) var(--andamento-scena) backwards;
+      }
+
+      .inizio > p {
+        animation-delay: 90ms;
       }
 
       .testi h2 {
@@ -290,72 +294,40 @@ const elenco = servizi.scene.map((s) => {
         text-align: center;
       }
 
-      .comandi {
-        display: flex;
-        flex-direction: column-reverse;
-        grid-area: comandi;
-        gap: 4px;
+      .alla-demo {
+        grid-area: salta;
+        justify-self: center;
         margin-top: 6px;
+        transition:
+          background-color var(--durata) var(--andamento),
+          opacity var(--durata) linear,
+          visibility var(--durata);
       }
 
-      .pulsanti {
-        justify-content: center;
+      .palco[data-finita] .alla-demo {
+        opacity: 0;
+        visibility: hidden;
       }
 
       .durata {
         display: inline;
-      }
-
-      /* Larga come «Riprendi»: quando il nome cambia, il comando accanto resta dov'è. */
-      .marcia {
-        display: inline-flex;
-        min-width: 7.75rem;
-      }
-
-      .marcia[data-stato='corre'] :global(.icona-pausa) {
-        display: block;
-      }
-
-      .marcia[data-stato='corre'] :global(.icona-via) {
-        display: none;
-      }
-
-      .avanzamento {
-        display: flex;
-        gap: 4px;
-      }
-
-      .tratto {
-        flex: 1;
-        overflow: hidden;
-        height: 4px;
-        border-radius: var(--raggio-tondo);
-        background: var(--bordo-secondario);
-      }
-
-      .tratto::before {
-        content: '';
-        display: block;
-        height: 100%;
-        background: var(--primario);
-        transform: scaleX(var(--fatto, 0));
-        transform-origin: left;
       }
     }
 
     @media (width >= 64em) {
       :root:not([data-scene-ferme]) .presentazione {
         .palco {
-          padding-block: calc(var(--altezza-barra) + 12px + 24px) 28px;
+          padding-block: calc(var(--altezza-barra) + 12px + 24px) 20px;
         }
 
         .spazio {
-          grid-template: 'testi software' minmax(0, 1fr) 'comandi software' auto 'comandi nota' auto / minmax(0, 22rem) minmax(0, 1fr);
+          grid-template: 'testi software' minmax(0, 1fr) 'salta salta' auto / minmax(0, 22rem) minmax(0, 1fr);
           column-gap: 48px;
         }
 
         .testi {
           align-self: center;
+          overflow: visible;
         }
 
         .testi h2 {
@@ -371,17 +343,22 @@ const elenco = servizi.scene.map((s) => {
           margin-block: 4px 8px;
         }
 
-        .comandi {
-          flex-direction: column;
-          gap: 16px;
-          align-self: end;
-          margin-top: 24px;
-        }
-
-        .pulsanti {
-          justify-content: flex-start;
+        /* Sulla stessa riga di «Salta», che resta al centro dello schermo. */
+        .nota {
+          grid-area: salta;
+          align-self: center;
+          justify-self: end;
+          max-width: calc(50% - 6rem);
+          text-align: right;
         }
       }
+    }
+  }
+
+  @keyframes sale {
+    from {
+      opacity: 0;
+      transform: translateY(var(--salita, 12rem));
     }
   }
 </style>

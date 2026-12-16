@@ -2,13 +2,12 @@
  * Motore della pagina Servizi. La posizione di scorrimento è l'unica verità: da lì si ricavano scena,
  * fotogramma e cursore, quindi scorrere a mano o all'indietro funziona senza casi a parte.
  *
- * Stati del movimento automatico:
- *   attesa  in cima, mai partito: il primo scroll verso il basso lo avvia
- *   avvio   il gesto è partito: si aspetta che finisca, per non strappargli la pagina di mano
- *   corre   la pagina va avanti da sola
- *   fermo   fermato da chi guarda o finito: riparte solo con il pulsante (se è finito, dall'inizio)
+ * Stati:
+ *   attesa  in cima: il primo scroll verso il basso la fa partire
+ *   corre   va avanti da sola; rotella, dito e tasti di scorrimento non hanno effetto
+ *   libera  finita, saltata o lasciata: si scorre a mano, e tornando in cima si torna in attesa
  */
-type Stato = 'attesa' | 'avvio' | 'corre' | 'fermo';
+type Stato = 'attesa' | 'corre' | 'libera';
 
 interface Tempo {
   x: number;
@@ -30,19 +29,18 @@ interface Scena {
   blocco: HTMLElement;
   testi: HTMLElement;
   software: HTMLElement;
-  tratto: HTMLElement;
   computer?: Sequenza;
   telefono: Sequenza;
 }
 
-const DURATA_AVVIO = 700;
+const DURATA_AVVIO = 120;
 const DURATA_ARRIVO = 1600;
-/** Silenzio dopo l'ultimo evento del gesto, prima che la pagina si muova da sola. */
-const QUIETE = 160;
-/** La rotella manda più scatti per lo stesso gesto: entro questo tempo dalla partenza sono ancora lui. */
-const CODA_GESTO = 700;
-/** Chi continua a girare la rotella oltre questo tempo sta scorrendo a mano. */
-const GESTO_LUNGO = 2500;
+/** Parte di schermo da scorrere prima della prima scena: la stessa di --avvio nel CSS. */
+const QUOTA_AVVIO = 0.05;
+/** Barra di scorrimento trascinata: dopo questo silenzio si riparte da dove è stata lasciata. */
+const QUIETE = 300;
+/** Se il movimento si inceppa per questo tempo, lo scorrimento torna a chi guarda. */
+const INCEPPATA = 1000;
 const ATTESA_IMMAGINE = 4000;
 /** Sotto questa altezza la schermata non si legge: meglio le scene una sotto l'altra. */
 const ALTEZZA_MINIMA = 240;
@@ -57,16 +55,14 @@ const limita = (v: number, min: number, max: number) => Math.min(max, Math.max(m
 export function avviaPresentazione(): void {
   const sezione = document.querySelector<HTMLElement>('.presentazione');
   const palco = sezione?.querySelector<HTMLElement>('.palco');
-  const marcia = sezione?.querySelector<HTMLButtonElement>('.marcia');
   const salta = sezione?.querySelector<HTMLAnchorElement>('.alla-demo');
   const inizio = sezione?.querySelector<HTMLElement>('.inizio');
   const invito = document.getElementById('titolo-invito')?.closest<HTMLElement>('section');
-  if (!sezione || !palco || !marcia || !salta || !inizio || !invito) return;
+  if (!sezione || !palco || !salta || !inizio || !invito) return;
 
   const radice = document.documentElement;
   // Arrivato tardi, con chi guarda già tra le scene impilate: cambiare forma ora gli sposterebbe la pagina.
   if (radice.hasAttribute('data-scene-ferme') && scrollY > 0) return;
-  const scritta = marcia.querySelector('.scritta')!;
   const menoMovimento = matchMedia('(prefers-reduced-motion: reduce)');
   const largo = matchMedia('(width >= 64em)');
 
@@ -86,16 +82,15 @@ export function avviaPresentazione(): void {
       totale: tempi.reduce((somma, t) => somma + t.durata, 0),
     };
   };
-  const tratti = [...sezione.querySelectorAll<HTMLElement>('.tratto')];
-  const scene: Scena[] = [...sezione.querySelectorAll<HTMLElement>('.scena')].map((blocco, i) => ({
+  const scene: Scena[] = [...sezione.querySelectorAll<HTMLElement>('.scena')].map((blocco) => ({
     blocco,
     testi: blocco.querySelector<HTMLElement>('.testi')!,
     software: blocco.querySelector<HTMLElement>('.software')!,
-    tratto: tratti[i]!,
     computer: leggi(blocco, 'computer'),
     telefono: leggi(blocco, 'telefono')!,
   }));
   sezione.style.setProperty('--scene', String(scene.length));
+  const tuttiTesti = [inizio, ...scene.map((s) => s.testi)];
   const sequenza = (s: Scena) => (largo.matches && s.computer) || s.telefono;
 
   // ---- Misure: tratti di pagina e il tempo che ci vuole ad attraversarli ----
@@ -103,18 +98,25 @@ export function avviaPresentazione(): void {
   let cima = 0;
   let attiva = false;
 
+  const altezzaTesti = () => Math.max(...tuttiTesti.map((t) => t.offsetHeight));
+
   const misura = () => {
     radice.removeAttribute('data-scene-ferme');
     if (!menoMovimento.matches && getComputedStyle(palco).position === 'sticky') {
-      const troppoPiccolo = scene[0]!.software.clientHeight < ALTEZZA_MINIMA || palco.scrollHeight > palco.clientHeight + 1;
+      // Su schermi larghi i testi stanno accanto alla schermata; su quelli stretti la spingono, e basta guardare lei.
+      const spazio = scene[0]!.software.clientHeight;
+      const troppoPiccolo = spazio < ALTEZZA_MINIMA || (largo.matches && altezzaTesti() > spazio + 12);
       radice.toggleAttribute('data-scene-ferme', troppoPiccolo);
     }
     attiva = getComputedStyle(palco).position === 'sticky';
     if (!attiva) return;
     const unita = palco.clientHeight;
+    // I testi si muovono come una striscia: il passo è più lungo del più alto, così non si accavallano mai.
+    const piuAlto = altezzaTesti();
+    scrivi(sezione, '--salita', `${Math.round(largo.matches ? Math.max(piuAlto + 32, unita * 0.45) : piuAlto + 12)}px`);
     const riquadro = invito.getBoundingClientRect();
     cima = sezione.getBoundingClientRect().top + scrollY;
-    const px = { avvio: unita * 0.25, tratto: unita };
+    const px = { avvio: unita * QUOTA_AVVIO, tratto: unita };
     const fineScene = cima + px.avvio + px.tratto * scene.length;
     // Il banner si ferma al centro dello schermo, o sotto la barra se è più alto.
     const sopra = Math.max(92, (innerHeight - riquadro.height) / 2);
@@ -210,23 +212,25 @@ export function avviaPresentazione(): void {
     const frazione = resto < 0 ? 0 : limita(resto / tratto - indice, 0, 1);
 
     if (indice !== mostrata) {
+      const prima = mostrata;
       mostrata = indice;
-      inizio.toggleAttribute('data-attiva', indice < 0);
+      palco.dataset.verso = indice >= prima ? 'su' : 'giu';
+      tuttiTesti.forEach((t, n) => {
+        t.toggleAttribute('data-attiva', n - 1 === indice);
+        t.toggleAttribute('data-uscita', n - 1 === prima && prima !== indice);
+        t.dataset.dove = n - 1 < indice ? 'sopra' : 'sotto';
+      });
       const davanti = scene[Math.max(0, indice)]!;
       palco.toggleAttribute('data-continua', sequenza(davanti).proporzione === formaPrima);
       formaPrima = sequenza(davanti).proporzione;
       scene.forEach((s, n) => {
         s.blocco.toggleAttribute('data-attiva', n === indice);
-        s.testi.toggleAttribute('data-attiva', n === indice);
         s.software.toggleAttribute('data-attiva', n === Math.max(0, indice));
       });
     }
     if (partita || indice >= 0) [indice, indice + 1, indice - 1].forEach(avvicina);
-    scene.forEach((s, n) => {
-      scrivi(s.tratto, '--fatto', n < indice ? '1' : n === indice ? frazione.toFixed(3) : '0');
-    });
+    palco.toggleAttribute('data-finita', scrollY > cima + tappe[0]!.px + tratto * scene.length + 4);
     disegna(indice, frazione);
-    if (stato === 'fermo') etichetta();
   };
 
   // ---- Movimento automatico ----
@@ -234,36 +238,18 @@ export function avviaPresentazione(): void {
   let ms = 0;
   let ultimaY = 0;
   let ultimoIstante = 0;
+  let ultimoSpostamento = 0;
+  let spostata = false;
   let attesaImmagine = 0;
-  let inizioCorsa = 0;
-  let inizioGesto = 0;
-  let quiete = 0;
-  let daGesto = false;
+  let menuAperto = false;
   let ditaGiu = false;
 
-  const etichetta = () => {
-    const corre = stato === 'corre' || stato === 'avvio';
-    const { pausa, riprendi, avvia } = marcia.dataset;
-    const nome = (corre ? pausa : partita && !(attiva && allaFine()) ? riprendi : avvia)!;
-    if (scritta.textContent !== nome) scritta.textContent = nome;
+  const libera = () => {
+    stato = 'libera';
   };
 
-  const cambia = (nuovo: Stato) => {
-    stato = nuovo;
-    const corre = nuovo === 'corre' || nuovo === 'avvio';
-    marcia.dataset.stato = corre ? 'corre' : 'fermo';
-    etichetta();
-  };
-
-  const ferma = () => {
-    clearTimeout(quiete);
-    if (stato === 'corre' || stato === 'avvio') cambia('fermo');
-  };
-
-  const inCodaAlGesto = () => {
-    const ora = performance.now();
-    return daGesto && ora - inizioCorsa < CODA_GESTO && ora - inizioGesto < GESTO_LUNGO;
-  };
+  /** Lo scorrimento è bloccato solo mentre la pagina si muove davvero: se si inceppa, torna libero da solo. */
+  const bloccata = () => stato === 'corre' && performance.now() - ultimoIstante < INCEPPATA;
 
   /** Falso se il prossimo fotogramma non è ancora arrivato: la scena aspetta invece di mostrare il vuoto. */
   const immaginePronta = (tempo: number): boolean => {
@@ -277,104 +263,111 @@ export function avviaPresentazione(): void {
     return true;
   };
 
-  const passo = (ora: number) => {
-    if (stato !== 'corre') return;
-    // La pagina non è dove l'abbiamo lasciata: l'ha spostata chi guarda (barra di scorrimento, ricerca, focus).
-    // Appena partita può essere la coda dello stesso gesto: allora si aspetta che finisca.
-    if (Math.abs(scrollY - ultimaY) > 2) {
-      if (scrollY > ultimaY && inCodaAlGesto()) {
-        cambia('avvio');
-        return aspettaQuiete();
-      }
-      return ferma();
-    }
-    const trascorso = Math.min(250, ora - ultimoIstante);
+  const fine = () => {
+    libera();
+    // «Salta» sta per sparire: chi ci era sopra con la tastiera passa all'invito.
+    if (document.activeElement === salta) invito.querySelector<HTMLElement>('a')?.focus({ preventScroll: true });
+  };
+
+  const avanza = (ora: number) => {
+    const trascorso = Math.min(250, Math.max(0, ora - ultimoIstante));
     ultimoIstante = ora;
+    if (document.hidden || menuAperto) return;
+    // La pagina non è dove l'abbiamo lasciata: qualcuno trascina la barra di scorrimento. Si aspetta che la lasci.
+    if (Math.abs(scrollY - ultimaY) > 2) {
+      spostata = true;
+      ultimaY = scrollY;
+      ultimoSpostamento = ora;
+    }
+    if (spostata) {
+      if (ditaGiu || ora - ultimoSpostamento < QUIETE) return;
+      spostata = false;
+      if (allaFine()) return fine();
+      ms = tempoDi(scrollY);
+    }
     if (immaginePronta(ms + trascorso) || attesaImmagine > ATTESA_IMMAGINE) {
       ms += trascorso;
       attesaImmagine = 0;
     } else attesaImmagine += trascorso;
     scrollTo({ top: posizione(ms), behavior: 'instant' });
     ultimaY = scrollY;
-    if (ms >= durataTotale()) return cambia('fermo');
+    if (ms >= durataTotale()) fine();
+  };
+
+  const passo = (ora: number) => {
+    if (stato !== 'corre') return;
+    try {
+      avanza(ora);
+    } catch (errore) {
+      libera();
+      throw errore;
+    }
     requestAnimationFrame(passo);
   };
 
-  const corri = (gesto: boolean) => {
+  const parti = () => {
     partita = true;
     misura();
-    if (!attiva) return cambia('fermo');
-    if (allaFine()) scrollTo({ top: cima, behavior: 'instant' });
+    if (!attiva) return libera();
     ms = tempoDi(scrollY);
-    daGesto = gesto;
-    inizioCorsa = performance.now();
-    ultimoIstante = inizioCorsa;
+    ultimoIstante = performance.now();
     ultimaY = scrollY;
+    spostata = false;
     attesaImmagine = 0;
-    cambia('corre');
+    stato = 'corre';
     applica();
     requestAnimationFrame(passo);
   };
 
-  /** Riparte il conto del silenzio dopo il gesto di avvio. */
-  const aspettaQuiete = () => {
-    clearTimeout(quiete);
-    quiete = window.setTimeout(() => {
-      if (stato !== 'avvio') return;
-      if (ditaGiu) return aspettaQuiete();
-      if (scrollY <= cima) return cambia('attesa');
-      corri(true);
-    }, QUIETE);
+  const vaiAllInvito = () => {
+    libera();
+    misura();
+    partita = true;
+    // Di colpo: con lo scorrimento dolce le sei scene passerebbero tutte in un lampo.
+    scrollTo({ top: posizione(durataTotale()), behavior: 'instant' });
+    invito.querySelector<HTMLElement>('a')?.focus({ preventScroll: true });
   };
 
-  const gestoGiu = () => {
-    const ora = performance.now();
-    if (stato === 'attesa') {
-      inizioGesto = ora;
-      partita = true;
-      cambia('avvio');
-      aspettaQuiete();
-    } else if (stato === 'avvio') {
-      if (ora - inizioGesto > GESTO_LUNGO) ferma();
-      else aspettaQuiete();
-    } else if (stato === 'corre') {
-      if (inCodaAlGesto()) {
-        cambia('avvio');
-        aspettaQuiete();
-      } else ferma();
+  // ---- Gesti: il primo verso il basso fa partire, poi non hanno effetto finché la pagina corre ----
+  /** Il menu del telefono scorre per conto suo. */
+  const nelMenu = (e: Event) => e.target instanceof Element && !!e.target.closest('[popover]');
+  const gesto = (e: Event, giu: boolean) => {
+    if (bloccata()) {
+      if (e.cancelable) e.preventDefault();
+    } else if (attiva && giu && stato === 'attesa') {
+      if (e.cancelable) e.preventDefault();
+      parti();
     }
   };
 
   addEventListener(
     'wheel',
     (e) => {
-      if (!attiva || e.ctrlKey || !e.deltaY || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
-      if (e.deltaY > 0) gestoGiu();
-      else ferma();
+      // Ctrl + rotella ingrandisce; di lato si torna alla pagina prima.
+      if (e.ctrlKey || nelMenu(e) || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+      gesto(e, e.deltaY > 0);
     },
-    { passive: true },
+    { passive: false },
   );
 
-  let yDito = 0;
-  const neiComandi = (e: Event) => e.target instanceof Element && !!e.target.closest('.comandi');
+  let dito = { x: 0, y: 0 };
   addEventListener(
     'touchstart',
     (e) => {
       ditaGiu = true;
-      yDito = e.touches[0]!.clientY;
-      if (!neiComandi(e)) ferma();
+      dito = { x: e.touches[0]!.clientX, y: e.touches[0]!.clientY };
     },
     { passive: true },
   );
   addEventListener(
     'touchmove',
     (e) => {
-      if (!attiva || e.touches.length > 1) return;
-      const giu = yDito - e.touches[0]!.clientY;
-      if (stato === 'attesa' && giu > 8) gestoGiu();
-      else if (giu < -8) ferma();
+      // Con due dita si ingrandisce, e nella pagina ingrandita con uno ci si sposta.
+      if (e.touches.length > 1 || (window.visualViewport?.scale ?? 1) > 1.01 || nelMenu(e)) return;
+      const giu = dito.y - e.touches[0]!.clientY;
+      gesto(e, giu > 0 && giu >= Math.abs(dito.x - e.touches[0]!.clientX));
     },
-    { passive: true },
+    { passive: false },
   );
   const ditoSu = (e: TouchEvent) => {
     ditaGiu = e.touches.length > 0;
@@ -382,25 +375,36 @@ export function avviaPresentazione(): void {
   addEventListener('touchend', ditoSu, { passive: true });
   addEventListener('touchcancel', ditoSu, { passive: true });
 
+  const TASTI_GIU = ['ArrowDown', 'PageDown', ' '];
+  const TASTI_SU = ['ArrowUp', 'PageUp', 'Home', 'End'];
   addEventListener('keydown', (e) => {
-    if (!attiva || e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
-    // Su un pulsante o un collegamento lo spazio non scorre la pagina.
-    const suControllo = e.target instanceof Element && !!e.target.closest('button, a, input, select, textarea, [popover]');
-    if (suControllo && e.key === ' ') return;
-    // Con Tab si sta andando verso i comandi: la pagina si ferma e aspetta.
-    if (e.key === 'ArrowDown' || e.key === 'PageDown' || (e.key === ' ' && !e.shiftKey)) gestoGiu();
-    else if (['ArrowUp', 'PageUp', 'Home', 'End', 'Tab', ' '].includes(e.key)) ferma();
+    if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || menuAperto || nelMenu(e)) return;
+    if (e.key === 'Escape' && stato === 'corre') return vaiAllInvito();
+    // Su un pulsante lo spazio preme, non scorre.
+    if (e.key === ' ' && e.target instanceof Element && e.target.closest('button, input, select, textarea')) return;
+    const giu = TASTI_GIU.includes(e.key);
+    if (giu || TASTI_SU.includes(e.key)) gesto(e, giu && !e.shiftKey);
+  });
+
+  // Con Tab si esce dalla presentazione: da lì in poi la pagina non si muove più da sola.
+  addEventListener('focusin', (e) => {
+    if (stato === 'corre' && e.target instanceof Element && !sezione.contains(e.target) && !e.target.closest('.testata, [popover]')) libera();
+  });
+
+  document.getElementById('menu-telefono')?.addEventListener('toggle', (e) => {
+    menuAperto = (e as ToggleEvent).newState === 'open';
   });
 
   let inCoda = false;
   addEventListener(
     'scroll',
     () => {
-      if (stato === 'avvio') aspettaQuiete();
-      // Spostata senza rotella, dito o tasti (barra di scorrimento, pagina ripristinata): decide chi guarda.
-      else if (stato === 'attesa' && attiva && scrollY > cima + 4) {
-        partita = true;
-        cambia('fermo');
+      if (attiva && stato !== 'corre') {
+        if (scrollY <= cima + 2) stato = 'attesa';
+        else {
+          partita = true;
+          libera();
+        }
       }
       if (inCoda) return;
       inCoda = true;
@@ -412,25 +416,15 @@ export function avviaPresentazione(): void {
     { passive: true },
   );
 
-  marcia.addEventListener('click', () => {
-    if (stato === 'corre' || stato === 'avvio') ferma();
-    else corri(false);
-  });
-
   salta.addEventListener('click', (e) => {
     if (!attiva) return;
     e.preventDefault();
-    ferma();
-    misura();
-    partita = true;
-    cambia('fermo');
-    // Di colpo: con lo scorrimento dolce le sei scene passerebbero tutte in un lampo.
-    scrollTo({ top: posizione(durataTotale()), behavior: 'instant' });
-    invito.querySelector<HTMLElement>('a')?.focus({ preventScroll: true });
+    vaiAllInvito();
   });
 
+  // Scheda nascosta: `avanza` si sospende, e al ritorno il tempo riparte da lì.
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden) ferma();
+    if (stato === 'corre') ultimoIstante = performance.now();
   });
 
   // Finestra o carattere cambiati: si resta nello stesso punto della presentazione.
@@ -445,7 +439,8 @@ export function avviaPresentazione(): void {
       scrollTo({ top: posizione(stato === 'corre' ? ms : dentro), behavior: 'instant' });
       ultimaY = scrollY;
     }
-    if (!attiva) ferma();
+    if (!attiva) libera();
+    else if (stato !== 'corre') stato = scrollY <= cima + 2 ? 'attesa' : 'libera';
     mostrata = -2;
     applica();
   };
@@ -456,17 +451,20 @@ export function avviaPresentazione(): void {
     requestAnimationFrame(rimisura);
   }).observe(palco);
   // Il testo ingrandito fa crescere la colonna dei testi, non il palco.
+  let altoInizio = inizio.offsetHeight;
   new ResizeObserver(() => {
-    if (attiva && palco.scrollHeight > palco.clientHeight + 1) requestAnimationFrame(rimisura);
+    if (!attiva || inizio.offsetHeight === altoInizio) return;
+    altoInizio = inizio.offsetHeight;
+    requestAnimationFrame(rimisura);
   }).observe(inizio);
   menoMovimento.addEventListener('change', rimisura);
   largo.addEventListener('change', rimisura);
 
   misura();
-  if (scrollY > cima + 4) {
+  if (!attiva || scrollY > cima + 2) {
     partita = true;
-    cambia('fermo');
-  } else cambia('attesa');
+    libera();
+  }
   applica();
   sezione.dataset.pronta = '';
 }

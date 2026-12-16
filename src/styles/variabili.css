@@ -133,6 +133,9 @@
   /* movimento */
   --durata: 200ms;
   --andamento: cubic-bezier(0.16, 1, 0.3, 1);
+  /* testi che salgono nella presentazione di Servizi */
+  --durata-scena: 850ms;
+  --andamento-scena: cubic-bezier(0.6, 0, 0.15, 1);
 }
 
 @media (min-width: 768px) {
