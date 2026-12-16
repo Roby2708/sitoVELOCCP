@@ -27,6 +27,8 @@ Aggiornato il 16/12/2026, ore 00:50. Sei il coordinatore: riparti da qui, non da
 - `npm audit`: 5 avvisi medi nella catena `css-what` → `svgo` → Astro. Da ricontrollare prima di pubblicare.
 
 ## Prossimo passo
+**16/12/2026, mattina: l'utente ha fermato i quattro agenti e cambiato direzione.** Il controllo finale 4.3 è interrotto e non va ripreso su questa versione. Si passa a un sito a più pagine (Home, Servizi, Per chi è, Prezzi, Domande) con barra in vetro come nel software. Servizi è una presentazione che parte con uno scroll e scorre da sola: descrizione da un lato, schermate vere con i clic dall'altro, e in fondo la richiesta di demo. Schermate da catturare nel software vero con dati finti. Contesto in `PRODUCT.md`. **Non si scrive codice finché l'utente non conferma il progetto e la durata delle scene.**
+
 **Ripreso il 16/12/2026, ore 08:07, su richiesta dell'utente.** Il PC si era spento: i quattro agenti sono stati ricreati. La ripresa automatica è spenta: rimetterla solo se l'utente la chiede.
 
 Stato: giro 1 di 3 concluso sul commit 92eefdf, nessun problema bloccante o grave. Resta il 19 (minore), poi controllo finale 4.3 e consegna.
