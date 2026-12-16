@@ -14,15 +14,15 @@ const DATI = {
   nome: 'Niccolò «Prova»', email: 'niccolo@esempio.it', attivita: 'bar', sedi: '1', privacy: 'si', tempo: '5000',
 };
 
-function invia(porta: number, sicurezza = 'nessuna') {
+function invia(porta: number, sicurezza = 'nessuna', destinatari = 'demo@esempio.it', log: string[] = []) {
   const ambiente: Record<string, string> = {
     SMTP_HOST: '127.0.0.1', SMTP_PORTA: String(porta), SMTP_SICUREZZA: sicurezza,
-    EMAIL_MITTENTE: 'sito@esempio.it', EMAIL_DESTINATARIO: 'demo@esempio.it',
+    EMAIL_MITTENTE: 'sito@esempio.it', EMAIL_DESTINATARIO: destinatari,
   };
   const gestisci = creaGestoreDemo({
     leggi: (n) => ambiente[n],
     creaServizio: (c) => servizioSmtp(c.smtp),
-    registra: () => {},
+    registra: (e) => log.push(e),
   });
   return gestisci(
     new Request('http://localhost/api/demo', {
@@ -49,6 +49,26 @@ it('server che rifiuta noi: errore', async () => {
   finto = await avviaSmtpFinto({ rifiuta: (a) => a === 'demo@esempio.it' });
   expect((await invia(finto.porta)).status).toBe(502);
   expect(finto.ricevute).toHaveLength(0);
+});
+
+it('un destinatario nostro su due rifiutato: richiesta ricevuta, e nei log solo un codice', async () => {
+  finto = await avviaSmtpFinto({ rifiuta: (a) => a === 'vendite@esempio.it' });
+  const log: string[] = [];
+  const r = await invia(finto.porta, 'nessuna', 'demo@esempio.it, vendite@esempio.it', log);
+  expect(r.status).toBe(200);
+  expect(await r.json()).toMatchObject({ ok: true, conferma: true });
+  expect(finto.ricevute.map((e) => e.a)).toEqual([['demo@esempio.it'], [DATI.email]]);
+  expect(log).toEqual(['destinatario_rifiutato', 'ricevuta']);
+});
+
+it('tutti i destinatari nostri rifiutati: errore, nessuna conferma', async () => {
+  finto = await avviaSmtpFinto({ rifiuta: (a) => a !== DATI.email });
+  const log: string[] = [];
+  const r = await invia(finto.porta, 'nessuna', 'demo@esempio.it, vendite@esempio.it', log);
+  expect(r.status).toBe(502);
+  expect(await r.json()).toMatchObject({ ok: false, codice: 'invio_fallito' });
+  expect(finto.ricevute).toHaveLength(0);
+  expect(log).toEqual([expect.stringMatching(/^invio_fallito [A-Z0-9_/]+$/)]);
 });
 
 it('server che rifiuta chi scrive: richiesta ricevuta senza conferma', async () => {

@@ -9,9 +9,12 @@ export interface MessaggioEmail {
   testo: string;
 }
 
-/** Tutto ciò che serve a un servizio di invio. `invia` si risolve solo se il messaggio è stato accettato. */
+/**
+ * Tutto ciò che serve a un servizio di invio. `invia` si risolve solo se il messaggio è stato
+ * accettato per almeno un destinatario, e dice quanti altri sono stati rifiutati.
+ */
 export interface ServizioEmail {
-  invia(messaggio: MessaggioEmail): Promise<void>;
+  invia(messaggio: MessaggioEmail): Promise<{ rifiutati: number }>;
 }
 
 export function emailPerNoi(r: RichiestaDemo, c: ConfigurazioneEmail): MessaggioEmail {

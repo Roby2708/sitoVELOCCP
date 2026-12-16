@@ -210,8 +210,11 @@ Gli invii riusciti contano per il limite di 3 richieste all'ora per indirizzo em
 **Controllare i log.** Ci sono solo codici, mai dati delle persone.
 
 - `invio_fallito` e `servizio_non_configurato`: richieste che non ci sono arrivate. Da sistemare subito.
+- `destinatario_rifiutato`: la richiesta è arrivata, ma il servizio email ha rifiutato almeno uno degli indirizzi di `EMAIL_DESTINATARIO`. Controlla presto che siano giusti e attivi: se smette di funzionare anche l'altro, il modulo risponde con un errore.
 - `conferma_oltre_il_tetto`: la richiesta è arrivata a noi, ma in un'ora sono già partite tutte le conferme previste. Se le richieste sono vere, rispondi tu e alza `CONFERME_ORA`; se sono finte, controlla `PROXY_FIDATI`.
 - `conferma_fallita`: la richiesta è arrivata a noi, ma chi ha scritto non ha ricevuto la conferma.
+
+**Leggere ogni tanto la casella mittente** (`EMAIL_MITTENTE`). Se il servizio accetta un'email e la respinge più tardi, nei log non compare niente: l'avviso arriva lì. Deve quindi essere una casella vera, che qualcuno apre.
 
 **Le richieste esistono solo come email:** non c'è un archivio da cui recuperarle. Per questo conviene indicare due destinatari.
 

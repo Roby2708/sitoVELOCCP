@@ -43,13 +43,13 @@ async function leggiCorpo(richiesta: Request): Promise<string> {
   return new TextDecoder().decode(Buffer.concat(pezzi));
 }
 
-async function inviaEntro(servizio: ServizioEmail, messaggio: MessaggioEmail, ms: number): Promise<void> {
+async function inviaEntro(servizio: ServizioEmail, messaggio: MessaggioEmail, ms: number): Promise<{ rifiutati: number }> {
   let timer: ReturnType<typeof setTimeout> | undefined;
   const scaduto = new Promise<never>((_, rifiuta) => {
     timer = setTimeout(() => rifiuta(Object.assign(new Error('tempo scaduto'), { code: 'TEMPO_SCADUTO' })), ms);
   });
   try {
-    await Promise.race([servizio.invia(messaggio), scaduto]);
+    return await Promise.race([servizio.invia(messaggio), scaduto]);
   } finally {
     clearTimeout(timer);
   }
@@ -127,7 +127,8 @@ export function creaGestoreDemo(d: Dipendenze) {
       let servizio: ServizioEmail;
       try {
         servizio = d.creaServizio(configurazione);
-        await inviaEntro(servizio, emailPerNoi(esito.richiesta, configurazione), d.attesaRichiestaMs ?? 15_000);
+        const { rifiutati } = await inviaEntro(servizio, emailPerNoi(esito.richiesta, configurazione), d.attesaRichiestaMs ?? 15_000);
+        if (rifiutati > 0) registra('destinatario_rifiutato');
       } catch (e) {
         if (rete !== null) perRete.annulla(rete, ora);
         perEmail.annulla(email, ora);

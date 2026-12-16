@@ -36,6 +36,7 @@ function prepara(opzioni: { ambiente?: Record<string, string>; invia?: Invia } &
       async invia(m) {
         await opzioni.invia?.(m);
         spedite.push(m);
+        return { rifiutati: 0 };
       },
     }),
     registra: (e) => log.push(e),

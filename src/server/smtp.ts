@@ -23,13 +23,15 @@ export function servizioSmtp(c: ConfigurazioneSmtp): ServizioEmail {
   const trasporto = creaTrasporto(c);
   return {
     async invia(m) {
-      await trasporto.sendMail({
+      const esito = await trasporto.sendMail({
         from: { name: 'veloCCP', address: m.mittente },
         to: m.destinatari.map((address) => ({ name: '', address })),
         replyTo: m.rispondiA ? { name: '', address: m.rispondiA } : undefined,
         subject: m.oggetto,
         text: m.testo,
       });
+      // Con tutti i destinatari rifiutati sendMail fallisce: qui almeno uno è stato accettato.
+      return { rifiutati: esito.rejected?.length ?? 0 };
     },
   };
 }
