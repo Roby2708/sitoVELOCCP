@@ -31,7 +31,10 @@ Aggiornato il 16/12/2026, ore 00:50. Sei il coordinatore: riparti da qui, non da
 
 - Lavoro sul ramo `piu-pagine`. Fatte: Home, Per chi è, Prezzi, Domande e barra in vetro. **Manca `/servizi/`**: i collegamenti ci sono già, la pagina no. Vanno poi aggiornati `tests/sito/`, che descrivono ancora la pagina unica.
 - Software vero: clonato in `~/softwarehaccp`, si avvia con `PATH=~/strumenti-veloccp/pnpm/node_modules/.bin:$PATH pnpm demo` (porta 5173, dati inventati). L'accesso come Marco lo fa l'utente nella finestra aperta da `~/strumenti-veloccp/cattura/accesso.mjs`: la password non la scriviamo noi. L'utente ha autorizzato i dati di prova che servono alle scene.
-- Il software mostra ancora il vecchio nome: nelle schermate va messo veloCCP.
+- Il software mostra ancora il vecchio nome: nelle schermate è già messo veloCCP, con il logo attuale.
+- **Schermate delle sei scene: fatte**, in `src/schermate/servizi/` (passaggi veri, `scene.ts` con cursore e durate, 40,4 secondi). Si rifanno con `~/strumenti-veloccp/cattura/`: `entra.mjs marco`, `s12.mjs` (solo tra le 8:00 e le 10:00, o dopo `pnpm demo:reset`), `s36.mjs`, `consegna.mjs`.
+- L'utente ha poi autorizzato l'accesso con la password di prova della demo e ha fatto ripartire i quattro agenti, con skill scelte dal coordinatore.
+- Compiti in corso: `frontend` pagina Servizi; `copywriter` testi delle scene; `qualita` test per più pagine e barra in vetro; `backend` fatti dal software in `lavoro/software-fatti.md` e controllo di sicurezza. Il coordinatore tocca solo `src/schermate/servizi/` e i propri appunti in `lavoro/`.
 
 **Ripreso il 16/12/2026, ore 08:07, su richiesta dell'utente.** Il PC si era spento: i quattro agenti sono stati ricreati. La ripresa automatica è spenta: rimetterla solo se l'utente la chiede.
 
