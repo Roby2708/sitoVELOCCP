@@ -122,21 +122,21 @@ const etichette = voce('etichette');
   .elenco :global(.tastierino) {
     width: 64%;
     max-width: 320px;
-    margin: -10px 0 -100px auto;
+    margin: -6px 0 -100px auto;
   }
 
   .campo :global(.valore) {
     top: 32px;
     left: 20px;
     width: 82%;
-    max-width: 520px;
+    max-width: 380px;
   }
 
   .campo :global(.azione) {
     right: 16px;
     bottom: 28px;
     width: 84%;
-    max-width: 400px;
+    max-width: 300px;
   }
 
   .etichette {
@@ -197,11 +197,13 @@ const etichette = voce('etichette');
     .campo :global(.valore) {
       left: 8%;
       width: 52%;
+      max-width: 520px;
     }
 
     .campo :global(.azione) {
       right: 8%;
-      width: 42%;
+      width: max(42%, 290px);
+      max-width: 400px;
     }
   }
 
@@ -260,13 +262,15 @@ const etichette = voce('etichette');
     }
 
     .campo :global(.valore) {
-      width: 62%;
       top: 48px;
+      width: 62%;
+      max-width: 520px;
     }
 
     .campo :global(.azione) {
       bottom: 48px;
       width: max(46%, 340px);
+      max-width: 400px;
     }
 
     .etichette .contenitore {
