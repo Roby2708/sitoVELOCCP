@@ -55,7 +55,7 @@ Riuscita, 200:
 { "ok": true, "conferma": true, "messaggio": "Ti abbiamo mandato un'email di conferma." }
 ```
 
-`conferma: false` significa che **la richiesta ci è arrivata** ma non è partita la conferma a chi scrive. Si mostra la riuscita, con il `messaggio` ricevuto.
+`conferma: false` significa che **la richiesta ci è arrivata** ma non è partita la conferma a chi scrive, per un errore o perché è stato raggiunto il tetto orario. Si mostra la riuscita, con il `messaggio` ricevuto.
 
 Errore:
 
@@ -105,7 +105,8 @@ Senza JavaScript la pagina degli errori arriva dall'endpoint: i dati si ritrovan
 
 - 5 richieste all'ora per indirizzo di rete (IPv6: per blocco /64).
 - 3 richieste all'ora per indirizzo email, per non usare la conferma come mezzo per disturbare altri.
-- Contano solo le richieste arrivate a noi: errori di compilazione e invii falliti no.
+- 30 email di conferma all'ora in tutto (`CONFERME_ORA`). Oltre il tetto la richiesta ci arriva lo stesso, con `conferma: false`. Si conta solo il numero, senza indirizzi.
+- Nei primi due limiti contano solo le richieste arrivate a noi: errori di compilazione e invii falliti no.
 - I contatori stanno in memoria, si azzerano al riavvio e valgono per un solo processo.
 
 ## Email

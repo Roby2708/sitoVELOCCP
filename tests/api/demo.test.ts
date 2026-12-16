@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { leggiMassimoConferme } from '../../src/server/configurazione.ts';
 import type { MessaggioEmail } from '../../src/server/email.ts';
 import { creaGestoreDemo, type Dipendenze } from '../../src/server/richiesta-demo.ts';
 import { errore, type Codice } from '../../src/server/risposte.ts';
@@ -253,6 +254,63 @@ describe('spam', () => {
     const { gestisci } = prepara();
     for (let n = 0; n < 10; n++) await gestisci(richiesta({ ...DATI, nome: '' }), IP);
     expect((await gestisci(richiesta(DATI), IP)).status).toBe(200);
+  });
+});
+
+describe('tetto alle email di conferma', () => {
+  const prova = (ambiente?: Record<string, string>) => {
+    let ora = 1_000_000;
+    let n = 0;
+    const p = prepara({ ambiente, adesso: () => ora });
+    // Ogni richiesta arriva da una rete e da un'email diverse: gli altri limiti non scattano.
+    const chiedi = async () => {
+      n++;
+      const r = await p.gestisci(richiesta({ ...DATI, email: `p${n}@esempio.it` }), `203.0.113.${n}`);
+      expect(r.status).toBe(200);
+      return r.json();
+    };
+    return { ...p, chiedi, avanza: (ms: number) => { ora += ms; } };
+  };
+
+  it('30 all\'ora: oltre, la richiesta arriva lo stesso e lo diciamo; dopo un\'ora ripartono', async () => {
+    const { chiedi, avanza, spedite, log } = prova();
+    for (let i = 0; i < 30; i++) expect((await chiedi()).conferma).toBe(true);
+    expect(spedite).toHaveLength(60);
+
+    const oltre = await chiedi();
+    expect(oltre).toMatchObject({ ok: true, conferma: false });
+    expect(oltre.messaggio).toMatch(/la richiesta ci è arrivata/);
+    expect(spedite).toHaveLength(61);
+    expect(spedite.at(-1)!.destinatari).toEqual(['demo@esempio.it', 'vendite@esempio.it']);
+    expect(log.slice(-2)).toEqual(['conferma_oltre_il_tetto', 'ricevuta']);
+
+    avanza(3_599_999);
+    expect((await chiedi()).conferma).toBe(false);
+    avanza(1);
+    expect((await chiedi()).conferma).toBe(true);
+  });
+
+  it('il tetto si cambia con CONFERME_ORA', async () => {
+    const { chiedi } = prova({ CONFERME_ORA: '2' });
+    expect([await chiedi(), await chiedi(), await chiedi()].map((r) => r.conferma)).toEqual([true, true, false]);
+  });
+
+  it.each(['', '0', '-1', 'molte', '2.5'])('CONFERME_ORA %j vale 30', (valore) => {
+    expect(leggiMassimoConferme(() => valore)).toBe(30);
+  });
+
+  it('regge a richieste contemporanee', async () => {
+    const { chiedi } = prova({ CONFERME_ORA: '3' });
+    const esiti = await Promise.all(Array.from({ length: 8 }, chiedi));
+    expect(esiti.filter((r) => r.conferma)).toHaveLength(3);
+  });
+
+  it('senza JavaScript si arriva comunque alla pagina di richiesta ricevuta', async () => {
+    const { gestisci, chiedi, spedite } = prova({ CONFERME_ORA: '1' });
+    await chiedi();
+    const r = await gestisci(modulo({ ...DATI, privacy: 'si', email: 'altra@esempio.it' }), '203.0.113.200');
+    expect(r.headers.get('location')).toBe('/richiesta-ricevuta/');
+    expect(spedite).toHaveLength(3);
   });
 });
 

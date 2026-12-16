@@ -68,6 +68,12 @@ export function leggiOrigini(leggi: LeggiVariabile): string[] {
   return elenco(leggi('ORIGINI_CONSENTITE') ?? '').map((o) => o.replace(/\/+$/, '').toLowerCase());
 }
 
+/** Email di conferma all'ora, in tutto. Un valore assente o non valido vale come quello predefinito. */
+export function leggiMassimoConferme(leggi: LeggiVariabile): number {
+  const valore = leggi('CONFERME_ORA')?.trim() ?? '';
+  return /^[1-9]\d{0,4}$/.test(valore) ? Number(valore) : 30;
+}
+
 /** Numero di proxy davanti al sito; `null` se non è stato indicato o non è valido. */
 export function leggiProxyFidati(leggi: LeggiVariabile): number | null {
   const valore = leggi('PROXY_FIDATI')?.trim() ?? '';

@@ -1,6 +1,6 @@
 import { CAMPO_TRAPPOLA, TEMPO_MINIMO_MS, controllaCampi, testo } from './campi.ts';
 import {
-  leggiConfigurazioneEmail, leggiContatto, leggiOrigini, leggiProxyFidati,
+  leggiConfigurazioneEmail, leggiContatto, leggiMassimoConferme, leggiOrigini, leggiProxyFidati,
   type ConfigurazioneEmail, type LeggiVariabile,
 } from './configurazione.ts';
 import { emailDiConferma, emailPerNoi, type MessaggioEmail, type ServizioEmail } from './email.ts';
@@ -8,6 +8,8 @@ import { Limite, chiaveDiRete, origineValida } from './protezioni.ts';
 import { errore, riuscita, type Codice } from './risposte.ts';
 
 const ORA_MS = 60 * 60 * 1000;
+/** Chiave unica del tetto alle conferme: si conta quante ne partono, non a chi. */
+const TUTTE = 'tutte';
 const DIMENSIONE_MASSIMA = 20 * 1024;
 
 export interface Dipendenze {
@@ -66,6 +68,7 @@ export function creaGestoreDemo(d: Dipendenze) {
   const registra = d.registra ?? ((evento) => console.info(`[demo] ${evento}`));
   const perRete = new Limite(5, ORA_MS);
   const perEmail = new Limite(3, ORA_MS);
+  let conferme: Limite | undefined;
 
   return async function gestisci(richiesta: Request, connessione: string): Promise<Response> {
     const tipo = (richiesta.headers.get('content-type') ?? '').split(';')[0]!.trim().toLowerCase();
@@ -132,12 +135,20 @@ export function creaGestoreDemo(d: Dipendenze) {
       }
 
       // Da qui la richiesta è arrivata a noi: la conferma mancata non la annulla.
-      let conferma = true;
-      try {
-        await inviaEntro(servizio, emailDiConferma(esito.richiesta, configurazione, contatto), d.attesaConfermaMs ?? 10_000);
-      } catch (e) {
-        conferma = false;
-        registra(`conferma_fallita ${codiceErrore(e)}`);
+      // Il tetto totale evita che da molte reti si usi la conferma per disturbare estranei.
+      conferme ??= new Limite(leggiMassimoConferme(d.leggi), ORA_MS);
+      const oraConferma = adesso();
+      let conferma = conferme.attesa(TUTTE, oraConferma) === 0;
+      if (conferma) {
+        conferme.segna(TUTTE, oraConferma);
+        try {
+          await inviaEntro(servizio, emailDiConferma(esito.richiesta, configurazione, contatto), d.attesaConfermaMs ?? 10_000);
+        } catch (e) {
+          conferma = false;
+          registra(`conferma_fallita ${codiceErrore(e)}`);
+        }
+      } else {
+        registra('conferma_oltre_il_tetto');
       }
       registra('ricevuta');
       return riuscita(comeJson, conferma);
