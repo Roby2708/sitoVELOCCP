@@ -64,4 +64,5 @@ L'utente ha chiesto una ristrutturazione grafica di tutto il sito, «per renderl
 - Restano: colori, Inter, logo, barra in vetro, schermate vere, testi, modulo, e il comportamento della presentazione di Servizi già approvato.
 - Dal template si prendono idee di struttura e ritmo, mai codice, immagini o testi.
 - Le foto del template sono in `~/strumenti-veloccp/riferimento-lighter/`, fuori dal repository.
+- Secondo riferimento chiesto dall'utente: Agently (agentlyy.framer.ai), foto in `~/strumenti-veloccp/riferimento-agently/`.
 - La versione precedente è intatta nel ramo `piu-pagine`.
