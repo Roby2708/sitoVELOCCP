@@ -24,7 +24,7 @@ Commit `e44e3e3`. Nessun problema aperto. La Home è quella di `02d2728`, tranne
 |---|---|
 | Build, `astro check`, prove API | Senza errori; 90 su 90 |
 | Prove del sito, tre browser in un giro solo, senza altro in parallelo | Su `7b8f54e`: 596 superate, 4 saltate perché possibili solo in Chromium, nessuna fallita. Comprendono modulo, Servizi, domande e la nuova `elenco.spec.ts` |
-| Ripetute su `e44e3e3`, che cambia solo Per chi è e i testi alternativi | Pagine, testi, navigazione, barra ed elenco: 421 superate, 2 saltate, nessuna fallita |
+| Ripetute tutte su `e44e3e3`, in due tempi | 596 superate, 4 saltate, nessuna fallita: 421 per pagine, testi, navigazione, barra ed elenco; 175 per modulo, domande e Servizi |
 | Lighthouse su telefono, tre misure per pagina | Home 98, Per chi è 99, Servizi 96–97, le altre cinque 100; accessibilità, buone pratiche e SEO sempre 100 |
 | axe | Nessuna violazione: dieci pagine, tre larghezze, tre browser; più menu, domanda aperta, errori del modulo, invio respinto e, in Chromium, le sei scene di Servizi |
 | Contrasto | Testi almeno 5,02:1, barra almeno 5,12:1, nei tre browser (soglia 4,5:1) |
