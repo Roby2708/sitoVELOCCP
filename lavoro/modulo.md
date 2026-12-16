@@ -69,7 +69,7 @@ Errore:
 }
 ```
 
-`errori` c'è solo con `dati_non_validi`. `contatto` c'è sempre negli errori.
+`errori` c'è solo con `dati_non_validi`. `contatto` c'è sempre negli errori; `messaggio` non invita mai a scriverci, perché l'invito con il contatto lo aggiunge la pagina.
 
 | Stato | `codice` | Quando |
 |---|---|---|

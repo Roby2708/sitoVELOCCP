@@ -27,7 +27,7 @@ Aggiornato il 16/12/2026, ore 00:50. Sei il coordinatore: riparti da qui, non da
 - `npm audit`: 5 avvisi medi nella catena `css-what` → `svgo` → Astro. Da ricontrollare prima di pubblicare.
 
 ## Prossimo passo
-**IN PAUSA dal 16/12/2026, ore 00:50, su richiesta dell'utente.** La sveglia è cancellata e gli agenti sono fermi. Si riparte solo quando l'utente scrive «riprendi».
+**Ripreso il 16/12/2026, ore 08:07, su richiesta dell'utente.** Il PC si era spento: i quattro agenti sono stati ricreati. La ripresa automatica è spenta: rimetterla solo se l'utente la chiede.
 
 Stato: sito completo e montato. Al momento della pausa: tipi senza errori, 63 test del modulo su 63. Giro 1 di 3 del controllo sospeso, non concluso.
 

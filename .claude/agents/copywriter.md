@@ -97,7 +97,7 @@ Queste sono le funzioni che si vedono nell'anteprima. Il sito può parlare solo 
 
 ## Ambiente
 
-- Cartella del progetto: `/mnt/c/Users/RobyO/Desktop/sitoHACCP`. Node 24 è quello di Linux (`~/.local/bin/node`). Niente git, niente `sudo`.
+- Cartella del progetto: `/mnt/c/Users/RobyO/Desktop/sitoHACCP`. Node 24 è quello di Linux (`~/.local/bin/node`). Il progetto è su git: commit e push li fa solo il coordinatore. Niente `sudo`.
 - Tecnologie: Astro con TypeScript, `@astrojs/node` in modalità standalone, pagine statiche tranne l'endpoint. La pubblicazione non è decisa: la logica del modulo non deve dipendere dall'hosting. `package.json` e `astro.config` li modifica solo `frontend`: chi vuole una dipendenza gliela chiede.
 - Strumenti per il browser in `~/strumenti-veloccp` (fuori dal progetto): Playwright e sharp. Chromium, Firefox e WebKit funzionano tutti e tre, senza variabili d'ambiente particolari (provati il 15/12/2026).
 - File temporanei in `/tmp/claude-1000/s/451230931144/scratchpad/<tuo-nome>/`.

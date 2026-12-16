@@ -6,6 +6,7 @@ export type Codice =
   | 'formato_non_ammesso' | 'dati_non_validi' | 'non_accettata' | 'troppo_veloce' | 'troppi_invii'
   | 'invio_fallito' | 'servizio_non_configurato' | 'errore_interno';
 
+/** Niente inviti a scriverci qui: il contatto lo aggiunge sempre chi mostra il messaggio. */
 const ERRORI: Record<Codice, { stato: number; messaggio: string }> = {
   richiesta_non_valida: { stato: 400, messaggio: 'Non siamo riusciti a leggere la richiesta. Ricarica la pagina e riprova.' },
   origine_non_valida: { stato: 403, messaggio: 'La richiesta non risulta partita dal nostro sito. Ricarica la pagina e riprova.' },
@@ -13,12 +14,12 @@ const ERRORI: Record<Codice, { stato: number; messaggio: string }> = {
   richiesta_troppo_grande: { stato: 413, messaggio: 'La richiesta è troppo lunga. Accorcia il messaggio e riprova.' },
   formato_non_ammesso: { stato: 415, messaggio: 'Per chiedere una demo usa il modulo nel sito.' },
   dati_non_validi: { stato: 422, messaggio: 'Controlla i campi segnalati e invia di nuovo.' },
-  non_accettata: { stato: 422, messaggio: 'La richiesta non è stata inviata: sembra compilata da un programma automatico. Se non è così, scrivici.' },
+  non_accettata: { stato: 422, messaggio: 'La richiesta non è stata inviata: sembra compilata da un programma automatico.' },
   troppo_veloce: { stato: 422, messaggio: 'La richiesta non è ancora partita. Aspetta qualche secondo e invia di nuovo.' },
-  troppi_invii: { stato: 429, messaggio: 'Hai già inviato più richieste. Riprova più tardi, oppure scrivici.' },
-  invio_fallito: { stato: 502, messaggio: 'La richiesta non è partita per un problema nostro. Riprova tra qualche minuto, oppure scrivici.' },
-  servizio_non_configurato: { stato: 503, messaggio: 'In questo momento il modulo non può inviare richieste. Scrivici.' },
-  errore_interno: { stato: 500, messaggio: 'La richiesta non è partita per un problema nostro. Riprova tra qualche minuto, oppure scrivici.' },
+  troppi_invii: { stato: 429, messaggio: 'Hai già inviato più richieste. Riprova più tardi.' },
+  invio_fallito: { stato: 502, messaggio: 'La richiesta non è partita per un problema nostro. Riprova tra qualche minuto.' },
+  servizio_non_configurato: { stato: 503, messaggio: 'In questo momento il modulo non può inviare richieste.' },
+  errore_interno: { stato: 500, messaggio: 'La richiesta non è partita per un problema nostro. Riprova tra qualche minuto.' },
 };
 
 const NOMI_CAMPI = {
@@ -79,7 +80,7 @@ export function errore(
   const recapito = contatto.includes('@')
     ? `<a href="mailto:${html(encodeURIComponent(contatto).replace('%40', '@'))}">${html(contatto)}</a>`
     : html(contatto);
-  const pagina = `<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Richiesta non inviata | veloCCP</title><style>${STILE}</style></head><body><main><h1>Richiesta non inviata</h1><p>${html(messaggio)}</p>${voci && `<ul>${voci}</ul>`}<p>Torna al modulo con il tasto Indietro del browser: di solito ritrovi ciò che avevi scritto.</p><p>Puoi anche scriverci a ${recapito}.</p><p><a href="/">Vai alla pagina iniziale</a></p></main></body></html>`;
+  const pagina = `<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Richiesta non inviata | veloCCP</title><style>${STILE}</style></head><body><main><h1>Richiesta non inviata</h1><p>${html(messaggio)}</p>${voci && `<ul>${voci}</ul>`}<p>Torna al modulo con il tasto Indietro del browser: di solito ritrovi ciò che avevi scritto.</p><p>Puoi scriverci a ${recapito}.</p><p><a href="/">Vai alla pagina iniziale</a></p></main></body></html>`;
   return new Response(pagina, {
     status: stato,
     headers: {

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { MessaggioEmail } from '../../src/server/email.ts';
 import { creaGestoreDemo, type Dipendenze } from '../../src/server/richiesta-demo.ts';
+import { errore, type Codice } from '../../src/server/risposte.ts';
 
 const AMBIENTE: Record<string, string> = {
   SMTP_HOST: 'smtp.esempio.it',
@@ -60,6 +61,7 @@ function modulo(dati: Record<string, unknown>): Request {
 }
 
 const IP = '203.0.113.7';
+const INVITO = /scrivici|scriverci/gi;
 
 async function attesoErrore(r: Response, stato: number, codice: string) {
   expect(r.status).toBe(stato);
@@ -288,10 +290,32 @@ describe('servizio email non disponibile', () => {
     expect(log).toEqual([`servizio_non_configurato ${nome}`]);
   });
 
+  it('invita a scrivere una volta sola, con e senza JavaScript', async () => {
+    const { gestisci } = prepara({ ambiente: { SMTP_HOST: '' } });
+    const corpo = await attesoErrore(await gestisci(richiesta(DATI), IP), 503, 'servizio_non_configurato');
+    expect(corpo.messaggio).not.toMatch(INVITO);
+
+    const r = await gestisci(modulo({ ...DATI, privacy: 'si' }), IP);
+    expect(r.status).toBe(503);
+    const pagina = await r.text();
+    expect(pagina.match(INVITO)).toHaveLength(1);
+    expect(pagina).toContain('mailto:info@esempio.it');
+  });
+
   it('senza contatto mostra il segnaposto', async () => {
     const { gestisci } = prepara({ ambiente: { EMAIL_CONTATTO: '', SMTP_HOST: '' } });
     expect((await (await gestisci(richiesta(DATI), IP)).json()).contatto).toBe('[DA DEFINIRE: email]');
   });
+});
+
+// Il contatto lo aggiunge chi mostra l'errore: il messaggio non deve ripetere l'invito.
+it.each([
+  'richiesta_non_valida', 'origine_non_valida', 'metodo_non_ammesso', 'richiesta_troppo_grande',
+  'formato_non_ammesso', 'dati_non_validi', 'non_accettata', 'troppo_veloce', 'troppi_invii',
+  'invio_fallito', 'servizio_non_configurato', 'errore_interno',
+] satisfies Codice[])('%s: un solo invito a scriverci', async (codice) => {
+  expect((await errore(true, codice, 'info@esempio.it').json()).messaggio).not.toMatch(INVITO);
+  expect((await errore(false, codice, 'info@esempio.it').text()).match(INVITO)).toHaveLength(1);
 });
 
 it('nei log non compaiono dati personali', async () => {
