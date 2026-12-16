@@ -7,14 +7,5 @@ import Presentazione from '@/components/Presentazione.astro';
 
 <Pagina meta={meta.servizi}>
   <Presentazione />
-  <div class="sezione sezione-sfumata arrivo">
-    <div class="contenitore"><Invito /></div>
-  </div>
+  <Invito forma="telefono" />
 </Pagina>
-
-<style>
-  /* il banner porta già il suo margine in alto */
-  .arrivo {
-    padding-top: 0;
-  }
-</style>

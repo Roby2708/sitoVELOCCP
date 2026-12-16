@@ -1,86 +1,130 @@
 ---
-// A sinistra il menu vero del programma, a destra che cosa ci fai: le card seguono lo stesso ordine.
-import { Picture } from 'astro:assets';
+// Le altre funzioni in righe larghe. Ogni riga si apre da sola; su computer basta passarci sopra o arrivarci
+// con Tab, e il ritaglio compare nel riquadro accanto. Senza JavaScript si apre con un clic.
+import { ChevronDown } from '@lucide/astro';
 import { funzioni } from '@/content/funzioni.ts';
-import menu from '@/schermate/menu-computer.png';
+import attrezzature from '@/ritagli/attrezzature.webp';
+import documenti from '@/ritagli/documenti.webp';
+import ispezione from '@/ritagli/ispezione.webp';
+import lotti from '@/ritagli/lotto.webp';
+import ricette from '@/ritagli/ricette.webp';
+import scadenze from '@/ritagli/scadenze.webp';
 import Icona from './Icona.astro';
+import Ritaglio from './Ritaglio.astro';
+
+const ritagli = { scadenze, lotti, ricette, documenti, attrezzature, ispezione };
+const righe = funzioni.card.flatMap((c) => (c.id in ritagli ? [{ ...c, ritaglio: ritagli[c.id as keyof typeof ritagli] }] : []));
 ---
 
-<section class="funzioni sezione sezione-sfumata" id="funzioni" aria-labelledby="titolo-funzioni">
+<section class="funzioni lastra" aria-labelledby="titolo-funzioni">
   <div class="contenitore">
-    <h2 class="titolo" id="titolo-funzioni">{funzioni.titolo}</h2>
-    <p class="introduzione">{funzioni.testo}</p>
+    <h2 class="grande" id="titolo-funzioni">{funzioni.altreFunzioni}</h2>
 
-    <div class="corpo">
-      <div class="menu">
-        <Picture src={menu} formats={['avif', 'webp']} fallbackFormat="webp" widths={[284, 568, 852]} sizes="284px" quality={72} alt={funzioni.altMenu} />
-      </div>
-      <ul class="card">
-        {funzioni.card.map((c) => (
-          <li class:list={['vetro', c.id]}>
-            <Icona nome={c.icona} tono={c.tono} />
-            <div>
-              <h3 class="titolo-card">{c.titolo}</h3>
-              <p>{c.testo}</p>
-            </div>
-          </li>
-        ))}
-      </ul>
+    <div class="righe">
+      {righe.map((r, i) => (
+        <details name="funzioni" open={i === 0}>
+          <summary>
+            <span class="nome">{r.nome}</span>
+            <span class="testo">{r.testo}</span>
+            <ChevronDown size={24} stroke-width={2} aria-hidden="true" />
+          </summary>
+          <div class="vista"><Ritaglio src={r.ritaglio} alt={r.alt} largo={r.id === 'attrezzature' ? 400 : 620} /></div>
+        </details>
+      ))}
     </div>
 
     <div class="sempre">
-      <h3 class="titolo-card">{funzioni.sempre.titolo}</h3>
+      <h3>{funzioni.sempre.titolo}</h3>
       <ul>
-        {funzioni.sempre.voci.map((v) => <li><Icona nome={v.icona} tono={v.icona === 'siren' ? 'rosso' : 'acciaio'} />{v.testo}</li>)}
+        {funzioni.sempre.voci.map((v) => <li><Icona nome={v.icona} />{v.testo}</li>)}
       </ul>
     </div>
-    <slot />
   </div>
 </section>
 
+<script>
+  const righe = [...document.querySelectorAll<HTMLDetailsElement>('.righe details')];
+  const affiancate = matchMedia('(min-width: 64em)');
+  for (const riga of righe) {
+    const apri = () => {
+      if (affiancate.matches) riga.open = true;
+    };
+    riga.addEventListener('pointerenter', (e) => e.pointerType === 'mouse' && apri());
+    riga.addEventListener('focusin', apri);
+    // Accanto c'è sempre un ritaglio: lì la riga aperta non si chiude, se ne apre un'altra.
+    riga.querySelector('summary')!.addEventListener('click', (e) => {
+      if (affiancate.matches && riga.open) e.preventDefault();
+    });
+  }
+</script>
+
 <style>
-  .corpo {
-    margin-top: 32px;
+  .righe {
+    margin-top: 28px;
+    border-bottom: 1px solid var(--bordo);
   }
 
-  .menu {
+  details {
+    border-top: 1px solid var(--bordo);
+  }
+
+  summary {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 6px 16px;
+    padding-block: 20px;
+    list-style: none;
+    cursor: pointer;
+  }
+
+  summary::-webkit-details-marker {
     display: none;
   }
 
-  .card {
-    display: grid;
-    gap: 12px;
+  summary :global(svg) {
+    grid-area: 1 / 2;
+    align-self: center;
+    color: var(--primario);
+    transition: transform var(--durata) var(--andamento);
   }
 
-  .card li {
-    display: flex;
-    gap: 14px;
-    min-width: 0;
-    padding: 18px 16px;
+  [open] summary :global(svg) {
+    transform: rotate(180deg);
   }
 
-  .card li > div {
-    min-width: 0;
-    overflow-wrap: break-word;
+  .nome {
+    font: var(--titolo-riga);
+    letter-spacing: -0.025em;
   }
 
-  .card h3 {
-    font-size: 1.125rem;
-  }
-
-  .card p {
-    margin-top: 6px;
+  .testo {
+    grid-column: 1 / -1;
+    max-width: 38rem;
     color: var(--testo-secondario);
   }
 
+  .vista {
+    display: grid;
+    place-items: center;
+    margin-bottom: 24px;
+    padding: 20px;
+    border-radius: var(--raggio-pannello);
+    background: var(--campo-blu);
+  }
+
   .sempre {
-    margin-top: 40px;
+    margin-top: 48px;
+  }
+
+  .sempre h3 {
+    font: var(--titolo-riga);
+    letter-spacing: -0.025em;
   }
 
   .sempre ul {
     display: grid;
-    gap: 16px 32px;
-    margin-top: 16px;
+    gap: 14px 32px;
+    margin-top: 20px;
   }
 
   .sempre li {
@@ -92,66 +136,61 @@ import Icona from './Icona.astro';
     text-wrap: balance;
   }
 
-  /* quattro voci: una, due o quattro per riga, mai una da sola */
-  @container sezione (width >= 34em) {
+  @container lastra (width >= 34em) {
     .sempre ul {
       grid-template-columns: 1fr 1fr;
     }
   }
 
-  @container sezione (width >= 44em) {
-    .card {
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
+  @media (min-width: 64em) {
+    .righe {
+      position: relative;
+      margin-top: 56px;
+      border-bottom: 0;
     }
 
-    .card li {
-      flex-direction: column;
-      padding: 22px;
+    details {
+      width: calc(50% - 32px);
     }
 
-    .card .controlli {
-      flex-direction: row;
-      grid-column: 1 / -1;
-    }
-  }
-
-  @container sezione (width >= 64em) {
-    .corpo {
-      display: grid;
-      grid-template-columns: auto 1fr;
-      gap: 32px;
-      margin-top: 44px;
+    details:last-child {
+      border-bottom: 1px solid var(--bordo);
     }
 
-    .card {
-      align-content: start;
+    summary {
+      padding-block: 22px;
     }
 
-    .menu {
-      display: block;
+    summary :global(svg) {
+      display: none;
     }
 
-    .menu :global(img) {
-      width: 284px;
-      height: auto;
-      border-radius: var(--raggio-pannello);
-      box-shadow: var(--ombra-pannello);
+    .nome {
+      color: var(--testo-terziario);
+      transition: color var(--durata) var(--andamento);
+    }
+
+    [open] .nome {
+      color: var(--primario);
+    }
+
+    .vista {
+      position: absolute;
+      inset: 0 0 0 calc(50% + 32px);
+      margin: 0;
+      padding: 28px;
+      border-radius: var(--raggio-lastra);
     }
 
     .sempre {
-      margin-top: 56px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 64px;
+      margin-top: 96px;
     }
-  }
 
-  /* Con più spazio i testi vanno meno a capo: il menu si stringe per finire dove finiscono le card. */
-  @container sezione (width >= 76em) {
     .sempre ul {
-      grid-template-columns: repeat(4, 1fr);
-    }
-
-    .menu :global(img) {
-      width: 248px;
+      margin-top: 0;
     }
   }
 </style>

@@ -88,8 +88,9 @@ const testi = apertura.giornata;
   }
 
   .fatti .segno {
-    width: 16px;
-    height: 16px;
+    width: min(16px, 100% - 1px);
+    height: auto;
+    aspect-ratio: 1;
     color: var(--su-primario);
     background: var(--primario);
   }
@@ -144,6 +145,67 @@ const testi = apertura.giornata;
     .mancano .segno :global(svg) {
       width: 18px;
       height: 18px;
+    }
+  }
+
+  /* L'unica animazione della Home: la giornata si riempie fino all'ora di adesso. */
+  @media (prefers-reduced-motion: no-preference) {
+    .fatti .fila::before {
+      transform-origin: left;
+      animation: riempi 900ms var(--andamento) backwards;
+    }
+
+    .fatti .segno {
+      animation: spunta 320ms var(--andamento) calc(260ms + var(--n, 0) * 55ms) backwards;
+    }
+
+    .mancano .segno {
+      animation: spunta 320ms var(--andamento) calc(780ms + var(--n, 0) * 45ms) backwards;
+    }
+
+    .segno:nth-child(2) {
+      --n: 1;
+    }
+
+    .segno:nth-child(3) {
+      --n: 2;
+    }
+
+    .segno:nth-child(4) {
+      --n: 3;
+    }
+
+    .segno:nth-child(5) {
+      --n: 4;
+    }
+
+    .segno:nth-child(6) {
+      --n: 5;
+    }
+
+    .segno:nth-child(7) {
+      --n: 6;
+    }
+
+    .segno:nth-child(8) {
+      --n: 7;
+    }
+
+    .segno:nth-child(9) {
+      --n: 8;
+    }
+  }
+
+  @keyframes riempi {
+    from {
+      transform: scaleX(0);
+    }
+  }
+
+  @keyframes spunta {
+    from {
+      opacity: 0;
+      transform: scale(0.4);
     }
   }
 </style>

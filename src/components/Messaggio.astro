@@ -16,8 +16,8 @@ const { titolo, testi, primario, secondario } = Astro.props;
 ---
 
 <div>
-  <h1>{titolo}</h1>
-  {testi.map((t) => <p class="introduzione">{t}</p>)}
+  <h1 class="titolone">{titolo}</h1>
+  {testi.map((t) => <p class="testo">{t}</p>)}
   <div class="azioni">
     <Pulsante href={primario.href} data-primario>{primario.testo}</Pulsante>
     {secondario && <Pulsante tipo="secondario" href={secondario.href}>{secondario.testo}</Pulsante>}
@@ -25,6 +25,18 @@ const { titolo, testi, primario, secondario } = Astro.props;
 </div>
 
 <style>
+  div .titolone {
+    font: var(--titolo-gigante);
+    letter-spacing: -0.04em;
+  }
+
+  .testo {
+    max-width: 36rem;
+    margin-top: 20px;
+    font: var(--testo-introduttivo);
+    color: var(--testo-secondario);
+  }
+
   .azioni {
     display: flex;
     flex-wrap: wrap;

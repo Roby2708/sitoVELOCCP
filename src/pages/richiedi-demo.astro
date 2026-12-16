@@ -11,7 +11,7 @@ const { dopo } = richiediDemo;
   <div class="due">
     <div class="testi">
       <h1>{richiediDemo.titolo}</h1>
-      <p class="introduzione">{richiediDemo.testo}</p>
+      <p class="testo">{richiediDemo.testo}</p>
     </div>
     <div class="modulo"><ModuloDemo /></div>
     <section class="dopo" aria-labelledby="dopo">
@@ -32,6 +32,12 @@ const { dopo } = richiediDemo;
     min-width: 0;
   }
 
+  .testo {
+    margin-top: 20px;
+    font: var(--testo-introduttivo);
+    color: var(--testo-secondario);
+  }
+
   ol {
     display: grid;
     gap: 12px;
@@ -48,7 +54,7 @@ const { dopo } = richiediDemo;
     color: var(--testo-secondario);
   }
 
-  @container sezione (width >= 60em) {
+  @container lastra (width >= 60em) {
     .due {
       grid-template-columns: 5fr 7fr;
       grid-template-rows: auto 1fr;

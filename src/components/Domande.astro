@@ -3,30 +3,31 @@ import { ChevronDown } from '@lucide/astro';
 import { domande } from '@/content/domande.ts';
 ---
 
-<section class="domande" id="domande" aria-labelledby="titolo-domande">
-  <h1 class="titolo" id="titolo-domande">{domande.titolo}</h1>
-  <div class="elenco vetro">
-    {domande.voci.map((v) => (
-      <details name="domande" id={`domanda-${v.id}`}>
-        <summary><span>{v.domanda}</span><ChevronDown size={22} stroke-width={2} aria-hidden="true" /></summary>
-        <p>{v.risposta}</p>
-      </details>
-    ))}
+<section class="domande lastra cielo prima" id="domande" aria-labelledby="titolo-domande">
+  <div class="contenitore">
+    <h1 class="grande" id="titolo-domande">{domande.titolo}</h1>
+    <div class="elenco">
+      {domande.voci.map((v) => (
+        <details name="domande" id={`domanda-${v.id}`}>
+          <summary><span>{v.domanda}</span><ChevronDown size={24} stroke-width={2} aria-hidden="true" /></summary>
+          <p>{v.risposta}</p>
+        </details>
+      ))}
+    </div>
   </div>
 </section>
 
 <style>
-  .domande {
-    max-width: 53rem;
-    margin-inline: auto;
-  }
-
   .elenco {
-    margin-top: 28px;
+    display: grid;
+    gap: 6px;
+    margin-top: 32px;
   }
 
-  details + details {
-    border-top: 1px solid var(--bordo-secondario);
+  details {
+    min-width: 0;
+    border-radius: var(--raggio-scheda);
+    background: var(--superficie);
   }
 
   summary {
@@ -34,12 +35,11 @@ import { domande } from '@/content/domande.ts';
     align-items: center;
     justify-content: space-between;
     gap: 16px;
-    min-height: 60px;
-    padding: 14px 18px;
+    min-height: 64px;
+    padding: 18px 20px;
     border-radius: var(--raggio-scheda);
-    font-size: 1.0625rem;
-    font-weight: 650;
-    line-height: 1.4;
+    font: var(--titolo-card);
+    letter-spacing: -0.015em;
     list-style: none;
     cursor: pointer;
   }
@@ -68,19 +68,37 @@ import { domande } from '@/content/domande.ts';
   }
 
   details p {
-    max-width: 44rem;
-    padding: 0 18px 20px;
+    max-width: 42rem;
+    padding: 0 20px 24px;
     color: var(--testo-secondario);
   }
 
-  @media (min-width: 768px) {
-    .elenco {
-      margin-top: 36px;
+  @media (min-width: 64em) {
+    .contenitore {
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      align-items: start;
+      gap: 64px;
     }
 
-    summary,
+    .elenco {
+      margin: 0;
+    }
+
+    summary {
+      padding: 22px 28px;
+    }
+
     details p {
       padding-inline: 28px;
+    }
+  }
+
+  /* il titolo resta accanto alle domande, se ci sta tutto */
+  @media (min-width: 64em) and (min-height: 36em) {
+    h1 {
+      position: sticky;
+      top: calc(var(--altezza-barra) + 64px);
     }
   }
 

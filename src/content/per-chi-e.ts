@@ -8,6 +8,7 @@ export const perChiE = {
       ruolo: 'Titolare',
       titolo: 'Sai come va anche quando non sei in cucina',
       testo: 'Dal telefono vedi quanti controlli sono fatti e quali problemi sono aperti. Nel calendario trovi che cosa sta per scadere.',
+      alt: 'Cruscotto sul telefono, con dati di esempio: 7 controlli da fare e 3 non conformità maggiori, le azioni rapide, 9 controlli fatti su 16 e 10 non conformità aperte.',
     },
     {
       id: 'responsabile',
@@ -15,6 +16,7 @@ export const perChiE = {
       ruolo: 'Responsabile HACCP',
       titolo: 'Vedi che cosa manca senza cercarlo tra i fogli',
       testo: 'Controlli da fare, valori fuori limite e attestati scaduti sono nella stessa schermata. Cominci\u00a0da\u00a0lì.',
+      alt: 'Riquadri «In scadenza» e «Non conformità da gestire» del cruscotto, con dati di esempio: un attestato scaduto e il frigo carni con un valore fuori limite.',
     },
     {
       id: 'dipendente',
@@ -22,6 +24,7 @@ export const perChiE = {
       ruolo: 'Chi lavora in cucina o in sala',
       titolo: 'Registri il controllo nel posto in cui lo fai',
       testo: 'Apri i controlli di oggi sul telefono, tocchi quello da fare e scrivi il valore. Il raccoglitore non serve.',
+      alt: "Temperatura del frigo latticini sul telefono, con valori di esempio: 3 °C scritti con il tastierino e l'esito «Nei limiti».",
     },
   ],
   consulente: {

@@ -1,99 +1,133 @@
 ---
-// L'unico banner della pagina.
+// La chiusura della pagina. Il messaggio è lo stesso, la composizione cambia da pagina a pagina.
 import { Picture } from 'astro:assets';
 import { invito } from '@/content/invito.ts';
+import cruscotto from '@/schermate/cruscotto.png';
 import telefono from '@/schermate/menu.png';
 import Pulsante from './Pulsante.astro';
+
+interface Props {
+  /** `inclinata`: cruscotto di sbieco, tagliato dal bordo. `telefono`: campo blu. `sola`: solo parole, grandi. */
+  forma: 'inclinata' | 'telefono' | 'sola';
+  testi?: { titolo: string; testo: string };
+}
+const { forma, testi = invito } = Astro.props;
+const suBlu = forma === 'telefono';
 ---
 
-<section class="banner" aria-labelledby="titolo-invito">
-  <div class="testi">
-    <h2 class="titolo" id="titolo-invito">{invito.titolo}</h2>
-    <p>{invito.testo}</p>
-    <Pulsante tipo="su-banner" href={invito.pulsante.href} data-primario>{invito.pulsante.testo}</Pulsante>
+<section class:list={['invito lastra', forma, suBlu ? 'blu' : forma === 'sola' ? 'ghiaccio' : 'cielo']} aria-labelledby="titolo-invito">
+  <div class="contenitore">
+    <div class="parole">
+      <h2 class="gigante" id="titolo-invito">{testi.titolo}</h2>
+      <p>{testi.testo}</p>
+      <Pulsante tipo={suBlu ? 'su-banner' : 'primario'} href={invito.pulsante.href} data-primario>{invito.pulsante.testo}</Pulsante>
+    </div>
   </div>
-  {/* Ornamento: le stesse voci sono già descritte nella sezione delle funzioni. */}
-  <div class="telefono">
-    <Picture src={telefono} formats={['avif', 'webp']} fallbackFormat="webp" widths={[300, 600, 900]} sizes="300px" quality={70} alt="" />
-  </div>
+  {/* Ornamento: le stesse schermate sono già descritte altrove. */}
+  {forma === 'inclinata' && (
+    <div class="foto" aria-hidden="true">
+      <Picture src={cruscotto} formats={['avif', 'webp']} fallbackFormat="webp" widths={[640, 960, 1440, 1920]} sizes="(min-width: 64em) 960px, 150vw" quality={70} alt="" />
+    </div>
+  )}
+  {forma === 'telefono' && (
+    <div class="foto" aria-hidden="true">
+      <Picture src={telefono} formats={['avif', 'webp']} fallbackFormat="webp" widths={[300, 600, 900]} sizes="340px" quality={70} alt="" />
+    </div>
+  )}
 </section>
 
 <style>
-  .banner {
+  .parole {
     position: relative;
-    overflow: hidden;
-    margin-top: var(--tra-sezioni);
-    padding: 36px 24px;
-    border-radius: var(--raggio-pannello);
-    color: var(--su-primario);
-    background: var(--primario) var(--sfumatura-banner);
-    box-shadow: var(--ombra-banner);
+    z-index: 1;
   }
 
-  /* la luce sta nell'angolo opposto al testo: su telefono è più piccola, così non ci finisce sotto */
-  .banner::before {
-    content: '';
-    position: absolute;
-    right: -140px;
-    bottom: -200px;
-    width: 320px;
-    height: 320px;
-    background: var(--luce-banner);
+  h2 {
+    max-width: 12em;
   }
 
-  .testi {
-    position: relative;
-    overflow-wrap: break-word;
-  }
-
-  .testi p {
-    max-width: 30rem;
-    margin-top: 12px;
+  p {
+    max-width: 32rem;
+    margin-top: 20px;
     font: var(--testo-introduttivo);
   }
 
-  .testi :global(.pulsante) {
-    margin-top: 24px;
+  .parole :global(.pulsante) {
+    margin-top: 28px;
   }
 
-  .testi :global(.pulsante:focus-visible) {
-    outline-color: var(--su-primario);
+  .foto :global(img) {
+    width: 100%;
+    height: auto;
   }
 
-  .telefono {
+  .inclinata {
+    padding-bottom: 0;
+  }
+
+  .inclinata .foto {
+    width: 150%;
+    height: 19rem;
+    margin: 40px 0 0 12%;
+    perspective: 1400px;
+  }
+
+  .inclinata .foto :global(img) {
+    border-radius: var(--raggio-ritaglio);
+    box-shadow: var(--ombra-pannello);
+    transform: rotateY(-16deg) rotateX(10deg) rotateZ(4deg);
+    transform-origin: 0 0;
+  }
+
+  .telefono .foto {
     display: none;
   }
 
-  @container sezione (width >= 54em) {
-    .banner {
-      padding: 72px 64px;
+  .sola .contenitore {
+    text-align: left;
+  }
+
+  @media (min-width: 64em) {
+    .inclinata {
+      min-height: 40rem;
+      padding-bottom: var(--aria-lastra);
     }
 
-    .banner::before {
-      bottom: -220px;
-      width: 460px;
-      height: 460px;
+    .inclinata .parole {
+      max-width: 46%;
     }
 
-    .testi {
-      max-width: 60%;
-    }
-
-    .telefono {
+    .inclinata .foto {
       position: absolute;
-      top: 40px;
-      right: 72px;
+      top: 72px;
+      left: 52%;
+      width: 1000px;
+      height: auto;
+      margin: 0;
+    }
+
+    .telefono .parole {
+      max-width: 62%;
+    }
+
+    .telefono .foto {
+      position: absolute;
+      top: 72px;
+      right: max(var(--margine), (100% - 1288px) / 2);
       display: block;
-      width: 300px;
+      width: 340px;
       padding: 8px;
       border-radius: var(--raggio-pannello);
       background: var(--blu-notte);
+      box-shadow: var(--ombra-pannello);
     }
 
-    .telefono :global(img) {
-      width: 100%;
-      height: auto;
+    .telefono .foto :global(img) {
       border-radius: var(--raggio-scheda);
+    }
+
+    .sola .contenitore {
+      display: grid;
     }
   }
 </style>

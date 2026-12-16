@@ -107,9 +107,10 @@ const app: string | undefined = import.meta.env.PUBLIC_APP_URL || undefined;
   .testata {
     position: sticky;
     z-index: 10;
-    top: 12px;
-    width: min(100% - 24px, calc(var(--contenuto) + 32px));
-    margin: 12px auto 0;
+    top: var(--tra-lastre);
+    /* dentro la prima lastra, a un passo dal suo bordo */
+    width: calc(100% - 4 * var(--tra-lastre));
+    margin: calc(2 * var(--tra-lastre)) auto 0;
     /* Le soglie della barra sono in em: con il testo ingrandito torna da sola alla forma compatta. */
     container: testata / inline-size;
   }

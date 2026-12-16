@@ -14,42 +14,15 @@ const icone = {
 
 interface Props {
   nome: keyof typeof icone;
-  tono?: 'azzurro' | 'acciaio' | 'ambra' | 'rosso';
 }
-const { nome, tono = 'azzurro' } = Astro.props;
-const Segno = icone[nome];
+const Segno = icone[Astro.props.nome];
 ---
 
-<span class:list={['riquadro', tono]} aria-hidden="true"><Segno size={22} stroke-width={2} /></span>
+<span class="icona" aria-hidden="true"><Segno size={24} stroke-width={2} /></span>
 
 <style>
-  .riquadro {
-    display: grid;
+  .icona {
     flex: none;
-    place-items: center;
-    width: 44px;
-    height: 44px;
-    border-radius: var(--raggio-controllo);
-    box-shadow: var(--luce-riquadro);
-  }
-
-  .azzurro {
-    color: var(--riquadro-azzurro-icona);
-    background: var(--riquadro-azzurro);
-  }
-
-  .acciaio {
-    color: var(--riquadro-acciaio-icona);
-    background: var(--riquadro-acciaio);
-  }
-
-  .ambra {
-    color: var(--riquadro-ambra-icona);
-    background: var(--riquadro-ambra);
-  }
-
-  .rosso {
-    color: var(--riquadro-rosso-icona);
-    background: var(--riquadro-rosso);
+    color: var(--primario);
   }
 </style>

@@ -1,4 +1,5 @@
 ---
+// Titolo, giornata di esempio e programma che sale dal bordo della lastra, sopra un campo blu curvo.
 import { Picture } from 'astro:assets';
 import cruscotto from '@/schermate/cruscotto.png';
 import telefono from '@/schermate/telefono.png';
@@ -7,9 +8,9 @@ import Giornata from './Giornata.astro';
 import Pulsante from './Pulsante.astro';
 ---
 
-<section class="apertura">
+<section class="apertura lastra cielo prima">
   <div class="contenitore">
-    <h1>{apertura.titolo}</h1>
+    <h1 class="gigante">{apertura.titolo}</h1>
     <div class="sotto">
       <p class="testo">{apertura.testo}</p>
       <div class="azioni">
@@ -17,59 +18,50 @@ import Pulsante from './Pulsante.astro';
         <Pulsante tipo="secondario" href={apertura.secondario.href}>{apertura.secondario.testo}</Pulsante>
       </div>
     </div>
-
     <Giornata />
+  </div>
 
-    <figure class="prodotto">
-      <div class="computer">
-        <Picture
-          src={cruscotto}
-          formats={['avif', 'webp']}
-          fallbackFormat="webp"
-          widths={[640, 960, 1280, 1920]}
-          sizes="(min-width: 1264px) 898px, 72vw"
-          quality={72}
-          loading="lazy"
-          alt={apertura.alt.cruscotto}
-        />
-      </div>
-      <div class="telefono">
-        <Picture
-          src={telefono}
-          formats={['avif', 'webp']}
-          fallbackFormat="webp"
-          widths={[300, 450, 600, 900, 1125]}
-          sizes="(min-width: 1264px) 284px, (min-width: 768px) 24vw, min(100vw - 64px, 360px)"
-          quality={72}
-          loading="eager"
-          alt={apertura.alt.telefono}
-        />
-      </div>
-      <figcaption>{apertura.nota}</figcaption>
-    </figure>
+  <div class="prodotto">
+    <div class="computer">
+      <Picture
+        src={cruscotto}
+        formats={['avif', 'webp']}
+        fallbackFormat="webp"
+        widths={[640, 960, 1280, 1920]}
+        sizes="(min-width: 1440px) 1080px, 76vw"
+        quality={72}
+        loading="lazy"
+        alt={apertura.alt.cruscotto}
+      />
+    </div>
+    <div class="telefono">
+      <Picture
+        src={telefono}
+        formats={['avif', 'webp']}
+        fallbackFormat="webp"
+        widths={[300, 450, 600, 900, 1125]}
+        sizes="(min-width: 768px) 24vw, min(100vw - 80px, 340px)"
+        quality={72}
+        loading="eager"
+        alt={apertura.alt.telefono}
+      />
+    </div>
   </div>
 </section>
+<p class="nota">{apertura.nota}</p>
 
 <style>
   .apertura {
-    overflow: clip;
-    container: apertura / inline-size;
-    /* la barra fissa ci passa sopra: lo sfondo parte dal bordo dello schermo */
-    margin-top: calc(-1 * (var(--altezza-barra) + 12px));
-    padding: calc(var(--altezza-barra) + 12px + 28px) 0 var(--tra-sezioni);
-    background: var(--sfondo-apertura);
+    padding-bottom: 0;
   }
 
   h1 {
-    max-width: 780px;
-    overflow-wrap: break-word;
-    font: var(--titolo-principale);
-    letter-spacing: -0.03em;
+    max-width: 13em;
   }
 
   .testo {
-    max-width: 620px;
-    margin-top: 14px;
+    max-width: 38rem;
+    margin-top: 20px;
     font: var(--testo-introduttivo);
     color: var(--testo-secondario);
   }
@@ -77,29 +69,30 @@ import Pulsante from './Pulsante.astro';
   .azioni {
     display: grid;
     gap: 8px;
-    margin-top: 20px;
+    margin-top: 24px;
   }
 
   .apertura :global(.giornata) {
-    margin-top: 24px;
+    margin-top: 32px;
   }
 
   .prodotto {
     position: relative;
-    margin-top: 20px;
+    height: 26rem;
+    margin-top: 28px;
+  }
+
+  /* il campo blu: un'ellisse larga, si vede solo la cima */
+  .prodotto::before {
+    content: '';
+    position: absolute;
+    inset: 72px -45% -60%;
+    border-radius: 50%;
+    background: var(--campo-blu);
   }
 
   .computer {
     display: none;
-  }
-
-  .telefono {
-    width: min(100%, 360px);
-    margin-inline: auto;
-    padding: 8px;
-    border-radius: var(--raggio-pannello);
-    background: var(--blu-notte);
-    box-shadow: var(--ombra-pannello);
   }
 
   .prodotto :global(img) {
@@ -107,19 +100,28 @@ import Pulsante from './Pulsante.astro';
     height: auto;
   }
 
+  .telefono {
+    position: relative;
+    width: min(100% - 2 * var(--margine), 340px);
+    margin-inline: auto;
+    padding: 8px;
+    border-radius: var(--raggio-pannello);
+    background: var(--blu-notte);
+    box-shadow: var(--ombra-pannello);
+  }
+
   .telefono :global(img) {
     border-radius: var(--raggio-scheda);
   }
 
-  figcaption {
-    /* sta sull'ombra della cornice: il testo secondario lì scende sotto 4,5:1 */
-    margin-top: 24px;
+  .nota {
+    padding: 8px var(--margine) 12px;
     font: var(--testo-nota);
-    color: var(--testo);
+    color: var(--testo-secondario);
     text-align: center;
   }
 
-  @container apertura (width >= 30em) {
+  @container lastra (width >= 30em) {
     .azioni {
       display: flex;
       flex-wrap: wrap;
@@ -128,19 +130,21 @@ import Pulsante from './Pulsante.astro';
   }
 
   @media (min-width: 768px) {
-    .apertura :global(.giornata) {
-      margin-top: 36px;
+    .prodotto {
+      height: min(54vw, 46rem);
+      margin-top: 32px;
     }
 
-    .prodotto {
-      margin-top: 28px;
+    .prodotto::before {
+      inset: 120px -18% -70%;
     }
 
     .computer {
+      position: absolute;
+      left: max(var(--margine), (100% - 1288px) / 2);
       display: block;
-      /* il telefono si appoggia al bordo della cornice senza coprire testo */
-      width: 76.5%;
-      padding: 10px;
+      width: calc(min(100% - 2 * var(--margine), 1288px) * 0.87);
+      padding: 10px 10px 0;
       border-radius: var(--raggio-pannello);
       background: var(--vetro-scheda);
       box-shadow: var(--filo-vetro), var(--ombra-pannello);
@@ -152,29 +156,20 @@ import Pulsante from './Pulsante.astro';
 
     .telefono {
       position: absolute;
-      top: 24px;
-      right: 0;
-      width: 25%;
-    }
-
-    figcaption {
-      text-align: left;
+      top: 72px;
+      right: max(var(--margine), (100% - 1288px) / 2);
+      width: min(23%, 300px);
+      margin: 0;
     }
   }
 
-  @media (min-width: 64em) {
-    .apertura {
-      padding-top: calc(var(--altezza-barra) + 12px + 48px);
-    }
-  }
-
-  @container apertura (width >= 64em) {
+  @container lastra (width >= 64em) {
     .sotto {
       display: flex;
       align-items: end;
       justify-content: space-between;
       gap: 48px;
-      margin-top: 20px;
+      margin-top: 32px;
     }
 
     .testo,

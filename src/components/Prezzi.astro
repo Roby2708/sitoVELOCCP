@@ -1,4 +1,5 @@
 ---
+// Come si arriva al prezzo. I tre passi sono fogli che, scorrendo, si fermano uno sopra l'altro.
 import { prezzi } from '@/content/prezzi.ts';
 import Piani from './Piani.astro';
 import Pulsante from './Pulsante.astro';
@@ -6,66 +7,141 @@ import Pulsante from './Pulsante.astro';
 const { piani } = prezzi;
 ---
 
-<section class="sezione sezione-sfumata prima" id="prezzi" aria-labelledby="titolo-prezzi">
+<section class="testa lastra cielo prima" id="prezzi" aria-labelledby="titolo-prezzi">
   <div class="contenitore">
-    <div class="due">
-      <div class="testi">
-        <h1 class="titolo" id="titolo-prezzi">{prezzi.titolo}</h1>
-        <p class="introduzione">{prezzi.testo}</p>
-        <Pulsante href={prezzi.pulsante.href} data-primario>{prezzi.pulsante.testo}</Pulsante>
-      </div>
-      <ol>
-        {prezzi.passi.map((p) => (
-          <li>
-            <h2 class="titolo-card">{p.titolo}</h2>
-            <p>{p.testo}</p>
-          </li>
-        ))}
-      </ol>
+    <h1 class="gigante" id="titolo-prezzi">{prezzi.titolo}</h1>
+    <div class="sotto">
+      <p class="testo">{prezzi.testo}</p>
+      <Pulsante href={prezzi.pulsante.href} data-primario>{prezzi.pulsante.testo}</Pulsante>
     </div>
     {piani.visibili && <Piani {...piani} href={prezzi.pulsante.href} />}
   </div>
 </section>
 
+<section class="passi lastra blu" aria-labelledby="titolo-passi">
+  <div class="contenitore">
+    <h2 class="grande" id="titolo-passi">{prezzi.titoloPassi}</h2>
+    <ol>
+      {prezzi.passi.map((p) => (
+        <li>
+          <h3>{p.titolo}</h3>
+          <p>{p.testo}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
 <style>
-  .due {
-    display: grid;
-    gap: 36px;
+  h1 {
+    max-width: 13em;
   }
 
-  .testi {
-    min-width: 0;
-  }
-
-  .testi :global(.pulsante) {
-    margin-top: 24px;
-  }
-
-  ol {
-    min-width: 0;
-    padding: 0;
-    list-style: none;
-    overflow-wrap: break-word;
-  }
-
-  li {
-    padding-block: 20px;
-    border-top: 1px solid var(--bordo);
-  }
-
-  li:last-child {
-    border-bottom: 1px solid var(--bordo);
-  }
-
-  li p {
-    margin-top: 4px;
+  .testo {
+    max-width: 38rem;
+    font: var(--testo-introduttivo);
     color: var(--testo-secondario);
   }
 
-  @container sezione (width >= 54em) {
-    .due {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      gap: 80px;
+  .sotto {
+    display: grid;
+    justify-items: start;
+    gap: 24px;
+    margin-top: 20px;
+  }
+
+  ol {
+    display: grid;
+    gap: 12px;
+    margin-top: 32px;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    min-width: 0;
+    padding: 24px 20px 28px;
+    border-radius: var(--raggio-pannello);
+    color: var(--testo);
+    background: var(--superficie);
+    box-shadow: var(--ombra-pannello);
+  }
+
+  li:nth-child(2) {
+    background: var(--fondo-pieno);
+  }
+
+  li:nth-child(3) {
+    background: var(--blu-ghiaccio);
+  }
+
+  h3 {
+    font: var(--titolo-riga);
+    letter-spacing: -0.025em;
+  }
+
+  li p {
+    max-width: 30rem;
+    margin-top: 8px;
+    font: var(--testo-introduttivo);
+  }
+
+  @container lastra (width >= 64em) {
+    .sotto {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 48px;
+      margin-top: 32px;
+    }
+  }
+
+  @media (min-width: 64em) {
+    .passi .contenitore {
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      align-items: start;
+      gap: 64px;
+    }
+
+    ol {
+      gap: 24px;
+      margin: 0;
+    }
+
+    li {
+      min-height: 15rem;
+      padding: 36px 40px;
+    }
+
+    h3 {
+      font: var(--titolo-grande);
+      letter-spacing: -0.03em;
+    }
+
+    li p {
+      margin-top: 16px;
+    }
+  }
+
+  /* le schede si fermano a scalini solo se lo schermo è alto abbastanza da contenerle */
+  @media (min-width: 64em) and (min-height: 44em) {
+    h2 {
+      position: sticky;
+      top: calc(var(--altezza-barra) + 64px);
+    }
+
+    li {
+      position: sticky;
+      top: calc(var(--altezza-barra) + 64px);
+    }
+
+    li:nth-child(2) {
+      top: calc(var(--altezza-barra) + 64px + 6rem);
+    }
+
+    li:nth-child(3) {
+      top: calc(var(--altezza-barra) + 64px + 12rem);
     }
   }
 </style>

@@ -19,6 +19,8 @@
   --primario-premuto: #1f4372;
   --su-primario: #ffffff;
   --fondo-pieno: #dcedf8;
+  /* il piano su cui poggiano le lastre: un passo più scuro, così i bordi si leggono */
+  --fondo-lastre: #c9e0f0;
   --superficie: #ffffff;
   --superficie-tenue: #f1f7fb;
   --bordo: #d3e1ed;
@@ -64,8 +66,13 @@
     linear-gradient(180deg, var(--inizio-sezione), var(--fondo-pieno));
   /* l'apertura sfuma nella sezione che segue, senza stacco */
   --sfondo-apertura: linear-gradient(0deg, var(--inizio-sezione), transparent 10rem), var(--sfondo-pagina);
+  /* campo blu delle lastre immersive: scuro dove sta il testo, luce nell'angolo lontano */
+  --campo-blu:
+    radial-gradient(60% 70% at 100% 0%, rgb(114 176 209 / 0.6), transparent 70%),
+    linear-gradient(165deg, #1f4372 0%, #275186 45%, #3a6999 100%);
+  --campo-ghiaccio: linear-gradient(170deg, #97dff7, #84c7e4);
+  --campo-notte: radial-gradient(70% 90% at 100% 0%, rgb(39 81 134 / 0.55), transparent 70%), linear-gradient(180deg, #0d1a2e, #0d1a2e);
   --sfumatura-banner: linear-gradient(112deg, #275186 0%, #2d5a90 45%, #3a6999 100%);
-  --luce-banner: radial-gradient(circle, rgb(151 223 247 / 0.62), transparent 66%);
   --sfumatura-laterale: linear-gradient(180deg, rgb(39 81 134 / 0.95), rgb(47 93 145 / 0.95) 58%, rgb(58 105 153 / 0.95));
   --sfumatura-marchio: linear-gradient(135deg, #97dff7, #5f98bf);
   --sfumatura-avatar: linear-gradient(135deg, #5f98bf, #275186);
@@ -73,6 +80,7 @@
   --sfumatura-primario: linear-gradient(180deg, var(--primario-chiaro), var(--primario));
 
   /* vetro */
+  --vetro-riflesso: rgb(255 255 255 / 0.22);
   --vetro-scheda: rgb(255 255 255 / 0.72);
   --vetro-pannello: rgb(255 255 255 / 0.86);
   /* Senza sfocatura sotto la barra si leggerebbe il testo che scorre: qui i valori pieni,
@@ -97,7 +105,6 @@
   --segno-dito: rgb(39 81 134 / 0.34);
   --ombra-pannello-tenue: 0 16px 32px -20px rgb(16 41 74 / 0.5);
   --ombra-banner: inset 0 1px 0 rgb(255 255 255 / 0.25), 0 20px 38px -20px rgb(39 81 134 / 0.85);
-  --luce-riquadro: inset 0 1px 0 rgb(255 255 255 / 0.55);
   --ombra-primario: inset 0 1px 0 rgb(255 255 255 / 0.28), 0 8px 16px -10px rgb(39 81 134 / 0.9);
   --ombra-secondario: inset 0 0 0 1px var(--bordo-secondario), inset 0 1px 0 var(--superficie);
 
@@ -106,12 +113,18 @@
   --raggio-scheda: 16px;
   --raggio-barra: 18px;
   --raggio-pannello: 22px;
+  /* le lastre che compongono le pagine: ne contengono altre, quindi il raggio è più ampio */
+  --raggio-lastra: 24px;
+  --raggio-ritaglio: 18px;
   --raggio-tondo: 999px;
 
   /* carattere */
   --carattere: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   /* il limite in vw serve solo con il testo molto ingrandito, per non spezzare le parole */
-  --titolo-principale: 750 min(2.25rem, 20vw) / 1.1112 var(--carattere);
+  /* titoli delle lastre: un salto netto rispetto al testo */
+  --titolo-gigante: 680 min(2.75rem, 13vw) / 1.02 var(--carattere);
+  --titolo-grande: 670 min(2.125rem, 10.5vw) / 1.08 var(--carattere);
+  --titolo-riga: 650 1.375rem / 1.25 var(--carattere);
   /* apertura di Servizi: sta nella colonna accanto al programma */
   --titolo-presentazione: 750 1.75rem / 1.1429 var(--carattere);
   --titolo-scena: 750 1.5rem / 1.1667 var(--carattere);
@@ -124,8 +137,10 @@
   --testo-pulsante: 650 1rem / 1.25 var(--carattere);
 
   /* misure */
-  --contenuto: 1200px;
-  --margine: 16px;
+  --contenuto: 1288px;
+  --margine: 20px;
+  --tra-lastre: 8px;
+  --aria-lastra: 56px;
   --tra-sezioni: 56px;
   --altezza-controllo: 48px;
   --altezza-barra: 60px;
@@ -140,13 +155,20 @@
 
 @media (min-width: 768px) {
   :root {
-    --margine: 32px;
+    --margine: 40px;
+    --tra-lastre: 12px;
+    --raggio-lastra: 36px;
+    --aria-lastra: 88px;
   }
 }
 
 @media (min-width: 64em) {
   :root {
-    --titolo-principale: 750 3.5rem / 1.0715 var(--carattere);
+    --margine: 56px;
+    --aria-lastra: 112px;
+    --titolo-gigante: 680 min(5.25rem, 9vw) / 0.98 var(--carattere);
+    --titolo-grande: 670 min(3.5rem, 7vw) / 1.03 var(--carattere);
+    --titolo-riga: 650 1.75rem / 1.2 var(--carattere);
     --titolo-presentazione: 750 2.75rem / 1.0910 var(--carattere);
     --titolo-sezione: 750 2.25rem / 1.1667 var(--carattere);
     --titolo-card: 700 1.375rem / 1.3637 var(--carattere);

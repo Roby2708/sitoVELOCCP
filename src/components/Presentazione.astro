@@ -61,7 +61,9 @@ const elenco = servizi.scene.map((s) => {
 <style>
   /* ---- Scene una sotto l'altra: vale per tutti, finché le regole più sotto non accendono la presentazione ---- */
   .presentazione {
-    margin-top: calc(-1 * (var(--altezza-barra) + 12px));
+    /* una lastra come le altre: `clip` e non `hidden`, altrimenti il palco non resterebbe fermo */
+    overflow: clip;
+    border-radius: var(--raggio-lastra);
     background: var(--inizio-sezione);
   }
 

@@ -2,6 +2,7 @@ export const prezzi = {
   titolo: 'Quanto costa veloCCP: il\u00a0preventivo arriva con la demo',
   testo:
     'Qui non trovi un listino. Ci dici che attività hai e quante sedi: prima vedi il programma, poi ricevi un prezzo scritto per il tuo caso.',
+  titoloPassi: 'Dal modulo al preventivo',
   passi: [
     { titolo: 'Compili il modulo', testo: 'Nome, email, tipo di attività e numero di sedi. Telefono e messaggio sono facoltativi.' },
     { titolo: 'Vedi il programma', testo: 'Ti scriviamo per fissare la demo. Prepara le domande e fai partecipare chi registrerà i controlli.' },

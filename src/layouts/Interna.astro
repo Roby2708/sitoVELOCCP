@@ -13,7 +13,7 @@ const { meta, primarioInVista, stretta = false } = Astro.props;
 ---
 
 <Pagina meta={meta} primarioInVista={primarioInVista}>
-  <div class="interna sezione">
+  <div class="interna lastra cielo prima">
     <div class:list={['contenitore', { stretta }]}><slot /></div>
   </div>
 </Pagina>
@@ -21,19 +21,15 @@ const { meta, primarioInVista, stretta = false } = Astro.props;
 <style>
   .interna {
     min-height: 70svh;
-    margin-top: calc(-1 * (var(--altezza-barra) + 12px));
-    padding-top: calc(var(--altezza-barra) + 12px + 40px);
-    background: var(--sfondo-pagina);
   }
 
   .stretta > :global(*) {
     max-width: 46rem;
   }
 
-  .interna :global(h1) {
-    max-width: 18em;
-    overflow-wrap: break-word;
-    font: var(--titolo-sezione);
-    letter-spacing: -0.022em;
+  .interna :global(h1:not(.titolone)) {
+    max-width: 14em;
+    font: var(--titolo-grande);
+    letter-spacing: -0.035em;
   }
 </style>

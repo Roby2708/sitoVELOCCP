@@ -10,15 +10,18 @@ interface Props {
 const { meta, titolo } = Astro.props;
 ---
 
-<Interna meta={meta} stretta>
-  <h1>{titolo}</h1>
-  <div class="documento vetro"><slot /></div>
+<Interna meta={meta}>
+  <div class="foglio">
+    <h1>{titolo}</h1>
+    <div class="documento"><slot /></div>
+  </div>
 </Interna>
 
 <style>
   .documento {
     margin-top: 28px;
     padding: 24px 20px;
+    border-radius: var(--raggio-pannello);
     background: var(--superficie);
     overflow-wrap: anywhere;
   }
@@ -69,6 +72,27 @@ const { meta, titolo } = Astro.props;
   @media (min-width: 768px) {
     .documento {
       padding: 40px;
+    }
+  }
+
+  /* su computer il titolo resta accanto al testo, come nella pagina delle domande */
+  @media (min-width: 64em) {
+    .foglio {
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      align-items: start;
+      gap: 64px;
+    }
+
+    .documento {
+      margin: 0;
+    }
+  }
+
+  @media (min-width: 64em) and (min-height: 36em) {
+    h1 {
+      position: sticky;
+      top: calc(var(--altezza-barra) + 64px);
     }
   }
 </style>
