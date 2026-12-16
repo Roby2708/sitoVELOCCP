@@ -2,7 +2,7 @@
 import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { avviaSmtpFinto } from '../api/smtp-finto';
-import { PORTA_SMTP } from './indirizzi';
+import { PORTA_SMTP, SITO, SITO_SPENTO } from './indirizzi';
 
 const CARTELLA = join(import.meta.dirname, '../../test-results');
 const ARCHIVIO = join(CARTELLA, 'posta.jsonl');
@@ -14,6 +14,8 @@ export default async function avvia() {
     porta: PORTA_SMTP,
     alRicevimento: (e) => appendFileSync(ARCHIVIO, `${JSON.stringify({ a: e.a, grezzo: e.grezzo })}\n`),
   });
+  // La prima richiesta carica il codice del modulo: da /mnt/c è lenta e farebbe scadere le prove.
+  await Promise.all([SITO, SITO_SPENTO].map((s) => fetch(`${s}/api/demo`).then((r) => r.arrayBuffer())));
   return () => smtp.chiudi();
 }
 

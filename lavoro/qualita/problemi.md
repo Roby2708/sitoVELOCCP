@@ -23,13 +23,13 @@ Schermate in `schermate-problemi/`. Un problema si chiude solo dopo averlo ripro
 | 16 | Minore | frontend | Apostrofi diversi: ’ in privacy e cookie, ' nel resto del sito | Chiuso: riprovato |
 | 17 | Minore | backend, copywriter | Privacy: «in memoria per circa un'ora», ma senza nuovi invii i dati restano più a lungo | Chiuso: riprovato con una finestra breve |
 | 18 | Minore | copywriter | «Preparare il controllo»: «controllo» vuol dire ispezione solo in quella card, altrove è quello quotidiano | Chiuso: testo riletto in pagina |
-| 19 | Minore | frontend | Passi 1 e 2: stessi controlli con etichette diverse, e nel passo 2 l'ultima riga è tagliata a metà | Aperto |
+| 19 | Minore | frontend | Passi 1 e 2: stessi controlli con etichette diverse, e nel passo 2 l'ultima riga è tagliata a metà | Chiuso: riprovato a 390 e 1440 px |
 
 ## Controllo completo, giro 1 di 3: CONCLUSO il 16 dicembre 2026
 
-Nessun problema bloccante o grave aperto. Resta un minore, il 19.
+Nessun problema aperto.
 
-Le prove segnate A e B vengono da copie della notte (00:16 e 00:31). C è la versione finale, uguale al commit `92eefdf`.
+Le prove segnate A e B vengono da copie della notte (00:16 e 00:31). C è il commit `92eefdf`. La correzione del 19 è arrivata dopo: build e 318 prove su 318 rifatte anche lì, le altre no, perché cambia solo una schermata.
 
 | Prova | Copia | Risultato |
 |---|---|---|
@@ -50,6 +50,8 @@ Le prove segnate A e B vengono da copie della notte (00:16 e 00:31). C è la ver
 | Contrasti sui pixel di tutte le pagine | B | Almeno 4,59:1 a parte il banner, poi corretto; non ripetuti su C |
 
 **Due errori non confermati.** Su una copia delle 00:45, con il PC molto carico, due prove sono fallite una volta in WebKit: pagina demo non caricata in 45 secondi, e domanda «coperta» durante il giro con Tab. Ripetute 8 volte ciascuna: 16 su 16. Nelle due esecuzioni su C non sono tornate.
+
+**Prova «servizio email spento».** A `frontend`, da `/mnt/c` e con tutti i processi in parallelo, è scaduta 3 volte su 3. Ora i server si scaldano prima delle prove (`tests/sito/posta-finta.ts`). Riprovato solo su disco Linux, dove passava già.
 
 ### Prove non eseguite
 

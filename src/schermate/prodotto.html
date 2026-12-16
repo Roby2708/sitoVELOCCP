@@ -2382,10 +2382,14 @@
       if (vista === 'passo-3') ritaglio(schede[3], 392, 312);
       if (vista === 'passo-2') {
         // I controlli del cruscotto sul telefono, in ordine di orario: linee guida 7.5, le righe diventano un elenco.
+        // Come in Inizio: tre righe intere (il resto è in «Tutti») e la stessa etichetta per ciò che è da fare.
         const corpo = document.querySelector('.telw:not([hidden]) .tb');
         const righe = [...schede[2].querySelectorAll('tr')].slice(1)
           .sort((a, b) => a.cells[2].textContent.localeCompare(b.cells[2].textContent))
-          .map(({ cells: [nome, locale, , stato] }) => {
+          .slice(0, 3)
+          .map(({ cells: [nome, locale, finestra, stato] }) => {
+            const attesa = stato.querySelector('.bd.y span');
+            if (attesa) attesa.textContent = `da fare dalle ${finestra.textContent.trim().slice(0, 5)}`;
             const tipo = nome.querySelector('small').textContent.replace('·', '').trim();
             return `<div class="row"><div><b>${nome.querySelector('b').textContent}</b><small>${locale.textContent} · ${tipo}</small></div>${stato.innerHTML}</div>`;
           });

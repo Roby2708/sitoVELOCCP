@@ -43,5 +43,5 @@ Lo aggiorna solo il coordinatore. Stati: da fare, in corso, fatto, bloccato. «F
 | # | Chi | Compito | Dipende da | Stato |
 |---|---|---|---|---|
 | 4.1 | qualita | Prova completa, sezione B | fase 3 | giro 1 concluso: nessun bloccante o grave |
-| 4.2 | tutti | Correzioni, ognuno nei propri file | 4.1 | 7-18 chiusi; 19 (minore) in corso |
+| 4.2 | tutti | Correzioni, ognuno nei propri file | 4.1 | 1-19 tutti chiusi |
 | 4.3 | qualita | Riprova sulla versione finale | 4.2 | in corso |
