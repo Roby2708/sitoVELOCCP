@@ -34,6 +34,7 @@ import Icona from './Icona.astro';
         {funzioni.sempre.voci.map((v) => <li><Icona nome={v.icona} tono={v.icona === 'siren' ? 'rosso' : 'acciaio'} />{v.testo}</li>)}
       </ul>
     </div>
+    <slot />
   </div>
 </section>
 

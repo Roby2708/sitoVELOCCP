@@ -21,6 +21,41 @@ export const meta = {
       testo: 'veloCCP elenca i controlli del giorno e li registri dal telefono. Per ristoranti, bar e laboratori.',
     },
   },
+  servizi: {
+    titolo: 'Servizi: controlli, lotti, etichette e documenti HACCP | veloCCP',
+    descrizione:
+      'Guarda veloCCP al lavoro: controlli di oggi, temperature fuori limite, lotti ed etichette, food cost, documenti e preparazione all\'ispezione.',
+    condivisione: {
+      titolo: 'Guarda veloCCP al lavoro',
+      testo: 'Dai controlli di oggi all\'ispezione, sulle schermate del programma con dati di esempio.',
+    },
+  },
+  perChiE: {
+    titolo: 'Per titolari, responsabili HACCP, personale e consulenti | veloCCP',
+    descrizione:
+      'Che cosa vede in veloCCP chi gestisce il locale, chi segue l\'HACCP, chi lavora in cucina o in sala e il consulente con più aziende.',
+    condivisione: {
+      titolo: 'Ognuno trova il suo lavoro, secondo il ruolo',
+      testo: 'Titolare, responsabile HACCP, personale e consulente usano lo stesso programma.',
+    },
+  },
+  prezzi: {
+    titolo: 'Prezzi: il preventivo arriva con la demo | veloCCP',
+    descrizione: 'Ci dici che attività hai e quante sedi: prima vedi veloCCP, poi ricevi un preventivo scritto per il tuo caso.',
+    condivisione: {
+      titolo: 'Il preventivo lo ricevi con la demo',
+      testo: 'Prima vedi il programma, poi ricevi un prezzo scritto per la tua attività.',
+    },
+  },
+  domande: {
+    titolo: 'Domande frequenti su costi, tempi e dipendenti | veloCCP',
+    descrizione:
+      'Quanto costa, quanto tempo porta via, chi lo usa, che cosa succede fuori limite e che ruolo ha il consulente: le risposte su veloCCP.',
+    condivisione: {
+      titolo: 'Domande su veloCCP: costi, tempi e dipendenti',
+      testo: 'Le risposte alle domande che si fanno prima di chiedere una demo.',
+    },
+  },
   demo: {
     titolo: 'Richiedi una demo e un preventivo | veloCCP',
     descrizione:

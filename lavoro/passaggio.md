@@ -27,7 +27,11 @@ Aggiornato il 16/12/2026, ore 00:50. Sei il coordinatore: riparti da qui, non da
 - `npm audit`: 5 avvisi medi nella catena `css-what` → `svgo` → Astro. Da ricontrollare prima di pubblicare.
 
 ## Prossimo passo
-**16/12/2026, mattina: l'utente ha fermato i quattro agenti e cambiato direzione.** Il controllo finale 4.3 è interrotto e non va ripreso su questa versione. Si passa a un sito a più pagine (Home, Servizi, Per chi è, Prezzi, Domande) con barra in vetro come nel software. Servizi è una presentazione che parte con uno scroll e scorre da sola: descrizione da un lato, schermate vere con i clic dall'altro, e in fondo la richiesta di demo. Schermate da catturare nel software vero con dati finti. Contesto in `PRODUCT.md`. **Non si scrive codice finché l'utente non conferma il progetto e la durata delle scene.**
+**16/12/2026, mattina: l'utente ha fermato i quattro agenti e cambiato direzione.** Il controllo finale 4.3 è interrotto e non va ripreso su questa versione. Si passa a un sito a più pagine (Home, Servizi, Per chi è, Prezzi, Domande) con barra in vetro come nel software. Servizi è una presentazione che parte con uno scroll e scorre da sola: descrizione da un lato, schermate vere con i clic dall'altro, e in fondo la richiesta di demo. Schermate da catturare nel software vero con dati finti. Contesto in `PRODUCT.md`. **Progetto confermato: circa 40 secondi in tutto, sei scene** (controlli di oggi; fuori limite e non conformità; merce, lotti ed etichette; ricette e food cost; documenti e scadenze; preparazione all'ispezione). Il visitatore può sempre fermare la presentazione.
+
+- Lavoro sul ramo `piu-pagine`. Fatte: Home, Per chi è, Prezzi, Domande e barra in vetro. **Manca `/servizi/`**: i collegamenti ci sono già, la pagina no. Vanno poi aggiornati `tests/sito/`, che descrivono ancora la pagina unica.
+- Software vero: clonato in `~/softwarehaccp`, si avvia con `PATH=~/strumenti-veloccp/pnpm/node_modules/.bin:$PATH pnpm demo` (porta 5173, dati inventati). L'accesso come Marco lo fa l'utente nella finestra aperta da `~/strumenti-veloccp/cattura/accesso.mjs`: la password non la scriviamo noi. L'utente ha autorizzato i dati di prova che servono alle scene.
+- Il software mostra ancora il vecchio nome: nelle schermate va messo veloCCP.
 
 **Ripreso il 16/12/2026, ore 08:07, su richiesta dell'utente.** Il PC si era spento: i quattro agenti sono stati ricreati. La ripresa automatica è spenta: rimetterla solo se l'utente la chiede.
 

@@ -4,7 +4,7 @@ import { domande } from '@/content/domande.ts';
 ---
 
 <section class="domande" id="domande" aria-labelledby="titolo-domande">
-  <h2 class="titolo" id="titolo-domande">{domande.titolo}</h2>
+  <h1 class="titolo" id="titolo-domande">{domande.titolo}</h1>
   <div class="elenco vetro">
     {domande.voci.map((v) => (
       <details name="domande" id={`domanda-${v.id}`}>

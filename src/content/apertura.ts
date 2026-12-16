@@ -3,7 +3,7 @@ export const apertura = {
   testo:
     'Per ristoranti, bar e laboratori: veloCCP elenca i controlli del giorno e li registri dal telefono. Se un valore è fuori limite, la non conformità si apre da sola.',
   primario: { testo: 'Richiedi una demo', href: '/richiedi-demo/' },
-  secondario: { testo: 'Guarda come funziona', href: '#come-funziona' },
+  secondario: { testo: 'Guarda veloCCP al lavoro', href: '/servizi/' },
   giornata: {
     fatti: '9 controlli fatti',
     mancanti: '7 da fare dalle 23:00',

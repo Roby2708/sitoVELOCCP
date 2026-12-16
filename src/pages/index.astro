@@ -3,12 +3,8 @@ import { funzioni } from '@/content/funzioni.ts';
 import { meta } from '@/content/meta.ts';
 import Pagina from '@/layouts/Pagina.astro';
 import Apertura from '@/components/Apertura.astro';
-import ComeFunziona from '@/components/ComeFunziona.astro';
-import Domande from '@/components/Domande.astro';
 import Funzioni from '@/components/Funzioni.astro';
 import Invito from '@/components/Invito.astro';
-import PerChiE from '@/components/PerChiE.astro';
-import Prezzi from '@/components/Prezzi.astro';
 
 // Solo ciò che si legge nella pagina: niente prezzi, voti o ragione sociale finché non ci sono.
 const dati = {
@@ -27,14 +23,5 @@ const dati = {
 <Pagina meta={meta.home} primarioInVista>
   <script slot="testa" type="application/ld+json" is:inline set:html={JSON.stringify(dati).replace(/</g, '\\u003c')} />
   <Apertura />
-  <Funzioni />
-  <ComeFunziona />
-  <PerChiE />
-  <Prezzi />
-  <div class="sezione sezione-sfumata">
-    <div class="contenitore">
-      <Domande />
-      <Invito />
-    </div>
-  </div>
+  <Funzioni><Invito /></Funzioni>
 </Pagina>

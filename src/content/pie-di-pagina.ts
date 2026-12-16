@@ -6,11 +6,10 @@ export const pieDiPagina = {
     {
       titolo: 'Il programma',
       voci: [
-        { testo: 'Funzioni', href: '/#funzioni' },
-        { testo: 'Come funziona', href: '/#come-funziona' },
-        { testo: 'Per chi è', href: '/#per-chi-e' },
-        { testo: 'Prezzi', href: '/#prezzi' },
-        { testo: 'Domande', href: '/#domande' },
+        { testo: 'Servizi', href: '/servizi/' },
+        { testo: 'Per chi è', href: '/per-chi-e/' },
+        { testo: 'Prezzi', href: '/prezzi/' },
+        { testo: 'Domande', href: '/domande/' },
       ],
     },
     {

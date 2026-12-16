@@ -9,16 +9,16 @@ import Pulsante from './Pulsante.astro';
 const { consulente } = perChiE;
 ---
 
-<section class="sezione sezione-sfumata" id="per-chi-e" aria-labelledby="titolo-per-chi-e">
+<section class="sezione sezione-sfumata prima" id="per-chi-e" aria-labelledby="titolo-per-chi-e">
   <div class="contenitore">
-    <h2 class="titolo" id="titolo-per-chi-e">{perChiE.titolo}</h2>
+    <h1 class="titolo" id="titolo-per-chi-e">{perChiE.titolo}</h1>
     <p class="introduzione">{perChiE.testo}</p>
 
     <ul class="ruoli vetro">
       {perChiE.ruoli.map((r) => (
         <li>
           <p class="ruolo"><Icona nome={r.icona} />{r.ruolo}</p>
-          <h3 class="titolo-card">{r.titolo}</h3>
+          <h2 class="titolo-card">{r.titolo}</h2>
           <p class="testo">{r.testo}</p>
         </li>
       ))}
@@ -27,7 +27,7 @@ const { consulente } = perChiE;
     <div class="consulente">
       <div class="testi">
         <p class="ruolo"><Icona nome={consulente.icona} />{consulente.ruolo}</p>
-        <h3>{consulente.titolo}</h3>
+        <h2>{consulente.titolo}</h2>
         <p class="testo">{consulente.testo}</p>
         <ul class="punti">
           {consulente.punti.map((p) => <li><Check size={20} stroke-width={2.4} aria-hidden="true" />{p}</li>)}
@@ -38,6 +38,7 @@ const { consulente } = perChiE;
         <Picture src={profilo} formats={['avif', 'webp']} fallbackFormat="webp" widths={[400, 600, 800, 1020]} sizes="min(100vw - 48px, 384px)" quality={74} alt={consulente.altMenu} />
       </div>
     </div>
+    <slot />
   </div>
 </section>
 
@@ -67,7 +68,7 @@ const { consulente } = perChiE;
     color: var(--testo-secondario);
   }
 
-  .ruoli h3 {
+  .ruoli h2 {
     margin-top: 16px;
   }
 
@@ -87,7 +88,7 @@ const { consulente } = perChiE;
     overflow-wrap: break-word;
   }
 
-  .consulente h3 {
+  .consulente h2 {
     max-width: 18em;
     margin-top: 16px;
     font: var(--titolo-sezione);

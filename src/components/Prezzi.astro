@@ -6,18 +6,18 @@ import Pulsante from './Pulsante.astro';
 const { piani } = prezzi;
 ---
 
-<section class="sezione sezione-bianca" id="prezzi" aria-labelledby="titolo-prezzi">
+<section class="sezione sezione-sfumata prima" id="prezzi" aria-labelledby="titolo-prezzi">
   <div class="contenitore">
     <div class="due">
       <div class="testi">
-        <h2 class="titolo" id="titolo-prezzi">{prezzi.titolo}</h2>
+        <h1 class="titolo" id="titolo-prezzi">{prezzi.titolo}</h1>
         <p class="introduzione">{prezzi.testo}</p>
         <Pulsante href={prezzi.pulsante.href} data-primario>{prezzi.pulsante.testo}</Pulsante>
       </div>
       <ol>
         {prezzi.passi.map((p) => (
           <li>
-            <h3 class="titolo-card">{p.titolo}</h3>
+            <h2 class="titolo-card">{p.titolo}</h2>
             <p>{p.testo}</p>
           </li>
         ))}

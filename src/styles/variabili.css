@@ -75,10 +75,11 @@
   /* vetro */
   --vetro-scheda: rgb(255 255 255 / 0.72);
   --vetro-pannello: rgb(255 255 255 / 0.86);
-  /* Più pieni del 72% e 86% delle linee guida: sotto scorre del testo, e le voci devono
-     leggersi anche nei browser che non disegnano la sfocatura. */
-  --vetro-barra: rgb(255 255 255 / 0.88);
+  /* Senza sfocatura sotto la barra si leggerebbe il testo che scorre: qui i valori pieni,
+     più sotto quelli del programma (72% e 86%) per i browser che la disegnano. */
+  --vetro-barra: rgb(255 255 255 / 0.94);
   --vetro-menu: rgb(255 255 255 / 0.96);
+  --vetro-voce: linear-gradient(180deg, rgb(255 255 255 / 0.95), rgb(255 255 255 / 0.6));
   --vetro-bordo: rgb(255 255 255 / 0.85);
   --vetro-sfocatura: 18px;
   --vetro-sfocatura-forte: 28px;
@@ -87,8 +88,12 @@
 
   /* ombre */
   --filo-vetro: inset 0 0 0 1px var(--vetro-bordo);
+  /* spessore del vetro: luce piena in alto, riflesso ghiaccio in basso */
+  --spessore-vetro: inset 0 1.5px 1px rgb(255 255 255 / 0.95), inset 0 -8px 12px -10px rgb(95 152 191 / 0.5);
+  --ombra-voce: inset 0 1px 0 var(--superficie), inset 0 0 0 1px rgb(39 81 134 / 0.1), 0 4px 10px -6px rgb(39 81 134 / 0.5);
   --ombra-scheda: 0 12px 28px -18px rgb(39 81 134 / 0.4);
   --ombra-pannello: 0 24px 48px -16px rgb(16 41 74 / 0.45);
+  --ombra-pannello-tenue: 0 16px 32px -20px rgb(16 41 74 / 0.5);
   --ombra-banner: inset 0 1px 0 rgb(255 255 255 / 0.25), 0 20px 38px -20px rgb(39 81 134 / 0.85);
   --luce-riquadro: inset 0 1px 0 rgb(255 255 255 / 0.55);
   --ombra-primario: inset 0 1px 0 rgb(255 255 255 / 0.28), 0 8px 16px -10px rgb(39 81 134 / 0.9);
@@ -141,6 +146,13 @@
   }
 }
 
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  :root {
+    --vetro-barra: rgb(255 255 255 / 0.72);
+    --vetro-menu: rgb(255 255 255 / 0.86);
+  }
+}
+
 /* Meno trasparenza, e stampa: superfici piene, nessuna sfocatura. */
 @media (prefers-reduced-transparency: reduce) {
   :root {
@@ -149,6 +161,8 @@
     --vetro-barra: var(--superficie);
     --vetro-menu: var(--superficie);
     --vetro-bordo: var(--bordo);
+    --spessore-vetro: inset 0 0 0 0 transparent;
+    --vetro-voce: var(--superficie-tenue);
     --filtro-barra: none;
     --filtro-pannello: none;
   }
@@ -164,6 +178,8 @@
     --vetro-barra: var(--superficie);
     --vetro-menu: var(--superficie);
     --vetro-bordo: var(--bordo);
+    --spessore-vetro: inset 0 0 0 0 transparent;
+    --vetro-voce: var(--superficie-tenue);
     --filtro-barra: none;
     --filtro-pannello: none;
   }

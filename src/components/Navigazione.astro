@@ -7,6 +7,7 @@ import Pulsante from './Pulsante.astro';
 const { voci, demo, accedi } = navigazione;
 // Nella pagina della demo il collegamento porterebbe dove si è già.
 const inDemo = Astro.url.pathname.startsWith(demo.href);
+const qui = (href: string) => (Astro.url.pathname.replace(/\/?$/, '/') === href ? ('page' as const) : undefined);
 
 // L'indirizzo dell'app non è deciso: finché PUBLIC_APP_URL manca, «Accedi» non porta da nessuna parte.
 const app: string | undefined = import.meta.env.PUBLIC_APP_URL || undefined;
@@ -19,7 +20,14 @@ const app: string | undefined = import.meta.env.PUBLIC_APP_URL || undefined;
     <a class="marchio" href="/" aria-label={navigazione.marchio}><Logo altezza={28} /></a>
 
     <ul class="voci">
-      {voci.map((v) => <li><a href={v.href}>{v.testo}</a></li>)}
+      {voci.map((v) => (
+        <li>
+          <a href={v.href} aria-current={qui(v.href)}>
+            {qui(v.href) && <span class="pillola" />}
+            <span>{v.testo}</span>
+          </a>
+        </li>
+      ))}
     </ul>
 
     <div class="azioni">
@@ -38,7 +46,7 @@ const app: string | undefined = import.meta.env.PUBLIC_APP_URL || undefined;
       <X size={22} stroke-width={2} aria-hidden="true" />
     </button>
     <ul>
-      {voci.map((v) => <li><a href={v.href}>{v.testo}</a></li>)}
+      {voci.map((v) => <li><a href={v.href} aria-current={qui(v.href)}>{v.testo}</a></li>)}
       {!inDemo && <li><a href={demo.href}>{demo.testo}</a></li>}
       <li class="stacco"><a href={app}>{accedi}</a></li>
     </ul>
@@ -117,7 +125,7 @@ const app: string | undefined = import.meta.env.PUBLIC_APP_URL || undefined;
     background: var(--vetro-barra);
     -webkit-backdrop-filter: var(--filtro-barra);
     backdrop-filter: var(--filtro-barra);
-    box-shadow: var(--filo-vetro), var(--ombra-scheda);
+    box-shadow: var(--spessore-vetro), var(--filo-vetro), var(--ombra-pannello-tenue);
   }
 
   .marchio {
@@ -147,6 +155,33 @@ const app: string | undefined = import.meta.env.PUBLIC_APP_URL || undefined;
     font-weight: 550;
     color: var(--testo-fantasma);
     text-decoration: none;
+  }
+
+  .voci a {
+    position: relative;
+  }
+
+  .voci a > span:last-child {
+    position: relative;
+  }
+
+  .pillola {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: var(--vetro-voce);
+    box-shadow: var(--ombra-voce);
+    view-transition-name: voce-attiva;
+  }
+
+  .voci a[aria-current],
+  .pannello a[aria-current] {
+    color: var(--primario);
+  }
+
+  .pannello a[aria-current] {
+    background: var(--passaggio);
+    font-weight: 650;
   }
 
   .voci a:hover,
@@ -203,7 +238,7 @@ const app: string | undefined = import.meta.env.PUBLIC_APP_URL || undefined;
     background: var(--vetro-menu);
     -webkit-backdrop-filter: var(--filtro-pannello);
     backdrop-filter: var(--filtro-pannello);
-    box-shadow: var(--filo-vetro), var(--ombra-pannello);
+    box-shadow: var(--spessore-vetro), var(--filo-vetro), var(--ombra-pannello);
     opacity: 0;
     transform: translateY(-8px);
     transition:

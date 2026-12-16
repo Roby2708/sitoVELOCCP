@@ -93,6 +93,14 @@ ul {
   background: var(--sfondo-sezione);
 }
 
+/* Prima sezione di una pagina: lo sfondo con le luci parte dietro la barra in vetro. */
+.prima {
+  min-height: 72svh;
+  margin-top: calc(-1 * (var(--altezza-barra) + 12px));
+  padding-top: calc(var(--altezza-barra) + 12px + 48px);
+  background: var(--sfondo-pagina);
+}
+
 .sezione-bianca {
   background: var(--superficie);
 }
@@ -123,6 +131,16 @@ ul {
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  /* Tra una pagina e l'altra la barra resta ferma e la pillola della voce attiva si sposta. */
+  @view-transition {
+    navigation: auto;
+  }
+
+  ::view-transition-group(voce-attiva) {
+    animation-duration: 360ms;
+    animation-timing-function: var(--andamento);
+  }
+
   html {
     scroll-behavior: smooth;
   }
