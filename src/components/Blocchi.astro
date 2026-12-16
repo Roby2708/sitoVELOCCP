@@ -22,7 +22,7 @@ const etichette = voce('etichette');
       <p>{controlli.testo}</p>
     </div>
   </div>
-  <div class="campo elenco lastra blu curva">
+  <div class="campo lastra blu curva">
     <Ritaglio src={daFare} alt={controlli.alt} largo={400} class="lista" />
     <Ritaglio src={neiLimiti} largo={320} class="tastierino" />
   </div>
@@ -77,11 +77,11 @@ const etichette = voce('etichette');
   }
 
   .testi {
-    padding-block: 40px;
+    padding-block: 48px;
   }
 
   .campo {
-    height: 456px;
+    height: 480px;
     padding: 0;
   }
 
@@ -102,41 +102,32 @@ const etichette = voce('etichette');
     position: absolute;
   }
 
-  /* Gli orari sono ciò di cui parla il testo: il tastierino sta sotto l'elenco e ne tocca appena il bordo. */
-  .elenco {
-    height: auto;
-    padding: 28px 16px 0 20px;
-  }
-
-  .elenco :global(.ritaglio) {
-    position: relative;
-  }
-
-  /* su telefono cinque righe: elenco e tastierino stanno in una schermata con il testo */
-  .elenco :global(.lista) {
-    aspect-ratio: 894 / 908;
-    width: 86%;
+  .campo :global(.lista) {
+    top: 28px;
+    left: 20px;
+    width: 80%;
     max-width: 400px;
   }
 
-  .elenco :global(.tastierino) {
-    width: 64%;
+  .campo :global(.tastierino) {
+    right: 16px;
+    bottom: -56px;
+    width: 60%;
     max-width: 320px;
-    margin: -6px 0 -100px auto;
   }
 
   .campo :global(.valore) {
     top: 32px;
     left: 20px;
     width: 82%;
-    max-width: 380px;
+    max-width: 520px;
   }
 
   .campo :global(.azione) {
     right: 16px;
     bottom: 28px;
     width: 84%;
-    max-width: 300px;
+    max-width: 400px;
   }
 
   .etichette {
@@ -159,51 +150,30 @@ const etichette = voce('etichette');
   }
 
   .pezzi :global(.scheda) {
-    /* su telefono bastano due lotti: il terzo finisce sotto l'etichetta */
-    aspect-ratio: 896 / 620;
     width: 100%;
     max-width: 420px;
     margin-left: auto;
   }
 
-  /* @media e non @container: qui cambia anche l'altezza della lastra, che non può misurare se stessa */
-  @media (min-width: 37.5em) {
-    .elenco {
-      height: 480px;
-      padding: 0;
-    }
-
-    .elenco :global(.ritaglio) {
-      position: absolute;
-    }
-
-    .elenco :global(.lista) {
-      aspect-ratio: auto;
-      top: 28px;
-      left: 7%;
-      width: 48%;
-      max-width: 350px;
-    }
-
-    .elenco :global(.tastierino) {
-      right: 7%;
-      bottom: -40px;
-      width: 40%;
-      margin: 0;
-    }
-  }
-
   @container lastra (width >= 34em) {
+    .campo :global(.lista) {
+      left: 8%;
+      width: 48%;
+    }
+
+    .campo :global(.tastierino) {
+      right: 8%;
+      width: 40%;
+    }
+
     .campo :global(.valore) {
       left: 8%;
-      width: 52%;
-      max-width: 520px;
+      width: 62%;
     }
 
     .campo :global(.azione) {
       right: 8%;
-      width: max(42%, 290px);
-      max-width: 400px;
+      width: 48%;
     }
   }
 
@@ -234,43 +204,24 @@ const etichette = voce('etichette');
 
     .campo {
       height: auto;
-      min-height: 576px;
+      min-height: 592px;
     }
 
-    /* affiancati: il tastierino copre le frecce dell'elenco, mai gli orari */
-    .elenco {
-      height: auto;
-      padding: 0;
+    .campo :global(.lista) {
+      top: 56px;
     }
 
-    .elenco :global(.ritaglio) {
-      position: absolute;
-    }
-
-    .elenco :global(.lista) {
-      top: 48px;
-      left: 6%;
-      width: 52%;
-      max-width: 400px;
-    }
-
-    .elenco :global(.tastierino) {
-      right: 6%;
-      bottom: 40px;
-      width: 40%;
-      margin: 0;
+    .campo :global(.tastierino) {
+      bottom: 48px;
     }
 
     .campo :global(.valore) {
       top: 48px;
-      width: 62%;
-      max-width: 520px;
     }
 
     .campo :global(.azione) {
       bottom: 48px;
-      width: max(46%, 340px);
-      max-width: 400px;
+      width: 46%;
     }
 
     .etichette .contenitore {
@@ -281,17 +232,12 @@ const etichette = voce('etichette');
     }
 
     .etichette {
-      padding-top: 48px;
+      padding-top: 72px;
     }
 
     .pezzi {
       margin-top: 0;
-      padding-bottom: 48px;
-    }
-
-    .pezzi :global(.scheda) {
-      aspect-ratio: auto;
-      max-width: 380px;
+      padding-bottom: 56px;
     }
   }
 </style>

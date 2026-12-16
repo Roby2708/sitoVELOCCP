@@ -2,8 +2,7 @@
 // Il momento forte a metà Home: il campo blu pieno con una pagina intera del programma.
 import { Picture } from 'astro:assets';
 import { funzioni } from '@/content/funzioni.ts';
-import computer from '@/schermate/servizi/documenti-computer-1.webp';
-import telefono from '@/schermate/servizi/documenti-telefono-1.webp';
+import documenti from '@/schermate/documenti.png';
 ---
 
 <section class="fascia lastra blu" aria-labelledby="titolo-fascia">
@@ -11,8 +10,7 @@ import telefono from '@/schermate/servizi/documenti-telefono-1.webp';
     <h2 class="gigante" id="titolo-fascia">{funzioni.titolo}</h2>
     <p>{funzioni.testo}</p>
     <div class="schermo" role="img" aria-label={funzioni.altDocumenti}>
-      <Picture class="computer" src={computer} formats={['avif', 'webp']} fallbackFormat="webp" widths={[960, 1280, 2048]} sizes="(min-width: 1440px) 1260px, 90vw" quality={76} alt="" />
-      <Picture class="telefono" src={telefono} formats={['avif', 'webp']} fallbackFormat="webp" widths={[480, 720, 975]} sizes="min(100vw - 72px, 340px)" quality={76} alt="" />
+      <Picture src={documenti} formats={['avif', 'webp']} fallbackFormat="webp" widths={[640, 960, 1280, 1920, 2560]} sizes="(min-width: 1440px) 1288px, 160vw" quality={72} alt="" />
     </div>
   </div>
 </section>
@@ -28,73 +26,37 @@ import telefono from '@/schermate/servizi/documenti-telefono-1.webp';
 
   p {
     max-width: 36rem;
-    margin-top: 16px;
+    margin-top: 20px;
     font: var(--testo-introduttivo);
   }
 
-  /* la pagina da telefono su telefono, quella da computer sugli altri: ognuna alla sua misura */
   .schermo {
     overflow: hidden;
-    width: min(100%, 356px);
-    height: clamp(280px, 100svh - 30rem, 460px);
-    margin: 28px auto 0;
+    height: 352px;
+    margin-top: 40px;
     padding: 8px 8px 0;
     border-radius: var(--raggio-pannello) var(--raggio-pannello) 0 0;
-    background: var(--blu-notte);
-    box-shadow: var(--ombra-pannello);
+    background: var(--vetro-riflesso);
   }
 
+  /* su telefono la pagina resta leggibile: se ne vede l'angolo in alto, menu e archivio */
   .schermo :global(img) {
-    width: 100%;
+    width: 240%;
+    max-width: none;
     height: auto;
-    border-radius: var(--raggio-scheda) var(--raggio-scheda) 0 0;
-  }
-
-  .schermo :global(.computer) {
-    display: none;
+    border-radius: var(--raggio-scheda) 0 0;
   }
 
   @media (min-width: 768px) {
     .schermo {
-      width: auto;
-      height: clamp(280px, 100svh - 27rem, min(50vw, 600px));
-      margin-top: 40px;
+      height: min(50vw, 704px);
+      margin-top: 64px;
       padding: 14px 14px 0;
-      background: var(--vetro-riflesso);
-      box-shadow: none;
     }
 
-    .schermo :global(.computer) {
-      display: block;
-    }
-
-    .schermo :global(.telefono) {
-      display: none;
-    }
-  }
-
-  /* titolo e testo affiancati, come nell'apertura: lo spazio risparmiato va alla schermata */
-  @container lastra (width >= 64em) {
-    .contenitore {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 22rem);
-      align-items: end;
-      gap: 0 48px;
-    }
-
-    .schermo {
-      grid-column: 1 / -1;
-    }
-  }
-
-  @media (min-width: 64em) {
-    .fascia {
-      padding-top: 64px;
-    }
-
-    .schermo {
-      width: min(100%, 1100px);
-      margin-inline: auto;
+    .schermo :global(img) {
+      width: 100%;
+      border-radius: var(--raggio-scheda) var(--raggio-scheda) 0 0;
     }
   }
 </style>

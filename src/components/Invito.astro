@@ -1,21 +1,20 @@
 ---
-// La chiusura della pagina. Il messaggio è lo stesso, la composizione cambia da pagina a pagina.
+// La chiusura delle pagine interne. Quella della Home è in InvitoHome.astro.
 import { Picture } from 'astro:assets';
 import { invito } from '@/content/invito.ts';
 import menu from '@/schermate/vere/menu-telefono.webp';
-import ispezione from '@/schermate/servizi/ispezione-telefono-4.webp';
 import Pulsante from './Pulsante.astro';
 
 interface Props {
-  /** `ispezione`: fondo chiaro, telefono appoggiato al bordo. `telefono`: campo blu con il menu. `sola`: solo parole. */
-  forma: 'ispezione' | 'telefono' | 'sola';
+  /** `telefono`: campo blu con il menu. `sola`: solo parole. */
+  forma: 'telefono' | 'sola';
   testi?: { titolo: string; testo: string };
 }
 const { forma, testi = invito } = Astro.props;
 const suBlu = forma === 'telefono';
 ---
 
-<section class:list={['invito lastra', forma, suBlu ? 'blu' : forma === 'sola' ? 'ghiaccio' : 'cielo']} aria-labelledby="titolo-invito">
+<section class:list={['invito lastra', forma, suBlu ? 'blu' : 'ghiaccio']} aria-labelledby="titolo-invito">
   <div class="contenitore">
     <div class="parole">
       <h2 class="gigante" id="titolo-invito">{testi.titolo}</h2>
@@ -23,10 +22,10 @@ const suBlu = forma === 'telefono';
       <Pulsante tipo={suBlu ? 'su-banner' : 'primario'} href={invito.pulsante.href} data-primario>{invito.pulsante.testo}</Pulsante>
     </div>
   </div>
-  {/* Il menu è un ornamento: è già descritto altrove. L'ispezione si vede solo qui. */}
-  {forma !== 'sola' && (
-    <div class="foto" {...(suBlu ? { 'aria-hidden': 'true' } : { role: 'img', 'aria-label': invito.alt })}>
-      <Picture src={suBlu ? menu : ispezione} formats={['avif', 'webp']} fallbackFormat="webp" widths={[320, 480, 720, 960]} sizes="(min-width: 64em) 400px, min(100vw - 72px, 340px)" quality={74} alt="" />
+  {/* Ornamento: il menu è già descritto altrove. */}
+  {suBlu && (
+    <div class="foto" aria-hidden="true">
+      <Picture src={menu} formats={['avif', 'webp']} fallbackFormat="webp" widths={[320, 480, 720, 960]} sizes="(min-width: 64em) 400px, min(100vw - 72px, 340px)" quality={74} alt="" />
     </div>
   )}
 </section>
@@ -68,24 +67,11 @@ const suBlu = forma === 'telefono';
     border-radius: var(--raggio-scheda) var(--raggio-scheda) 0 0;
   }
 
-  .ispezione {
-    padding-bottom: 0;
-  }
-
   .telefono .foto {
     display: none;
   }
 
   @media (min-width: 64em) {
-    .ispezione {
-      min-height: 40rem;
-      padding-bottom: var(--aria-lastra);
-    }
-
-    .ispezione .parole {
-      max-width: 56%;
-    }
-
     .telefono .parole {
       max-width: 62%;
     }
@@ -102,11 +88,6 @@ const suBlu = forma === 'telefono';
     .telefono .foto {
       top: 72px;
       width: 340px;
-    }
-
-    .ispezione .foto {
-      bottom: 0;
-      width: 400px;
     }
   }
 </style>

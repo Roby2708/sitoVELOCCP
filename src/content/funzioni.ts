@@ -5,7 +5,7 @@ export const funzioni = {
   altMenu:
     'Menu di veloCCP sul computer, con tutte le voci divise in cinque gruppi: Oggi, Produzione e lotti, Prodotti ed etichette, Piano e documenti, Verifiche e manutenzioni.',
   altDocumenti:
-    'Pagina «Documenti», con dati di esempio: 9 documenti divisi per tipo, tra cui contratti e servizi, manuale HACCP e piani di autocontrollo. Un contratto è in scadenza.',
+    "Pagina «Documenti» sul computer, con dati di esempio: l'archivio diviso per tipo, l'avviso di un contratto in scadenza e i documenti modificati di recente, con versione e scadenza.",
   /** Sopra le sei righe: scadenze, lotti, food cost, documenti, attrezzature, ispezione. */
   altreFunzioni: 'Nello stesso menu trovi anche',
   card: [

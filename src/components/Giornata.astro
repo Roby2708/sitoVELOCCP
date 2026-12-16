@@ -1,12 +1,12 @@
 ---
-// I 22 controlli della giornata di esempio, gli stessi che si leggono nelle schermate sotto:
-// 11 fatti e 11 ancora da fare.
+// I 16 controlli della giornata di esempio, gli stessi che si leggono nelle schermate sotto:
+// 9 fatti e 7 ancora da fare, dalle 23:00.
 import { Check, Clock } from '@lucide/astro';
 
 import { apertura } from '@/content/apertura.ts';
 
-const fatti = 11;
-const mancanti = 11;
+const fatti = 9;
+const mancanti = 7;
 const testi = apertura.giornata;
 ---
 
@@ -28,7 +28,7 @@ const testi = apertura.giornata;
 <style>
   .giornata {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 9fr 11fr;
     align-items: end;
   }
 
@@ -101,8 +101,8 @@ const testi = apertura.giornata;
   }
 
   .mancano .segno {
-    width: calc(100% - 2px);
-    height: 28px;
+    width: calc(100% - 4px);
+    height: 32px;
     margin-inline: auto;
     color: var(--attenzione);
     background: var(--attenzione-fondo);
@@ -110,11 +110,15 @@ const testi = apertura.giornata;
   }
 
   .mancano .segno :global(svg) {
-    width: 11px;
-    height: 11px;
+    width: 16px;
+    height: 16px;
   }
 
   @media (min-width: 768px) {
+    .giornata {
+      grid-template-columns: 1fr 1fr;
+    }
+
     .etichetta {
       font-size: 1rem;
     }
@@ -134,8 +138,8 @@ const testi = apertura.giornata;
     }
 
     .mancano .segno {
-      width: calc(100% - 10px);
-      height: 36px;
+      width: calc(100% - 14px);
+      height: 40px;
     }
 
     .mancano .segno :global(svg) {
@@ -156,7 +160,7 @@ const testi = apertura.giornata;
     }
 
     .mancano .segno {
-      animation: spunta 320ms var(--andamento) calc(860ms + var(--n, 0) * 40ms) backwards;
+      animation: spunta 320ms var(--andamento) calc(780ms + var(--n, 0) * 45ms) backwards;
     }
 
     .segno:nth-child(2) {
@@ -189,14 +193,6 @@ const testi = apertura.giornata;
 
     .segno:nth-child(9) {
       --n: 8;
-    }
-
-    .segno:nth-child(10) {
-      --n: 9;
-    }
-
-    .segno:nth-child(11) {
-      --n: 10;
     }
   }
 
