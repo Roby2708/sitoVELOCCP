@@ -102,6 +102,27 @@ const voci = funzioni.card.flatMap((c) => (c.id in ritagli ? [{ ...c, ritaglio: 
     });
   });
 
+  // Anche chi sta leggendo la descrizione ferma il giro; un clic lì o sull'immagine lo ferma del tutto.
+  // Sopra l'immagine invece continua: il mouse ci finisce spesso solo scorrendo la pagina.
+  for (const v of voci) {
+    const testo = v.querySelector<HTMLElement>('.testo')!;
+    testo.addEventListener('pointerenter', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      sopra = true;
+      riparti();
+    });
+    testo.addEventListener('pointerleave', () => {
+      sopra = false;
+      riparti();
+    });
+    for (const parte of [testo, v.querySelector('.vista')!]) {
+      parte.addEventListener('click', () => {
+        scelta = true;
+        riparti();
+      });
+    }
+  }
+
   new IntersectionObserver(
     ([e]) => {
       inVista = e!.isIntersecting;
