@@ -66,3 +66,27 @@ L'utente ha chiesto una ristrutturazione grafica di tutto il sito, «per renderl
 - Le foto del template sono in `~/strumenti-veloccp/riferimento-lighter/`, fuori dal repository.
 - Secondo riferimento chiesto dall'utente: Agently (agentlyy.framer.ai), foto in `~/strumenti-veloccp/riferimento-agently/`.
 - La versione precedente è intatta nel ramo `piu-pagine`.
+
+## Punto della situazione, 16/12/2026 ore 13:40 (PC in sospensione, possibile riavvio)
+
+**Ramo attivo: `nuova-grafica`**, su GitHub. `piu-pagine` ha la grafica precedente, `main` la versione a pagina unica. Niente è pubblicato.
+
+Fatto:
+- Nuova grafica su tutte le pagine (Lighter e Agently come riferimenti, stile veloCCP), commit `02d2728`. Aperta all'utente: **si aspetta il suo parere**.
+- Servizi con le regole volute dall'utente: parte al primo scroll, gesti senza effetto, solo «Salta», testi dal basso verso l'alto, circa 42 secondi.
+- `frontend`: 491 prove passate nei tre browser. `backend`: 82 richieste su 82 arrivate; tetto di 30 conferme all'ora. `copywriter`: testi fermi.
+
+Da fare:
+1. `qualita`: finire Home, Per chi è e Servizi sulla versione finale (Lighthouse, axe, contrasti, problemi 4, 5 e 6). Stato in `lavoro/qualita/problemi.md`.
+2. Revisione finale di impeccable (`impeccable-finish-reviewer`), poi `DESIGN.md` con `impeccable-documenter`. Il rilevatore segnala soprattutto `src/schermate/prodotto.html`, che è il modello delle schermate e non una pagina del sito.
+3. `backend`: segnalare nei log se il servizio di posta accetta solo uno dei due destinatari (oggi non succede niente).
+4. Unire `nuova-grafica` in `main` solo dopo il sì dell'utente.
+5. Dati dell'utente ancora mancanti: vedi `lavoro/da-definire.md`.
+
+Per ripartire dopo un riavvio:
+- Gli agenti non ci sono più: si ricreano da `.claude/agents/`. `frontend` usa Fable (`model: fable`); gli altri il modello normale. Skill assegnate: frontend `impeccable`, copywriter `impeccable clarify` e `seo`, qualita `e2e-testing` e `accessibility`, backend `ecc-security-review`.
+- Ognuno tocca solo i propri file; commit e push li fa il coordinatore.
+- Anteprima: copiare il progetto fuori da `/mnt/c`, `npm ci`, `npm run build`, poi `HOST=127.0.0.1 PORT=4400 npm start`. Le copie in `/tmp` si perdono.
+- Riferimenti grafici in `~/strumenti-veloccp/riferimento-lighter/` e `riferimento-agently/`; strumenti per le schermate in `~/strumenti-veloccp/cattura/`. Non sono su GitHub, ma restano sul disco.
+- Demo del software: `cd ~/softwarehaccp && PATH=~/strumenti-veloccp/pnpm/node_modules/.bin:$PATH pnpm demo`. Serve solo per nuove schermate.
+- L'aggiornamento automatico di Claude Code è fallito: `claude update` a sessioni chiuse.
