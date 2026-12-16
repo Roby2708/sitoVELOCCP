@@ -5,13 +5,36 @@ Un problema si chiude solo dopo averlo riprovato.
 
 | # | Gravità | A chi | Problema | Stato |
 |---|---|---|---|---|
-| 7 | Minore | frontend | Home tra 400 e 560 px circa e tra 1024 e 1040 px: il tastierino copre gli orari di «Da fare» | Aperto |
+| 10 | Minore | copywriter, con frontend per il posto | Per chi è: non c'è scritto in pagina che dati e valori sono di esempio | Aperto |
+| 9 | Grave | frontend | Per chi è: tra i clienti della schermata c'è «Zafferano Bistrot», che sembra un locale vero | Aperto |
+| 8 | Minore | copywriter | Home e Per chi è: testi alternativi che descrivono parti tagliate delle schermate | Aperto |
+| 7 | Minore | frontend | Home tra 400 e 560 px circa e tra 1024 e 1040 px: il tastierino copre gli orari di «Da fare» | Corretto e riprovato sulla versione delle 16:44; da riprovare in `7b8f54e`, dove `Blocchi.astro` è tornato indietro |
 | 6 | Minore | copywriter, con frontend per i ritagli | Home: in tre punti l'immagine non conferma il testo accanto | Chiuso: riprovati i tre punti e i testi alternativi |
 | 5 | Minore | frontend | Home: bordi interrotti negli angoli di etichetta e azione correttiva | Chiuso: riprovato, bordi interi |
 | 4 | Minore | frontend | Home su telefono: ritagli di lotti e scadenze troppo piccoli per leggerli | Chiuso: riprovato a 360, 390 e 1440 px |
 | 1 | Minore | frontend | Servizi: a fine corsa «Riprendi» si vede ma non fa niente | Chiuso: riprovato nei tre browser; poi il pulsante è stato tolto |
 | 2 | Grave | frontend | Servizi: se lo script non si carica, le sei scene restano vuote | Chiuso: riprovato nei tre browser |
 | 3 | Minore | frontend | Servizi: il codice QR nelle schermate porta a `localhost:5173` | Chiuso: riletto nelle sei schermate, ora contiene «Etichetta di esempio» |
+
+## Giro 4, 16 dicembre 2026: INTERROTTO
+
+Provata la versione delle 16:44 (poi commit `6da18a8`). Alle 17:08 il commit `7b8f54e` ha riportato la Home alla versione di prima, tranne l'elenco che scorre: **gli esiti sulla Home, tranne l'elenco, vanno rifatti**.
+
+| Prova | Esito sulla versione delle 16:44 |
+|---|---|
+| Build, `astro check`, `npm audit`, prove API | Senza errori; 0 segnalazioni; 90 su 90 |
+| Prove del sito, tre browser | **Non concluse**, interrotte dopo il cambio della Home. Fino a lì 3 fallite, tutte di Servizi in Chromium, mentre sulla stessa macchina giravano altre mie misure. Servizi ripetuta da sola in Chromium: 29 su 29. Servizi nei tre browser era passata sulla copia delle 16:35: 85 superate, 2 saltate |
+| Lighthouse su telefono, tre misure per pagina | Home 98, Per chi è 99, Servizi 96–97, le altre cinque 100; accessibilità, buone pratiche e SEO sempre 100 |
+| axe | Nessuna violazione: dieci pagine, tre larghezze, tre browser; più menu, domanda aperta, errori del modulo e le sei scene |
+| Contrasto dei testi sui pixel | Minimo 5,01:1, dieci pagine, tre browser |
+| Altezza delle sezioni | A 1440×900, 1366×768 e 390×844 ogni sezione sta nello schermo, tranne l'elenco delle domande e la presentazione di Servizi |
+| Testo al 200% | Nessuno sbordo in sei pagine; nessun testo tagliato in Home (390 e 1440 px) e Per chi è (390 px). A 1440 px l'invito della Home diventa alto 1280 px, quasi vuoto |
+| «Nello stesso menu trovi anche», tre browser | Cambia ogni 4 secondi. Si ferma con il mouse sul nome o sul testo e con la tastiera, poi riprende. Clic su nome o immagine: fermo del tutto. Con meno movimento non gira. Senza JavaScript si vedono sei testi e sei immagini. La pagina non si sposta, da 360 a 1440 px. Dito, solo in Chromium: un tocco su nome o testo lo ferma del tutto |
+| Risposte, tre browser | Si aprono e si chiudono con l'animazione, una alla volta; reggono 7 clic rapidi; Invio e Spazio funzionano; con meno movimento cambiano di colpo |
+
+Nuova prova nel progetto: `tests/sito/elenco.spec.ts`. Non ancora eseguita in tutti i browser.
+
+**WCAG 2.2.2, elenco senza pulsante Pausa (scelta dell'utente).** Il criterio chiede un modo per fermare ciò che si muove da solo per più di 5 secondi. Passare sopra con il mouse da solo non basterebbe, perché al tocco non esiste. Il clic, il tocco o Invio su una voce fermano il giro del tutto: il modo c'è, con mouse, dito e tastiera. Resta un limite: niente in pagina lo dice.
 
 ## Giro 3, nuova grafica: CONCLUSO il 16 dicembre 2026
 
@@ -97,6 +120,27 @@ In Lighthouse alcune misure escono senza punteggio di prestazioni, con l'errore 
 - Scheda davvero in secondo piano: ho simulato il segnale che la pagina riceve.
 - Dito sullo schermo in Firefox e WebKit: lo strumento non lo trascina.
 - Invio di email vere, sito pubblicato.
+
+## 10. Per chi è: manca la nota sui dati di esempio
+
+- **Passi:** apri `/per-chi-e/` e cerca «esempio» nel testo visibile.
+- **Atteso:** una nota come in Servizi, «Dati, limiti e valori di esempio.».
+- **Ottenuto:** è scritto solo nei testi alternativi.
+- **Schermata:** `pagine/09-clienti-1440.png`
+
+## 9. Per chi è: un cliente che sembra vero
+
+- **Passi:** `/per-chi-e/`, riquadro «Consulente HACCP», schermata «I miei clienti».
+- **Atteso:** nomi chiaramente finti, come «Trattoria da Esempio». La regola è niente nomi di clienti inventati.
+- **Ottenuto:** «Zafferano Bistrot». Non ho controllato se esiste. Inoltre i due clienti sono «da configurare», mentre il testo promette controlli, non conformità e scadenze di ognuno.
+- **Schermata:** `pagine/09-clienti-1440.png`
+
+## 8. Testi alternativi oltre la parte visibile
+
+- **Passi:** a 1440 px confronta i testi alternativi con le immagini: elenco della Home, telefono in apertura, riquadro «Titolare».
+- **Atteso:** l'alternativo descrive quello che si vede.
+- **Ottenuto:** Food cost parla di margine e prezzo consigliato, Lotti della tracciabilità, Documenti del manuale, Ispezione dell'avviso sul pacchetto, i telefoni degli 11 controlli eseguiti: tutte parti tagliate.
+- **Schermata:** `pagine/08-alt-food-cost-1440.png`
 
 ## 7. Home: il tastierino copre gli orari
 

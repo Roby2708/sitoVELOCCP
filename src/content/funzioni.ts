@@ -43,7 +43,7 @@ export const funzioni = {
       nome: 'Lotti',
       titolo: 'Segui i lotti dal ricevimento alla spedizione',
       testo: 'Registri la merce che arriva, le preparazioni, i lotti di produzione e le spedizioni. Tracciabilità e richiami hanno la loro sezione.',
-      alt: 'Scheda di un lotto di ricotta, con dati di esempio: numero di lotto, fornitore, scadenza, quantità, data di ricevimento, codice QR e collegamento alla tracciabilità.',
+      alt: 'Scheda di un lotto di ricotta, con dati di esempio: numero di lotto, fornitore, scadenza, quantità, data di ricevimento e codice QR.',
     },
     {
       id: 'etichette',
@@ -61,7 +61,7 @@ export const funzioni = {
       nome: 'Food cost',
       titolo: 'Ricette e food cost accanto ai registri',
       testo: 'Ricette, materie prime e allergeni, e quanto ti costa ogni prodotto: nel programma che usi già per i controlli.',
-      alt: 'Pagina «Food cost», con dati di esempio: i ravioli ricotta e mozzarella hanno costo, margine e prezzo consigliato, e sono segnati «Sotto obiettivo».',
+      alt: 'Pagina «Food cost», con dati di esempio: il campo per cercare un prodotto e la pizza margherita, con il costo per pezzo e gli ingredienti di cui manca il costo o il peso.',
     },
     {
       id: 'documenti',
@@ -70,7 +70,7 @@ export const funzioni = {
       nome: 'Documenti',
       titolo: 'Manuale, contratti e SCIA si ritrovano subito',
       testo: "L'archivio è diviso per tipo. Ogni documento tiene le sue versioni e, se serve, la data di scadenza: dal manuale HACCP alle schede tecniche.",
-      alt: "Archivio dei documenti diviso per tipo, con dati di esempio: tutti i documenti, contratti e servizi con uno in scadenza, manuale HACCP, manuale e piani di autocontrollo.",
+      alt: 'Pagina «Documenti», con dati di esempio: 9 documenti, uno da rinnovare, il pulsante «Nuovo documento» e i riquadri per tipo, tra cui «Contratti e servizi».',
     },
     {
       id: 'attrezzature',
@@ -88,7 +88,7 @@ export const funzioni = {
       nome: 'Ispezione',
       titolo: "Arriva un'ispezione e sai dove guardare",
       testo: "Registri, documenti e non conformità sono nello stesso posto. In «Preparazione al controllo» li guardi prima dell'ispezione, poi prepari il pacchetto ZIP.",
-      alt: "Pagina «Ispezione in corso», con dati di esempio: il pulsante «Prepara il pacchetto per l'ispezione (ZIP)» e l'avviso che il pacchetto è in preparazione.",
+      alt: "Pagina «Ispezione in corso», con dati di esempio: il pulsante «Prepara il pacchetto per l'ispezione (ZIP)» e l'elenco dei dati che si vedono in sola lettura, dal manuale HACCP ai lotti.",
     },
   ],
   sempre: {

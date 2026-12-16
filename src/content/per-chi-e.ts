@@ -1,6 +1,8 @@
 export const perChiE = {
   titolo: 'In veloCCP ognuno trova il suo lavoro',
   testo: 'Il titolare, il responsabile HACCP e chi sta in cucina usano lo stesso programma. Nel menu vedono le voci del loro ruolo.',
+  /** Visibile in pagina: le schermate mostrano dati inventati. */
+  nota: 'Dati, limiti e valori di esempio.',
   ruoli: [
     {
       id: 'titolare',
@@ -8,7 +10,7 @@ export const perChiE = {
       ruolo: 'Titolare',
       titolo: 'Sai come va anche quando non sei in cucina',
       testo: 'Dal telefono vedi quanti controlli sono fatti e quali problemi sono aperti. Nel calendario trovi che cosa sta per scadere.',
-      alt: 'Cruscotto sul telefono, con dati di esempio: 11 controlli ancora da fare oggi, le azioni rapide, 11 controlli eseguiti su 11 previsti finora e 9 non conformità aperte.',
+      alt: 'Cruscotto sul telefono, con dati di esempio: 11 controlli ancora da fare oggi, 9 non conformità aperte e le azioni rapide.',
     },
     {
       id: 'responsabile',
@@ -40,7 +42,7 @@ export const perChiE = {
       'Scadenze di contratti, attestati e manutenzioni',
     ],
     altMenu:
-      "Pagina «I miei clienti» di un consulente HACCP, con dati di esempio: il campo per cercare un cliente e due aziende, ognuna con una sede e 2 punti di controllo da configurare.",
+      "Pagina «I miei clienti» di un consulente HACCP, con dati di esempio: il campo per cercare un cliente e l'elenco delle aziende che segue.",
     pulsante: { testo: 'Richiedi una demo per consulenti', href: '/richiedi-demo/' },
   },
 } as const;

@@ -48,6 +48,8 @@ const [titolare, responsabile, dipendente] = perChiE.ruoli;
   </section>
 </div>
 
+<p class="nota">{perChiE.nota}</p>
+
 <section class="dipendente lastra ghiaccio" aria-labelledby="ruolo-dipendente">
   <div class="contenitore">
     <div>
@@ -126,6 +128,13 @@ const [titolare, responsabile, dipendente] = perChiE.ruoli;
   .responsabile,
   .dipendente {
     padding-bottom: 0;
+  }
+
+  .nota {
+    padding: 8px var(--margine) 12px;
+    font: var(--testo-nota);
+    color: var(--testo-secondario);
+    text-align: center;
   }
 
   .telefono {
