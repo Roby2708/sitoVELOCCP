@@ -15,8 +15,8 @@ export const funzioni = {
       tono: 'azzurro',
       nome: 'Controlli di oggi',
       titolo: 'Sai che cosa resta da controllare oggi',
-      testo: "Temperatura del frigo, pulizia dell'affettatrice, tavoli della sala: ogni controllo è in un elenco, con il locale e l'orario. Vedi quali sono fatti e quali no.",
-      alt: 'Elenco «Da fare» sul telefono, con dati di esempio: il frigo carni e il frigo latticini sono da fare ora, la friggitrice più tardi.',
+      testo: 'Congelatore, frigo, friggitrice, affettatrice: ogni controllo è in un elenco, con il suo orario. Vedi quali sono da fare ora e quali più tardi.',
+      alt: 'Elenco «Da fare» sul telefono, con dati di esempio: congelatore, frigo carni e frigo latticini da fare ora, dalle 8 alle 10; friggitrice e affettatrice più tardi.',
     },
     {
       id: 'non-conformita',
@@ -33,7 +33,7 @@ export const funzioni = {
       tono: 'ambra',
       nome: 'Scadenze',
       titolo: 'Le scadenze si vedono in anticipo',
-      testo: "L'attestato di un dipendente, la manutenzione del frigo, la disinfestazione: vedi che cosa è scaduto e che cosa scade entro 30 giorni.",
+      testo: "L'attestato di un dipendente, la manutenzione del frigo, la disinfestazione: vedi che cosa è scaduto e che cosa sta per scadere.",
       alt: 'Elenco «In scadenza o scaduti», con dati di esempio: un attestato e una manutenzione già scaduti, il contratto di disinfestazione che scade il 5 gennaio 2027.',
     },
     {
@@ -43,7 +43,7 @@ export const funzioni = {
       nome: 'Lotti',
       titolo: 'Segui i lotti dal ricevimento alla spedizione',
       testo: 'Registri la merce che arriva, le preparazioni, i lotti di produzione e le spedizioni. Tracciabilità e richiami hanno la loro sezione.',
-      alt: 'Scheda di un lotto di mozzarella, con dati di esempio: lotto interno e del fornitore, scadenza, quantità, data di ricevimento, codice QR e collegamento alla tracciabilità.',
+      alt: 'Scheda di un lotto di ricotta, con dati di esempio: numero di lotto, fornitore, scadenza, quantità, data di ricevimento, codice QR e collegamento alla tracciabilità.',
     },
     {
       id: 'etichette',
@@ -70,7 +70,7 @@ export const funzioni = {
       nome: 'Documenti',
       titolo: 'Manuale, contratti e SCIA si ritrovano subito',
       testo: "L'archivio è diviso per tipo. Ogni documento tiene le sue versioni e, se serve, la data di scadenza: dal manuale HACCP alle schede tecniche.",
-      alt: "Pagina «Documenti», con dati di esempio: l'archivio diviso per tipo, tra cui contratti e servizi, manuale HACCP, procedure, SCIA e notifica sanitaria.",
+      alt: "Archivio dei documenti diviso per tipo, con dati di esempio: tutti i documenti, contratti e servizi con uno in scadenza, manuale HACCP, manuale e piani di autocontrollo.",
     },
     {
       id: 'attrezzature',

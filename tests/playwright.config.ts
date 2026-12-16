@@ -23,6 +23,8 @@ const ambiente = {
   ORIGINI_CONSENTITE: '',
   // Ogni prova finge un indirizzo di rete diverso, così non scatta il limite di invii.
   PROXY_FIDATI: '1',
+  // I tre browser insieme superano le 30 conferme all'ora: il tetto si prova in tests/api.
+  CONFERME_ORA: '1000',
 };
 
 const server = { command: 'npm start', cwd: '..', reuseExistingServer: false, timeout: 30_000 };

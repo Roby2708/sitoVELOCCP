@@ -48,8 +48,8 @@ const etichette = voce('etichette');
       <p>{etichette.testo}</p>
     </div>
     <div class="pezzi">
-      <Ritaglio src={lotti} largo={620} class="scheda" />
-      <Ritaglio src={etichetta} alt={etichette.alt} largo={560} class="adesiva" />
+      <Ritaglio src={lotti} largo={420} class="scheda" />
+      <Ritaglio src={etichetta} alt={etichette.alt} largo={460} class="adesiva" />
     </div>
   </div>
 </section>
@@ -81,7 +81,7 @@ const etichette = voce('etichette');
   }
 
   .campo {
-    height: 432px;
+    height: 480px;
     padding: 0;
   }
 
@@ -105,28 +105,28 @@ const etichette = voce('etichette');
   .campo :global(.lista) {
     top: 28px;
     left: 20px;
-    width: 64%;
+    width: 80%;
     max-width: 400px;
   }
 
   .campo :global(.tastierino) {
     right: 16px;
     bottom: -56px;
-    width: 52%;
+    width: 60%;
     max-width: 320px;
   }
 
   .campo :global(.valore) {
     top: 32px;
     left: 20px;
-    width: 78%;
+    width: 82%;
     max-width: 520px;
   }
 
   .campo :global(.azione) {
     right: 16px;
     bottom: 28px;
-    width: 66%;
+    width: 84%;
     max-width: 400px;
   }
 
@@ -135,28 +135,24 @@ const etichette = voce('etichette');
   }
 
   .pezzi {
-    position: relative;
-    height: 272px;
-    margin-top: 36px;
+    display: grid;
+    margin-top: 32px;
+    padding-bottom: 32px;
   }
 
-  .pezzi :global(.ritaglio) {
-    position: absolute;
-  }
-
+  /* l'etichetta si appoggia sull'elenco dei lotti da cui viene stampata */
   .pezzi :global(.adesiva) {
-    top: 0;
-    left: 0;
+    position: relative;
     z-index: 1;
-    width: 92%;
-    max-width: 560px;
+    width: 94%;
+    max-width: 460px;
+    margin-top: -8px;
   }
 
   .pezzi :global(.scheda) {
-    right: -12%;
-    bottom: -24px;
-    width: 96%;
-    max-width: 620px;
+    width: 100%;
+    max-width: 420px;
+    margin-left: auto;
   }
 
   @container lastra (width >= 34em) {
@@ -231,30 +227,17 @@ const etichette = voce('etichette');
     .etichette .contenitore {
       display: grid;
       grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+      align-items: center;
       gap: 48px;
     }
 
     .etichette {
-      padding-top: 88px;
+      padding-top: 72px;
     }
 
     .pezzi {
-      height: 448px;
       margin-top: 0;
-    }
-
-    .pezzi :global(.scheda) {
-      right: -80px;
-      bottom: 0;
-      width: min(100% + 48px, 620px);
-      max-width: none;
-    }
-
-    .pezzi :global(.adesiva) {
-      top: 0;
-      left: 0;
-      width: min(100%, 560px);
-      max-width: none;
+      padding-bottom: 56px;
     }
   }
 </style>

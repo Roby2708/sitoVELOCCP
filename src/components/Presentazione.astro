@@ -50,6 +50,9 @@ const elenco = servizi.scene.map((s) => {
     if (!document.querySelector('.presentazione[data-pronta]')) document.documentElement.setAttribute('data-scene-ferme', '');
   };
   addEventListener('error', (e) => e.target instanceof HTMLScriptElement && impila(), true);
+  // Su una rete lenta il motore può arrivare dopo più di un secondo: chi sta fermo non vede cambiare niente,
+  // chi scorre trova subito le scene.
+  setTimeout(() => (scrollY > 0 ? impila() : addEventListener('scroll', impila, { once: true, passive: true })), 1000);
   setTimeout(impila, 3000);
 </script>
 
@@ -138,7 +141,7 @@ const elenco = servizi.scene.map((s) => {
   }
 
   .nota {
-    margin-top: 24px;
+    margin-block: 24px calc(var(--aria-lastra) * 0.75);
     font: var(--testo-nota);
     color: var(--testo);
   }
@@ -292,7 +295,7 @@ const elenco = servizi.scene.map((s) => {
 
       .nota {
         grid-area: nota;
-        margin-top: 6px;
+        margin-block: 6px 0;
         text-align: center;
       }
 

@@ -7,18 +7,19 @@ const schermate = new URL('../schermate/', qui);
 
 /** nome: [immagine, sinistra, alto, larghezza, altezza] in pixel dell'originale. */
 const ritagli = {
-  'da-fare': ['servizi/controlli-intero-2.webp', 36, 484, 894, 1218],
+  'da-fare': ['servizi/controlli-intero-2.webp', 36, 611, 894, 1091],
   'nei-limiti': ['servizi/controlli-intero-4.webp', 36, 628, 894, 1086],
   'fuori-limite': ['servizi/fuori-limite-intero-2.webp', 36, 628, 894, 400],
-  'azione-correttiva': ['servizi/fuori-limite-intero-4.webp', 30, 640, 906, 710],
-  etichetta: ['servizi/lotti-etichette-computer-3.webp', 672, 750, 778, 264],
-  lotto: ['servizi/lotti-etichette-computer-4.webp', 640, 160, 1344, 660],
-  scadenze: ['servizi/documenti-computer-2.webp', 640, 288, 1344, 856],
-  lotti: ['servizi/lotti-etichette-computer-1.webp', 640, 640, 1344, 580],
-  ricette: ['servizi/food-cost-computer-1.webp', 620, 160, 1390, 780],
-  documenti: ['servizi/documenti-computer-1.webp', 620, 280, 1390, 930],
+  'azione-correttiva': ['servizi/fuori-limite-intero-4.webp', 16, 640, 943, 732],
+  etichetta: ['servizi/lotti-etichette-computer-3.webp', 656, 740, 800, 292],
+  lotto: ['servizi/lotti-etichette-telefono-4.webp', 40, 230, 896, 1078],
+  scadenze: ['servizi/documenti-telefono-2.webp', 40, 56, 896, 1172],
+  lotti: ['servizi/lotti-etichette-telefono-1.webp', 40, 220, 896, 892],
+  ricette: ['servizi/food-cost-telefono-1.webp', 0, 16, 975, 1080],
+  documenti: ['servizi/documenti-telefono-1.webp', 0, 170, 975, 1230],
   attrezzature: ['menu-computer.png', 20, 2836, 812, 530],
-  ispezione: ['servizi/ispezione-computer-4.webp', 620, 280, 1390, 760],
+  ispezione: ['servizi/ispezione-telefono-4.webp', 0, 180, 975, 1090],
+  consulente: ['profilo-computer.png', 28, 238, 940, 1308],
   'in-scadenza': ['cruscotto.png', 1990, 1066, 830, 810],
   'da-gestire': ['cruscotto.png', 1990, 1902, 830, 556],
 };

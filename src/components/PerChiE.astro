@@ -4,10 +4,10 @@
 import { Check } from '@lucide/astro';
 import { Picture } from 'astro:assets';
 import { perChiE } from '@/content/per-chi-e.ts';
+import menuConsulente from '@/ritagli/consulente.webp';
 import daGestire from '@/ritagli/da-gestire.webp';
 import inScadenza from '@/ritagli/in-scadenza.webp';
 import neiLimiti from '@/ritagli/nei-limiti.webp';
-import profilo from '@/schermate/profilo-computer.png';
 import telefono from '@/schermate/telefono.png';
 import Pulsante from './Pulsante.astro';
 import Ritaglio from './Ritaglio.astro';
@@ -59,19 +59,23 @@ const [titolare, responsabile, dipendente] = perChiE.ruoli;
   </div>
 </section>
 
-<section class="consulente lastra" aria-labelledby="ruolo-consulente">
-  <div class="contenitore">
-    <div class="schermata">
-      <Ritaglio src={profilo} alt={consulente.altMenu} largo={400} />
-    </div>
-    <div>
-      <h2 class="grande" id="ruolo-consulente">{consulente.ruolo}</h2>
-      <p class="frase">{consulente.titolo}</p>
-      <p class="testo">{consulente.testo}</p>
-      <ul>
-        {consulente.punti.map((p) => <li><Check size={20} stroke-width={2.4} aria-hidden="true" />{p}</li>)}
-      </ul>
-      <Pulsante tipo="secondario" href={consulente.pulsante.href}>{consulente.pulsante.testo}</Pulsante>
+<section class="consulente" aria-labelledby="ruolo-consulente">
+  <div class="menu lastra blu">
+    <Ritaglio src={menuConsulente} alt={consulente.altMenu} largo={420} />
+  </div>
+  <div class="lastra">
+    <div class="contenitore">
+      <div>
+        <h2 class="grande" id="ruolo-consulente">{consulente.ruolo}</h2>
+        <p class="frase">{consulente.titolo}</p>
+        <p class="testo">{consulente.testo}</p>
+        <ul>
+          {consulente.punti.map((p) => <li><Check size={24} stroke-width={2.4} aria-hidden="true" />{p}</li>)}
+        </ul>
+      </div>
+      <div>
+        <Pulsante tipo="secondario" href={consulente.pulsante.href}>{consulente.pulsante.testo}</Pulsante>
+      </div>
     </div>
   </div>
 </section>
@@ -126,7 +130,7 @@ const [titolare, responsabile, dipendente] = perChiE.ruoli;
 
   .telefono {
     width: min(100%, 340px);
-    height: 400px;
+    height: 484px;
     margin: 36px auto 0;
     padding: 8px 8px 0;
     border-radius: var(--raggio-pannello) var(--raggio-pannello) 0 0;
@@ -157,31 +161,26 @@ const [titolare, responsabile, dipendente] = perChiE.ruoli;
     margin: 36px auto -60px;
   }
 
-  .consulente .contenitore {
+  .consulente {
     display: grid;
-    gap: 40px;
+    gap: var(--tra-lastre);
   }
 
-  .consulente .contenitore > * {
-    min-width: 0;
-  }
-
-  .schermata {
+  /* su telefono prima chi è, poi la schermata */
+  .menu {
     order: 1;
     padding: 28px 24px;
-    border-radius: var(--raggio-pannello);
-    background: var(--campo-blu);
   }
 
-  .schermata :global(.ritaglio) {
-    max-width: 400px;
+  .menu :global(.ritaglio) {
+    max-width: 420px;
     margin-inline: auto;
   }
 
   ul {
     display: grid;
     gap: 10px;
-    margin-block: 20px 28px;
+    margin-block: 24px 28px;
     font-weight: 550;
   }
 
@@ -252,16 +251,31 @@ const [titolare, responsabile, dipendente] = perChiE.ruoli;
       margin: -24px 0 -72px auto;
     }
 
-    .consulente .contenitore {
-      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-      align-items: center;
-      gap: 88px;
+    .consulente {
+      grid-template-columns: minmax(0, 6fr) minmax(0, 7fr);
     }
 
-    .schermata {
+    .consulente .contenitore {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100%;
+    }
+
+    .consulente .lastra {
+      padding-block: 64px;
+    }
+
+    .menu {
+      display: grid;
       order: 0;
-      padding: 56px 40px;
-      border-radius: var(--raggio-lastra);
+      align-items: center;
+    }
+
+    ul {
+      gap: 14px;
+      font: var(--testo-introduttivo);
+      font-weight: 550;
     }
   }
 </style>

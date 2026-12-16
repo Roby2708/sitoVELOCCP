@@ -28,7 +28,7 @@ const righe = funzioni.card.flatMap((c) => (c.id in ritagli ? [{ ...c, ritaglio:
             <span class="testo">{r.testo}</span>
             <ChevronDown size={24} stroke-width={2} aria-hidden="true" />
           </summary>
-          <div class="vista"><Ritaglio src={r.ritaglio} alt={r.alt} largo={r.id === 'attrezzature' ? 400 : 620} /></div>
+          <div class="vista"><Ritaglio src={r.ritaglio} alt={r.alt} largo={480} /></div>
         </details>
       ))}
     </div>
@@ -107,9 +107,14 @@ const righe = funzioni.card.flatMap((c) => (c.id in ritagli ? [{ ...c, ritaglio:
     display: grid;
     place-items: center;
     margin-bottom: 24px;
-    padding: 20px;
+    padding: 8px;
     border-radius: var(--raggio-pannello);
     background: var(--campo-blu);
+  }
+
+  .vista :global(.ritaglio) {
+    width: 100%;
+    max-width: 480px;
   }
 
   .sempre {

@@ -1,13 +1,34 @@
 # Problemi trovati
 
-Sito a più pagine, ramo `piu-pagine`. Numerazione nuova, da 1. Schermate in `schermate-problemi/pagine/`.
+Sito a più pagine, rami `piu-pagine` e `nuova-grafica`. Numerazione nuova, da 1. Schermate in `schermate-problemi/pagine/`.
 Un problema si chiude solo dopo averlo riprovato.
 
 | # | Gravità | A chi | Problema | Stato |
 |---|---|---|---|---|
+| 6 | Minore | copywriter, con frontend per i ritagli | Home: in tre punti l'immagine non conferma il testo accanto | Aperto |
+| 5 | Minore | frontend | Home: bordi interrotti negli angoli di etichetta e azione correttiva | Aperto |
+| 4 | Minore | frontend | Home su telefono: ritagli di lotti e scadenze troppo piccoli per leggerli | Aperto |
 | 1 | Minore | frontend | Servizi: a fine corsa «Riprendi» si vede ma non fa niente | Chiuso: riprovato nei tre browser; poi il pulsante è stato tolto |
 | 2 | Grave | frontend | Servizi: se lo script non si carica, le sei scene restano vuote | Chiuso: riprovato nei tre browser |
 | 3 | Minore | frontend | Servizi: il codice QR nelle schermate porta a `localhost:5173` | Chiuso: riletto nelle sei schermate, ora contiene «Etichetta di esempio» |
+
+## Giro 2, nuova grafica: IN CORSO, 16 dicembre 2026
+
+Commit `dfb558d`, ramo `nuova-grafica`. Dopo questo commit `frontend` sta ancora cambiando Home, Per chi è, alcuni ritagli e lo script di avvio di Servizi: per queste tre pagine gli esiti qui sotto vanno rifatti sulla versione finale.
+
+| Prova | Esito su `dfb558d` |
+|---|---|
+| Build, `astro check`, `npm audit`, prove API | Senza errori; 0 segnalazioni; 88 su 88 |
+| Prove del sito, tutte le pagine | Chromium 193 superate; Firefox 191 e WebKit 191, con 2 saltate ciascuno perché possibili solo in Chromium |
+| Contrasto della barra | Minimo 5,12:1 nei tre browser (soglia 4,5:1) |
+| Contrasto dei testi sui pixel, senza Home e Per chi è | Minimo 4,81:1, nel modulo; scene di Servizi in corsa in Chromium 5,46:1 |
+| axe, senza Home e Per chi è | Nessuna violazione: otto pagine, tre larghezze, tre browser; più domanda aperta, menu, errori del modulo e invio respinto; più le sei scene in Chromium |
+| Lighthouse su telefono, tre misure per pagina | Servizi 96–97; Prezzi, Domande, modulo, Privacy e Cookie 100; accessibilità, buone pratiche e SEO sempre 100 |
+| Home con lo script in ritardo | Non cambia niente: gli script sono dentro la pagina. Chromium a 390 e 1440 px, Firefox a 390 px |
+| Servizi con lo script in ritardo | Per circa 3 secondi chi scorre vede spazio vuoto, poi le scene compaiono tutte. Tre browser |
+| Meno movimento, senza JavaScript | Tre browser: niente animazioni, titoli visibili, domande e menu si aprono |
+| Meno trasparenza | Solo Chromium: nessuna sfocatura |
+| A occhio su telefono | Titoli interi a 360 e 390 px. Problemi 4, 5 e 6, tutti nella Home |
 
 ## Giro 1, 16 dicembre 2026
 
@@ -46,6 +67,30 @@ In Lighthouse alcune misure escono senza punteggio di prestazioni, con l'errore 
 - Scheda davvero in secondo piano: ho simulato il segnale che la pagina riceve.
 - Dito sullo schermo in Firefox e WebKit: lo strumento non lo trascina.
 - Invio di email vere, sito pubblicato.
+
+## 6. Home: l'immagine non conferma il testo accanto
+
+- **Passi:** apri la Home e confronta testo e ritaglio di «Sai che cosa resta da controllare oggi» e di «Scadenze».
+- **Atteso:** l'immagine mostra quello che il testo promette.
+- **Ottenuto:**
+  - Scadenze: il testo dice «entro 30 giorni», l'elenco del 16/12/2026 arriva al 25/01/2027, 40 giorni dopo.
+  - Controlli: il testo promette il locale e i controlli fatti; il ritaglio mostra solo nome, orario e controlli da fare.
+  - I controlli da fare sono 7 in cima alla pagina e 21 nel ritaglio poco sotto.
+- **Schermate:** `pagine/06-da-fare-360.png`, `pagine/04-scadenze-360.png`
+
+## 5. Home: bordi interrotti negli angoli
+
+- **Passi:** Home, ritagli dell'etichetta «Mozzarella» e di «Azione correttiva».
+- **Atteso:** bordo intero, oppure nessun bordo.
+- **Ottenuto:** il bordo nero dell'etichetta e quello rosso dell'azione correttiva sono tagliati agli angoli; nell'etichetta manca il lato in basso.
+- **Schermate:** `pagine/05-bordi-360.png`, `pagine/04-lotti-360.png`
+
+## 4. Home su telefono: ritagli troppo piccoli
+
+- **Passi:** Home a 360 e 390 px, elenco dei lotti sotto «Stampi le etichette» ed elenco «In scadenza o scaduti».
+- **Atteso:** scritte leggibili.
+- **Ottenuto:** schermate del computer rimpicciolite, con scritte di circa 5–6 px.
+- **Schermate:** `pagine/04-lotti-360.png`, `pagine/04-scadenze-360.png`
 
 ## 3. Il codice QR porta a un indirizzo che non esiste
 
