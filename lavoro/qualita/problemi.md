@@ -11,54 +11,54 @@ Schermate in `schermate-problemi/`. Un problema si chiude solo dopo averlo ripro
 | 4 | Minore | frontend | Senza sfocatura, barra e menu lasciano leggere il testo sotto | Chiuso al secondo giro; aspetto da vedere su Safari e Firefox veri |
 | 5 | Minore | frontend | Il menu del telefono resta aperto passando alla larghezza da computer | Chiuso al secondo giro |
 | 6 | Minore | frontend | Maiusc+Tab a menu appena aperto porta il focus sul logo, coperto dal menu | Chiuso: riprovato nei tre browser |
-| 7 | Grave | frontend | Banner su telefono: il testo sotto il titolo ha contrasto insufficiente | Corretto da `frontend` (build delle 00:41), **da riprovare** |
-| 8 | Minore | frontend | «Registri il valore dal telefono»: da computer la schermata è quella del computer | Aperto |
-| 9 | Minore | backend | Servizio email spento: il messaggio dice due volte di scrivere | Aperto |
-| 10 | Minore | frontend | `npm audit`: 5 segnalazioni moderate, da `css-what` (dentro `svgo`, dentro Astro) | Aperto, da valutare |
-| 11 | Grave | frontend | Privacy e cookie su telefono: «Richiedi una demo» non compare mai nella barra | Aperto |
-| 12 | Minore | frontend | «Prezzi» e «Domande» nel menu si fermano 137–178 px troppo in alto | Aperto |
-| 13 | Minore | frontend | 1024 px: «Sempre a portata di mano» con parole sole a capo e una voce isolata nella seconda riga | Aperto |
-| 14 | Minore | frontend | 1024 px: card dei ruoli, la terza etichetta va sotto l'icona e abbassa titolo e testo | Aperto |
-| 15 | Minore | frontend | Cornice del menu del consulente: sporge di 8 px oltre il margine a tutte le larghezze | Aperto |
-| 16 | Minore | frontend | Apostrofi diversi: ’ in privacy e cookie, ' nel resto del sito | Aperto |
-| 17 | Minore | backend, copywriter | Privacy: «in memoria per circa un'ora», ma senza nuovi invii i dati restano più a lungo | Aperto |
-| 18 | Minore | copywriter | «Preparare il controllo»: «controllo» vuol dire ispezione solo in quella card, altrove è quello quotidiano | Aperto |
+| 7 | Grave | frontend | Banner su telefono: il testo sotto il titolo ha contrasto insufficiente | Chiuso: riprovato nei tre browser |
+| 8 | Minore | frontend | «Registri il valore dal telefono»: da computer la schermata è quella del computer | Chiuso: ora è una schermata del telefono; vedi 19 |
+| 9 | Minore | backend | Servizio email spento: il messaggio dice due volte di scrivere | Chiuso: riprovato nei tre browser |
+| 10 | Minore | frontend | `npm audit`: 5 segnalazioni moderate, da `css-what` (dentro `svgo`, dentro Astro) | Chiuso: `npm audit` dà 0 segnalazioni |
+| 11 | Grave | frontend | Privacy e cookie su telefono: «Richiedi una demo» non compare mai nella barra | Chiuso: riprovato nei tre browser |
+| 12 | Minore | frontend | «Prezzi» e «Domande» nel menu si fermano 137–178 px troppo in alto | Chiuso: riprovato nei tre browser |
+| 13 | Minore | frontend | 1024 px: «Sempre a portata di mano» con parole sole a capo e una voce isolata nella seconda riga | Chiuso: riprovato |
+| 14 | Minore | frontend | 1024 px: card dei ruoli, la terza etichetta va sotto l'icona e abbassa titolo e testo | Chiuso: riprovato |
+| 15 | Minore | frontend | Cornice del menu del consulente: sporge di 8 px oltre il margine a tutte le larghezze | Chiuso: riprovato |
+| 16 | Minore | frontend | Apostrofi diversi: ’ in privacy e cookie, ' nel resto del sito | Chiuso: riprovato |
+| 17 | Minore | backend, copywriter | Privacy: «in memoria per circa un'ora», ma senza nuovi invii i dati restano più a lungo | Chiuso: riprovato con una finestra breve |
+| 18 | Minore | copywriter | «Preparare il controllo»: «controllo» vuol dire ispezione solo in quella card, altrove è quello quotidiano | Chiuso: testo riletto in pagina |
+| 19 | Minore | frontend | Passi 1 e 2: stessi controlli con etichette diverse, e nel passo 2 l'ultima riga è tagliata a metà | Aperto |
 
-## Controllo completo, giro 1 di 3: SOSPESO il 16 dicembre 2026 alle 00:43
+## Controllo completo, giro 1 di 3: CONCLUSO il 16 dicembre 2026
 
-Pausa chiesta dall'utente. Il giro non è concluso. Prove fatte su due copie dei file di lavoro: A (00:16) e B (00:31). Non comprendono le ultime correzioni, build delle 00:41.
+Nessun problema bloccante o grave aperto. Resta un minore, il 19.
 
-### Prove concluse
+Le prove segnate A e B vengono da copie della notte (00:16 e 00:31). C è la versione finale, uguale al commit `92eefdf`.
 
 | Prova | Copia | Risultato |
 |---|---|---|
-| Installazione pulita e build | A, B | 0 errori |
-| Test di `backend` | A, B | 61 su 61, poi 63 su 63 |
-| Test del sito in Chromium, Firefox, WebKit | A, B | 303 su 303, tutte e due le volte |
-| Testo a 125, 150, 175 e 200%, sei pagine, da 320 a 1280 px; larghezze da 320 a 1940 px | A | Nessuno scorrimento orizzontale nei tre browser |
-| axe, sei pagine a 390 e 1440 px, più domande aperte, menu, errori, invio respinto e riuscito | A | Nessuna violazione nei tre browser. I contrasti che axe non sa valutare li ho misurati a parte |
-| Contrasti misurati sui pixel, home, demo, privacy e 404 a 390, 768 e 1440 px | B | Solo il problema 7. Altri testi almeno 4,59:1 |
-| Lighthouse su telefono, 3 giri per pagina | A | Home 99/100/100/100, LCP 2,0–2,1 s; demo e privacy 100 in tutto |
-| Lighthouse, pagina demo, 3 giri | B | 100 in tutto |
-| Meno movimento | A | Nessuno spostamento, solo il cambio di colore del pulsante |
-| Meno trasparenza, home e demo (solo Chromium) | A | Niente vetro; restano tenui solo i riquadri delle icone |
-| Senza JavaScript | A | Tutti i titoli di sezione visibili |
-| Modulo, stati | A | In corso, errori, invio respinto e riuscito a posto; il focus va sul messaggio |
-| Dominio e «Accedi» finti in compilazione | A | Canonical, sitemap, robots, immagine di condivisione e collegamento «Accedi» corretti |
-| Grafica a 390 e 1440 px | A, B in parte | Colori, raggi, spazi e caratteri come da linee guida, salvo le voci «Da confermare» |
+| Installazione pulita, build, `npm audit` | C | 0 errori, 0 avvisi, 0 segnalazioni |
+| Test di `backend` | C | 77 su 77 |
+| `npm run test:sito` in Chromium, Firefox, WebKit | C | 318 su 318; stesso esito anche prima degli ultimi testi della home. Comprende «vuoto e inviato subito» e 4 prove nuove per i problemi 11 e 12 |
+| axe sulla home a 390, 1024 e 1440 px, tre browser | C | Nessuna violazione |
+| axe sulle altre cinque pagine, stesse larghezze | C, prima degli ultimi testi della home | Nessuna violazione |
+| Contrasto del banner, da 320 a 1440 px, tre browser | C | Almeno 6,14:1 |
+| Lighthouse su telefono, home, 3 giri | C | 99/100/100/100, LCP 2,1 s, CLS 0 |
+| Lighthouse su demo, privacy e cookie, 1 giro | C, prima degli ultimi testi della home | 100 nelle quattro categorie |
+| Testo al 100, 150 e 200%, quattro pagine, otto larghezze da 320 a 1920 px, tre browser | C | Nessuno scorrimento orizzontale, niente fuori schermo |
+| Pagine intere guardate a occhio a 768, 1024 e 1920 px, privacy e cookie comprese | Stato delle 00:45; della home nuova riguardate 1024 e 1440 px per intero, 390 e 768 px in parte | Problemi 13–16, poi chiusi |
+| «Invio non confermato»: rete assente e risposta illeggibile, tre browser | C, prima degli ultimi testi della home | Titolo e testo giusti, il focus va sull'avviso, i campi restano compilati, si può riprovare |
+| Servizio email spento, tre browser | C, prima degli ultimi testi della home | Un solo invito a scrivere, con l'indirizzo |
+| Barra della pagina demo | C | Nessun pulsante demo, come voluto |
+| Meno movimento, meno trasparenza, senza JavaScript, dominio e «Accedi» finti | A | Superate; non ripetute su C |
+| Contrasti sui pixel di tutte le pagine | B | Almeno 4,59:1 a parte il banner, poi corretto; non ripetuti su C |
 
-### Da fare alla ripresa, su una copia dello stato salvato in git
+**Due errori non confermati.** Su una copia delle 00:45, con il PC molto carico, due prove sono fallite una volta in WebKit: pagina demo non caricata in 45 secondi, e domanda «coperta» durante il giro con Tab. Ripetute 8 volte ciascuna: 16 su 16. Nelle due esecuzioni su C non sono tornate.
 
-- Riprovare il problema 7 nei tre browser, da 320 a 1440 px.
-- Lanciare la prova nuova «vuoto e inviato subito» in `tests/sito/modulo.spec.ts`: **aggiunta, ma non ho un risultato**. A mano, sulla copia B, il comportamento era giusto nei tre browser.
-- Ripetere axe e Lighthouse della home sulla versione nuova: li avevo avviati, ma i risultati sono andati persi.
-- Avviso «Invio non confermato» e barra della pagina demo senza pulsante, nuovi dopo la copia A.
-- Rileggere tutti i testi nella versione finale: refusi e riscontro con l'anteprima.
-- Guardare le pagine a 768, 1024 e 1920 px, privacy e cookie per intero.
-- Completare il confronto con i concorrenti e la lettura «da ristoratore».
-- Inviare l'elenco unico a tutti e il riepilogo al coordinatore.
+### Prove non eseguite
 
-Non provabili qui: Safari e Firefox veri, telefoni veri, lettori di schermo, sfocatura in Firefox e WebKit.
+- **Safari e Firefox veri, iPhone e Android, lettori di schermo:** qui non ci sono.
+- **Sfocatura in Firefox e WebKit:** i motori di prova non la disegnano.
+- **Meno trasparenza in Firefox e WebKit:** provata solo in Chromium.
+- **Email con un servizio vero:** non configurato, e serve il sì dell'utente.
+- **Sito pubblicato (https, dominio, proxy):** non esiste ancora.
+- **Siti dei concorrenti rivisti oggi:** usate le schermate del 15 dicembre.
 
 ### Confronto finale
 
@@ -70,7 +70,7 @@ Home intera da computer e prima schermata su telefono, accanto a SimpleHACCP, Au
 - Il programma si vede intero, dritto e leggibile, su computer e telefono. SimpleHACCP in home non lo mostra, AutoHACCP ha telefoni inclinati.
 - È l'unico dei quattro che mostra che cosa succede quando un valore è fuori limite.
 - Il consulente ha uno spazio suo in home.
-- Dice che cosa non promette. SimpleHACCP parla di «conformità automatica».
+- Dice che cosa non promette, come KitchenTrace. SimpleHACCP parla di «conformità automatica».
 - Modulo con quattro campi obbligatori e senza richieste di marketing; quello di AutoHACCP è più lungo.
 
 **Dove è più debole**
@@ -102,6 +102,13 @@ Lettura mia, non una prova con clienti veri.
 
 - Titoli delle card delle funzioni a 18 px; le linee guida danno 22 px su computer e 20 px su telefono.
 - Funzioni su 2 colonne accanto al menu del programma; le linee guida dicono 3 colonne.
+
+## 19. Passi 1 e 2, schermate
+
+- **Passi:** home, «Come funziona», confronta le schermate dei passi 1 e 2.
+- **Ottenuto:** «Affettatrice» e «Pavimento cucina» sono «da fare dalle 23:00» nel passo 1 e «più tardi» nel passo 2. In fondo al passo 2 si vede mezza riga di «Tavoli sala».
+- **Atteso:** la stessa etichetta nelle due schermate del telefono, e il taglio tra una riga e l'altra.
+- **Schermata:** `19-passo-2-telefono.png`
 
 ## 11. Privacy e cookie senza pulsante demo su telefono
 

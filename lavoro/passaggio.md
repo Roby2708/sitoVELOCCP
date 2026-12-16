@@ -29,7 +29,7 @@ Aggiornato il 16/12/2026, ore 00:50. Sei il coordinatore: riparti da qui, non da
 ## Prossimo passo
 **Ripreso il 16/12/2026, ore 08:07, su richiesta dell'utente.** Il PC si era spento: i quattro agenti sono stati ricreati. La ripresa automatica è spenta: rimetterla solo se l'utente la chiede.
 
-Stato: sito completo e montato. Al momento della pausa: tipi senza errori, 63 test del modulo su 63. Giro 1 di 3 del controllo sospeso, non concluso.
+Stato: giro 1 di 3 concluso sul commit 92eefdf, nessun problema bloccante o grave. Resta il 19 (minore), poi controllo finale 4.3 e consegna.
 
 Alla ripresa, nell'ordine:
 1. Vedere se i quattro agenti rispondono; se non ci sono più, ricrearli da `.claude/agents/`.
