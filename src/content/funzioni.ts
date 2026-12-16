@@ -51,7 +51,7 @@ export const funzioni = {
       tono: 'acciaio',
       nome: 'Etichette',
       titolo: 'Stampi le etichette e controlli le giacenze',
-      testo: 'La stampa parte dal cruscotto. Nello stesso gruppo del menu trovi anche materie prime e allergeni.',
+      testo: "Sull'etichetta ci sono lotto, fornitore, scadenza e codice QR. Nell'elenco dei lotti vedi quanto resta e quando scade.",
       alt: "Anteprima di un'etichetta, con dati di esempio: mozzarella, lotto interno, lotto del fornitore, fornitore, scadenza e codice QR.",
     },
     {
@@ -60,7 +60,7 @@ export const funzioni = {
       tono: 'acciaio',
       nome: 'Food cost',
       titolo: 'Ricette e food cost accanto ai registri',
-      testo: 'Le ricette, gli ingredienti e quanto ti costano stanno nel programma che usi già per i controlli.',
+      testo: 'Ricette, materie prime e allergeni, e quanto ti costa ogni prodotto: nel programma che usi già per i controlli.',
       alt: 'Pagina «Food cost», con dati di esempio: i ravioli ricotta e mozzarella hanno costo, margine e prezzo consigliato, e sono segnati «Sotto obiettivo».',
     },
     {
@@ -87,7 +87,7 @@ export const funzioni = {
       tono: 'azzurro',
       nome: 'Ispezione',
       titolo: "Arriva un'ispezione e sai dove guardare",
-      testo: "Registri, documenti e non conformità sono nello stesso posto. La sezione «Preparazione al controllo» serve a guardarli prima dell'ispezione.",
+      testo: "Registri, documenti e non conformità sono nello stesso posto. In «Preparazione al controllo» li guardi prima dell'ispezione, poi prepari il pacchetto ZIP.",
       alt: "Pagina «Ispezione in corso», con dati di esempio: il pulsante «Prepara il pacchetto per l'ispezione (ZIP)» e l'avviso che il pacchetto è in preparazione.",
     },
   ],

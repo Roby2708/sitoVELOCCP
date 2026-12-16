@@ -119,14 +119,14 @@
   --raggio-tondo: 999px;
 
   /* carattere */
-  --carattere: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --carattere: 'Inter Variable', 'Inter di riserva', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   /* il limite in vw serve solo con il testo molto ingrandito, per non spezzare le parole */
   /* titoli delle lastre: un salto netto rispetto al testo */
   --titolo-gigante: 680 min(2.75rem, 13vw) / 1.02 var(--carattere);
   --titolo-grande: 670 min(2.125rem, 10.5vw) / 1.08 var(--carattere);
-  --titolo-riga: 650 1.375rem / 1.25 var(--carattere);
+  --titolo-riga: 650 min(1.375rem, 10.5vw) / 1.25 var(--carattere);
   /* apertura di Servizi: sta nella colonna accanto al programma */
-  --titolo-presentazione: 750 1.75rem / 1.1429 var(--carattere);
+  --titolo-presentazione: 750 min(1.75rem, 12vw) / 1.1429 var(--carattere);
   --titolo-scena: 750 1.5rem / 1.1667 var(--carattere);
   --titolo-sezione: 750 1.75rem / 1.2143 var(--carattere);
   --titolo-card: 700 1.25rem / 1.4 var(--carattere);
@@ -166,14 +166,21 @@
   :root {
     --margine: 56px;
     --aria-lastra: 112px;
-    --titolo-gigante: 680 min(5.25rem, 9vw) / 0.98 var(--carattere);
-    --titolo-grande: 670 min(3.5rem, 7vw) / 1.03 var(--carattere);
+    --titolo-gigante: 680 min(4.25rem, 6.6vw) / 0.98 var(--carattere);
+    --titolo-grande: 670 min(2.75rem, 4.4vw) / 1.05 var(--carattere);
     --titolo-riga: 650 1.75rem / 1.2 var(--carattere);
     --titolo-presentazione: 750 2.75rem / 1.0910 var(--carattere);
     --titolo-sezione: 750 2.25rem / 1.1667 var(--carattere);
     --titolo-card: 700 1.375rem / 1.3637 var(--carattere);
     --testo-introduttivo: 450 1.1875rem / 1.579 var(--carattere);
     --tra-sezioni: 96px;
+  }
+}
+
+@media (min-width: 80em) {
+  :root {
+    --titolo-gigante: 680 min(5.25rem, 5.9vw) / 0.98 var(--carattere);
+    --titolo-grande: 670 min(3.5rem, 4.4vw) / 1.03 var(--carattere);
   }
 }
 

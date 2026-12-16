@@ -81,7 +81,7 @@ const etichette = voce('etichette');
   }
 
   .campo {
-    height: 27rem;
+    height: 432px;
     padding: 0;
   }
 
@@ -136,7 +136,7 @@ const etichette = voce('etichette');
 
   .pezzi {
     position: relative;
-    height: 17rem;
+    height: 272px;
     margin-top: 36px;
   }
 
@@ -183,11 +183,11 @@ const etichette = voce('etichette');
 
   @media (min-width: 64em) {
     .coppia {
-      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      grid-template-columns: minmax(0, 6fr) minmax(0, 7fr);
     }
 
     .girata {
-      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      grid-template-columns: minmax(0, 7fr) minmax(0, 6fr);
     }
 
     .girata .campo {
@@ -207,7 +207,8 @@ const etichette = voce('etichette');
     }
 
     .campo {
-      height: 37rem;
+      height: auto;
+      min-height: 592px;
     }
 
     .campo :global(.lista) {
@@ -238,21 +239,21 @@ const etichette = voce('etichette');
     }
 
     .pezzi {
-      height: 28rem;
+      height: 448px;
       margin-top: 0;
     }
 
     .pezzi :global(.scheda) {
       right: -80px;
       bottom: 0;
-      width: 620px;
+      width: min(100% + 48px, 620px);
       max-width: none;
     }
 
     .pezzi :global(.adesiva) {
       top: 0;
-      left: -40px;
-      width: min(100% + 40px, 560px);
+      left: 0;
+      width: min(100%, 560px);
       max-width: none;
     }
   }

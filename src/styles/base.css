@@ -8,6 +8,27 @@
   src: url('@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2-variations');
 }
 
+/* Finché Inter non arriva si vede Arial portato alle stesse misure: il testo non si sposta al cambio. */
+@font-face {
+  font-family: 'Inter di riserva';
+  font-weight: 100 599;
+  src: local('Arial'), local('Liberation Sans');
+  size-adjust: 107%;
+  ascent-override: 90.5%;
+  descent-override: 22.6%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Inter di riserva';
+  font-weight: 600 900;
+  src: local('Arial Bold'), local('Liberation Sans Bold');
+  size-adjust: 101%;
+  ascent-override: 95.9%;
+  descent-override: 23.9%;
+  line-gap-override: 0%;
+}
+
 *,
 *::before,
 *::after {
