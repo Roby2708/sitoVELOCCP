@@ -5,14 +5,43 @@ Un problema si chiude solo dopo averlo riprovato.
 
 | # | Gravità | A chi | Problema | Stato |
 |---|---|---|---|---|
-| 6 | Minore | copywriter, con frontend per i ritagli | Home: in tre punti l'immagine non conferma il testo accanto | Aperto |
-| 5 | Minore | frontend | Home: bordi interrotti negli angoli di etichetta e azione correttiva | Aperto |
-| 4 | Minore | frontend | Home su telefono: ritagli di lotti e scadenze troppo piccoli per leggerli | Aperto |
+| 6 | Minore | copywriter, con frontend per i ritagli | Home: in tre punti l'immagine non conferma il testo accanto | Corretto in `02d2728`, da riprovare |
+| 5 | Minore | frontend | Home: bordi interrotti negli angoli di etichetta e azione correttiva | Corretto in `02d2728`, da riprovare |
+| 4 | Minore | frontend | Home su telefono: ritagli di lotti e scadenze troppo piccoli per leggerli | Corretto in `02d2728`, da riprovare |
 | 1 | Minore | frontend | Servizi: a fine corsa «Riprendi» si vede ma non fa niente | Chiuso: riprovato nei tre browser; poi il pulsante è stato tolto |
 | 2 | Grave | frontend | Servizi: se lo script non si carica, le sei scene restano vuote | Chiuso: riprovato nei tre browser |
 | 3 | Minore | frontend | Servizi: il codice QR nelle schermate porta a `localhost:5173` | Chiuso: riletto nelle sei schermate, ora contiene «Etichetta di esempio» |
 
-## Giro 2, nuova grafica: IN CORSO, 16 dicembre 2026
+## Giro 3, versione finale della nuova grafica: INTERROTTO, 16 dicembre 2026
+
+Commit `02d2728`. Interrotto perché il computer andava spento: riprendere dall'elenco «Resta da provare».
+La copia provata era identica, file per file, alla cartella del progetto.
+
+| Prova | Esito su `02d2728` |
+|---|---|
+| Build, `astro check`, prove API | Senza errori; 88 su 88 |
+| Lighthouse su telefono, tre misure per pagina | Home 98 (chiesto almeno 95), Per chi è 99, Servizi 97, Prezzi, Domande e modulo 100; accessibilità, buone pratiche e SEO sempre 100 |
+| Problema 4 | Solo misurato a 360 px: il ritaglio dei lotti passa da 292×126 a 304×303 px, quello delle scadenze da 264×168 a 288×377. Leggibilità non ancora guardata |
+| Problemi 5 e 6 | Corretti secondo `frontend` e `copywriter`, non ancora riprovati |
+
+Riferito da `frontend`, non ripetuto da me: pagine, servizi, testi, navigazione, barra e domande nei tre browser, 491 superate e 4 saltate sulla versione delle 13:07; Servizi 85 superate e 2 saltate su quella delle 13:24.
+
+**Prova del modulo che falliva in WebKit** (`modulo.spec.ts:300`): era un errore della configurazione delle prove. Un giro sui tre browser consuma circa 42 email di conferma e il tetto del sito è 30 all'ora. Riprodotto su `dfb558d` (83 superate, 1 fallita); con `CONFERME_ORA` a 1000 solo nelle prove, 84 su 84. Il tetto vero resta 30 e lo controllano le prove API.
+
+### Resta da provare su `02d2728`
+
+1. Problemi 4, 5 e 6: a occhio a 360, 390 e 1440 px, aprendo tutte e sei le righe di «Nello stesso menu trovi anche».
+2. axe su Home, Per chi è e Servizi: tre larghezze, tre browser; più le sei scene in corsa. Su Home e Per chi è non è mai stato eseguito sulla nuova grafica.
+3. Contrasto dei testi sui pixel in Home, Per chi è e Servizi: tre browser. Le misure di `frontend` non hanno trovato niente sotto la soglia, ma sono di una versione precedente.
+4. Prove del sito complete nei tre browser, con la nuova `tests/playwright.config.ts`.
+5. Servizi con lo script in ritardo: dopo 1 secondo le scene devono comparire appena si scorre. Tre browser.
+6. Home con lo script in ritardo in WebKit, e in Firefox a 1440 px.
+7. A occhio: Home, Per chi è e Servizi a 360, 390, 768, 1024, 1440 e 1920 px; le altre pagine a 768, 1024 e 1920.
+8. Servizi con meno movimento e senza JavaScript: spazio sotto «Dati, limiti e valori di esempio», cambiato alle 13:24.
+
+Gli altri esiti del giro 2 su Prezzi, Domande, modulo, Privacy e Cookie restano validi: i loro file non sono cambiati.
+
+## Giro 2, nuova grafica, 16 dicembre 2026
 
 Commit `dfb558d`, ramo `nuova-grafica`. Dopo questo commit `frontend` sta ancora cambiando Home, Per chi è, alcuni ritagli e lo script di avvio di Servizi: per queste tre pagine gli esiti qui sotto vanno rifatti sulla versione finale.
 
