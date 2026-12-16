@@ -52,3 +52,7 @@ Lavora una sola sessione per volta.
 
 ## Differenze tra il PC e il cloud
 La sezione «Ambiente» degli agenti descrive il PC dell'utente (`/mnt/c/…`, `~/strumenti-veloccp`, cartella temporanea, «niente git»). Nel cloud va aggiornata: percorsi del repository, `npm ci`, Playwright e sharp da installare fuori dal progetto. Se gli agenti non possono scriversi tra loro, i messaggi passano dal coordinatore. Salva spesso con commit e push sul repository.
+
+## Correzioni dell'utente alla pagina Servizi (16/12/2026)
+
+La prima versione gli va bene. Ha chiesto: via le barre di avanzamento e il pulsante Avvia; parte da sola al primo scroll e, mentre corre, scorrere non ha effetto; unico comando una freccia in basso con scritto «Salta», che porta all'invito alla demo; testi che arrivano dal basso ed escono verso l'alto. Superano le regole precedenti (Pausa, stop con scroll o tocco). Le fa `frontend`, i testi `copywriter`, le prove `qualita`.
