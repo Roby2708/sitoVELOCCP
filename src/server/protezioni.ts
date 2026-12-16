@@ -11,6 +11,11 @@ export class Limite {
     this.#finestraMs = finestraMs;
   }
 
+  /** Quante chiavi sono in memoria. */
+  get chiavi(): number {
+    return this.#usi.size;
+  }
+
   /** Secondi da aspettare; 0 se si può procedere. */
   attesa(chiave: string, ora: number): number {
     this.#pulisci(ora);
@@ -19,8 +24,10 @@ export class Limite {
     return Math.max(1, Math.ceil((usi[0]! + this.#finestraMs - ora) / 1000));
   }
 
+  /** La chiave è un dato personale: si cancella allo scadere, anche se non arrivano altri invii. */
   segna(chiave: string, ora: number): void {
     this.#usi.set(chiave, [...(this.#usi.get(chiave) ?? []), ora]);
+    setTimeout(() => this.#pulisci(ora + this.#finestraMs), this.#finestraMs).unref();
   }
 
   /** Annulla un uso segnato: un invio fallito non consuma i tentativi. */
