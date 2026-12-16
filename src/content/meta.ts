@@ -8,7 +8,7 @@ export interface MetaPagina {
 }
 
 export const immagineCondivisione = {
-  alt: 'veloCCP: il cruscotto con i controlli HACCP di oggi, con dati di esempio.',
+  alt: 'Logo di veloCCP, la frase «Vedi subito quali controlli HACCP mancano oggi» e il cruscotto del programma, con dati di esempio.',
 } as const;
 
 export const meta = {

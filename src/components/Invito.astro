@@ -2,13 +2,13 @@
 // La chiusura della pagina. Il messaggio è lo stesso, la composizione cambia da pagina a pagina.
 import { Picture } from 'astro:assets';
 import { invito } from '@/content/invito.ts';
-import cruscotto from '@/schermate/cruscotto.png';
-import telefono from '@/schermate/menu.png';
+import menu from '@/schermate/vere/menu-telefono.webp';
+import ispezione from '@/schermate/servizi/ispezione-telefono-4.webp';
 import Pulsante from './Pulsante.astro';
 
 interface Props {
-  /** `inclinata`: cruscotto di sbieco, tagliato dal bordo. `telefono`: campo blu. `sola`: solo parole, grandi. */
-  forma: 'inclinata' | 'telefono' | 'sola';
+  /** `ispezione`: fondo chiaro, telefono appoggiato al bordo. `telefono`: campo blu con il menu. `sola`: solo parole. */
+  forma: 'ispezione' | 'telefono' | 'sola';
   testi?: { titolo: string; testo: string };
 }
 const { forma, testi = invito } = Astro.props;
@@ -23,15 +23,10 @@ const suBlu = forma === 'telefono';
       <Pulsante tipo={suBlu ? 'su-banner' : 'primario'} href={invito.pulsante.href} data-primario>{invito.pulsante.testo}</Pulsante>
     </div>
   </div>
-  {/* Ornamento: le stesse schermate sono già descritte altrove. */}
-  {forma === 'inclinata' && (
-    <div class="foto" aria-hidden="true">
-      <Picture src={cruscotto} formats={['avif', 'webp']} fallbackFormat="webp" widths={[640, 960, 1440, 1920]} sizes="(min-width: 64em) 960px, 150vw" quality={70} alt="" />
-    </div>
-  )}
-  {forma === 'telefono' && (
-    <div class="foto" aria-hidden="true">
-      <Picture src={telefono} formats={['avif', 'webp']} fallbackFormat="webp" widths={[300, 600, 900]} sizes="340px" quality={70} alt="" />
+  {/* Il menu è un ornamento: è già descritto altrove. L'ispezione si vede solo qui. */}
+  {forma !== 'sola' && (
+    <div class="foto" {...(suBlu ? { 'aria-hidden': 'true' } : { role: 'img', 'aria-label': invito.alt })}>
+      <Picture src={suBlu ? menu : ispezione} formats={['avif', 'webp']} fallbackFormat="webp" widths={[320, 480, 720, 960]} sizes="(min-width: 64em) 400px, min(100vw - 72px, 340px)" quality={74} alt="" />
     </div>
   )}
 </section>
@@ -56,78 +51,62 @@ const suBlu = forma === 'telefono';
     margin-top: 28px;
   }
 
+  .foto {
+    width: min(100% - 2 * var(--margine), 356px);
+    height: clamp(260px, 100svh - 28rem, 460px);
+    margin: 32px auto 0;
+    padding: 8px 8px 0;
+    overflow: hidden;
+    border-radius: var(--raggio-pannello) var(--raggio-pannello) 0 0;
+    background: var(--blu-notte);
+    box-shadow: var(--ombra-pannello);
+  }
+
   .foto :global(img) {
     width: 100%;
     height: auto;
+    border-radius: var(--raggio-scheda) var(--raggio-scheda) 0 0;
   }
 
-  .inclinata {
+  .ispezione {
     padding-bottom: 0;
-  }
-
-  .inclinata .foto {
-    width: 150%;
-    height: 304px;
-    margin: 40px 0 0 12%;
-    perspective: 1400px;
-  }
-
-  .inclinata .foto :global(img) {
-    border-radius: var(--raggio-ritaglio);
-    box-shadow: var(--ombra-pannello);
-    transform: rotateY(-16deg) rotateX(10deg) rotateZ(4deg);
-    transform-origin: 0 0;
   }
 
   .telefono .foto {
     display: none;
   }
 
-  .sola .contenitore {
-    text-align: left;
-  }
-
   @media (min-width: 64em) {
-    .inclinata {
+    .ispezione {
       min-height: 40rem;
       padding-bottom: var(--aria-lastra);
     }
 
-    .inclinata .parole {
-      max-width: 45%;
-    }
-
-    .inclinata .foto {
-      position: absolute;
-      top: 72px;
-      left: 57%;
-      width: 1000px;
-      height: auto;
-      margin: 0;
+    .ispezione .parole {
+      max-width: 56%;
     }
 
     .telefono .parole {
       max-width: 62%;
     }
 
+    .foto,
     .telefono .foto {
       position: absolute;
-      top: 72px;
       right: max(var(--margine), (100% - 1288px) / 2);
       display: block;
+      height: auto;
+      margin: 0;
+    }
+
+    .telefono .foto {
+      top: 72px;
       width: 340px;
-      padding: 8px;
-      border-radius: var(--raggio-pannello);
-      background: var(--blu-notte);
-      box-shadow: var(--ombra-pannello);
     }
 
-    .telefono .foto :global(img) {
-      border-radius: var(--raggio-scheda);
-    }
-
-    .sola .contenitore {
-      display: grid;
+    .ispezione .foto {
+      bottom: 0;
+      width: 400px;
     }
   }
 </style>

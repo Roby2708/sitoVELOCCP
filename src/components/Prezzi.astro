@@ -1,5 +1,5 @@
 ---
-// Come si arriva al prezzo. I tre passi sono fogli che, scorrendo, si fermano uno sopra l'altro.
+// Come si arriva al prezzo: il titolo e i tre passi stanno in una schermata.
 import { prezzi } from '@/content/prezzi.ts';
 import Piani from './Piani.astro';
 import Pulsante from './Pulsante.astro';
@@ -105,43 +105,11 @@ const { piani } = prezzi;
     }
 
     ol {
-      gap: 24px;
       margin: 0;
     }
 
     li {
-      min-height: 15rem;
-      padding: 36px 40px;
-    }
-
-    h3 {
-      font: var(--titolo-grande);
-      letter-spacing: -0.03em;
-    }
-
-    li p {
-      margin-top: 16px;
-    }
-  }
-
-  /* le schede si fermano a scalini solo se lo schermo è alto abbastanza da contenerle */
-  @media (min-width: 64em) and (min-height: 44em) {
-    h2 {
-      position: sticky;
-      top: calc(var(--altezza-barra) + 64px);
-    }
-
-    li {
-      position: sticky;
-      top: calc(var(--altezza-barra) + 64px);
-    }
-
-    li:nth-child(2) {
-      top: calc(var(--altezza-barra) + 64px + 6rem);
-    }
-
-    li:nth-child(3) {
-      top: calc(var(--altezza-barra) + 64px + 12rem);
+      padding: 28px 36px;
     }
   }
 </style>

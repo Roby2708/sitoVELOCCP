@@ -59,6 +59,11 @@
     radial-gradient(46% 42% at 100% 28%, rgb(132 199 228 / 0.5), transparent 70%),
     radial-gradient(52% 46% at 58% 100%, rgb(95 152 191 / 0.3), transparent 70%),
     linear-gradient(160deg, #f0f9fd, #deeef8 55%, #d3e6f3);
+  /* lastre chiare: solo le due luci in alto, quella in basso finirebbe tagliata dal bordo */
+  --campo-cielo:
+    radial-gradient(58% 48% at 10% 0%, rgb(151 223 247 / 0.6), transparent 70%),
+    radial-gradient(46% 42% at 100% 28%, rgb(132 199 228 / 0.5), transparent 70%),
+    linear-gradient(160deg, #f0f9fd, #deeef8 55%, #d3e6f3);
   /* sezioni sotto l'apertura: una luce sola, lontana dai testi lunghi */
   --inizio-sezione: #e6f3fa;
   --sfondo-sezione:
@@ -140,7 +145,7 @@
   --contenuto: 1288px;
   --margine: 20px;
   --tra-lastre: 8px;
-  --aria-lastra: 56px;
+  --aria-lastra: 44px;
   --tra-sezioni: 56px;
   --altezza-controllo: 48px;
   --altezza-barra: 60px;
@@ -158,15 +163,15 @@
     --margine: 40px;
     --tra-lastre: 12px;
     --raggio-lastra: 36px;
-    --aria-lastra: 88px;
+    --aria-lastra: 72px;
   }
 }
 
 @media (min-width: 64em) {
   :root {
     --margine: 56px;
-    --aria-lastra: 112px;
-    --titolo-gigante: 680 min(4.25rem, 6.6vw) / 0.98 var(--carattere);
+    --aria-lastra: 80px;
+    --titolo-gigante: 680 min(3.75rem, 6.6vw) / 1 var(--carattere);
     --titolo-grande: 670 min(2.75rem, 4.4vw) / 1.05 var(--carattere);
     --titolo-riga: 650 1.75rem / 1.2 var(--carattere);
     --titolo-presentazione: 750 2.75rem / 1.0910 var(--carattere);
@@ -179,8 +184,8 @@
 
 @media (min-width: 80em) {
   :root {
-    --titolo-gigante: 680 min(5.25rem, 5.9vw) / 0.98 var(--carattere);
-    --titolo-grande: 670 min(3.5rem, 4.4vw) / 1.03 var(--carattere);
+    --titolo-gigante: 680 min(4.5rem, 5.9vw) / 1 var(--carattere);
+    --titolo-grande: 670 min(3.125rem, 4.4vw) / 1.04 var(--carattere);
   }
 }
 
@@ -209,6 +214,7 @@
 @media print {
   :root {
     --sfondo-pagina: none;
+    --campo-cielo: none;
     --sfondo-apertura: none;
     --sfondo-sezione: none;
     --vetro-scheda: var(--superficie);

@@ -1,8 +1,8 @@
 ---
 // Titolo, giornata di esempio e programma che sale dal bordo della lastra, sopra un campo blu curvo.
 import { Picture } from 'astro:assets';
-import cruscotto from '@/schermate/cruscotto.png';
-import telefono from '@/schermate/telefono.png';
+import cruscotto from '@/ritagli/cruscotto.webp';
+import telefono from '@/schermate/vere/telefono.webp';
 import { apertura } from '@/content/apertura.ts';
 import Giornata from './Giornata.astro';
 import Pulsante from './Pulsante.astro';
@@ -61,7 +61,7 @@ import Pulsante from './Pulsante.astro';
 
   .testo {
     max-width: 38rem;
-    margin-top: 20px;
+    margin-top: 16px;
     font: var(--testo-introduttivo);
     color: var(--testo-secondario);
   }
@@ -69,24 +69,25 @@ import Pulsante from './Pulsante.astro';
   .azioni {
     display: grid;
     gap: 8px;
-    margin-top: 24px;
+    margin-top: 20px;
   }
 
   .apertura :global(.giornata) {
-    margin-top: 32px;
+    margin-top: 24px;
   }
 
+  /* prende lo schermo che resta sotto i testi: l'apertura si vede intera. Con il testo ingrandito vale il minimo. */
   .prodotto {
     position: relative;
-    height: 492px;
-    margin-top: 28px;
+    height: clamp(240px, 100svh - 37.5rem, 492px);
+    margin-top: 20px;
   }
 
   /* il campo blu: un'ellisse larga, si vede solo la cima */
   .prodotto::before {
     content: '';
     position: absolute;
-    inset: 72px -45% -60%;
+    inset: 56px -45% -80%;
     border-radius: 50%;
     background: var(--campo-blu);
   }
@@ -131,12 +132,12 @@ import Pulsante from './Pulsante.astro';
 
   @media (min-width: 768px) {
     .prodotto {
-      height: min(54vw, 736px);
-      margin-top: 32px;
+      height: clamp(240px, 100svh - 31rem, min(44vw, 630px));
+      margin-top: 24px;
     }
 
     .prodotto::before {
-      inset: 120px -18% -70%;
+      inset: 88px -18% -90%;
     }
 
     .computer {
@@ -156,7 +157,7 @@ import Pulsante from './Pulsante.astro';
 
     .telefono {
       position: absolute;
-      top: 72px;
+      top: 44px;
       right: max(var(--margine), (100% - 1288px) / 2);
       width: min(23%, 300px);
       margin: 0;
@@ -169,7 +170,7 @@ import Pulsante from './Pulsante.astro';
       align-items: end;
       justify-content: space-between;
       gap: 48px;
-      margin-top: 32px;
+      margin-top: 24px;
     }
 
     .testo,

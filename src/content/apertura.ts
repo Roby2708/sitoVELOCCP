@@ -5,15 +5,15 @@ export const apertura = {
   primario: { testo: 'Richiedi una demo', href: '/richiedi-demo/' },
   secondario: { testo: 'Guarda veloCCP al lavoro', href: '/servizi/' },
   giornata: {
-    fatti: '9 controlli fatti',
-    mancanti: '7 da fare dalle 23:00',
-    etichetta: 'Giornata di esempio: 9 controlli fatti su 16, 7 da fare dalle 23:00.',
+    fatti: '11 controlli fatti',
+    mancanti: '11 da fare',
+    etichetta: 'Giornata di esempio: 11 controlli fatti, tutti quelli previsti finora, e 11 ancora da fare oggi.',
   },
   alt: {
     cruscotto:
-      'Cruscotto di veloCCP sul computer, con dati di esempio: 9 controlli fatti su 16, 10 non conformità aperte, 2 valori fuori limite e le prossime scadenze.',
+      'Cruscotto di veloCCP sul computer, con dati di esempio: 11 controlli eseguiti su 11 previsti finora e 11 ancora da fare oggi, 9 non conformità aperte, 1 valore fuori limite e 6 scadenze, di cui 2 già passate.',
     telefono:
-      "veloCCP sul telefono, con dati di esempio: 7 controlli da fare, le azioni rapide e l'elenco «Da fare oggi».",
+      'Cruscotto di veloCCP sul telefono, con dati di esempio: 11 controlli ancora da fare oggi, le azioni rapide, 11 controlli eseguiti e 9 non conformità aperte.',
   },
   nota: 'Giornata, dati e valori di esempio. Limiti e frequenze si definiscono con il consulente.',
 } as const;

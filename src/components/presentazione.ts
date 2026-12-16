@@ -5,9 +5,10 @@
  * Stati:
  *   attesa  in cima: il primo scroll verso il basso la fa partire
  *   corre   va avanti da sola; rotella, dito e tasti di scorrimento non hanno effetto
+ *   salta   «Salta» o Esc: la scena resta com'è e scivola via mentre sale l'invito
  *   libera  finita, saltata o lasciata: si scorre a mano, e tornando in cima si torna in attesa
  */
-type Stato = 'attesa' | 'corre' | 'libera';
+type Stato = 'attesa' | 'corre' | 'salta' | 'libera';
 
 interface Tempo {
   x: number;
@@ -35,6 +36,7 @@ interface Scena {
 
 const DURATA_AVVIO = 120;
 const DURATA_ARRIVO = 1600;
+const DURATA_SALTO = 1350;
 /** Parte di schermo da scorrere prima della prima scena: la stessa di --avvio nel CSS. */
 const QUOTA_AVVIO = 0.05;
 /** Barra di scorrimento trascinata: dopo questo silenzio si riparte da dove è stata lasciata. */
@@ -249,7 +251,7 @@ export function avviaPresentazione(): void {
   };
 
   /** Lo scorrimento è bloccato solo mentre la pagina si muove davvero: se si inceppa, torna libero da solo. */
-  const bloccata = () => stato === 'corre' && performance.now() - ultimoIstante < INCEPPATA;
+  const bloccata = () => (stato === 'corre' || stato === 'salta') && performance.now() - ultimoIstante < INCEPPATA;
 
   /** Falso se il prossimo fotogramma non è ancora arrivato: la scena aspetta invece di mostrare il vuoto. */
   const immaginePronta = (tempo: number): boolean => {
@@ -320,12 +322,27 @@ export function avviaPresentazione(): void {
   };
 
   const vaiAllInvito = () => {
-    libera();
     misura();
     partita = true;
-    // Di colpo: con lo scorrimento dolce le sei scene passerebbero tutte in un lampo.
-    scrollTo({ top: posizione(durataTotale()), behavior: 'instant' });
+    stato = 'salta';
+    const arrivo = posizione(durataTotale());
+    // Le scene che mancano non si vedono passare: si va subito alla fine del palco, che resta fermo sulla scena
+    // di adesso, e da lì si scorre piano l'ultimo pezzo.
+    const da = Math.max(scrollY, Math.min(arrivo, cima + sezione.offsetHeight - palco.offsetHeight));
+    scrollTo({ top: da, behavior: 'instant' });
     invito.querySelector<HTMLElement>('a')?.focus({ preventScroll: true });
+    const inizioSalto = performance.now();
+    ultimoIstante = inizioSalto;
+    const scivola = (ora: number) => {
+      if (stato !== 'salta') return;
+      ultimoIstante = ora;
+      const p = limita((ora - inizioSalto) / DURATA_SALTO, 0, 1);
+      scrollTo({ top: da + (arrivo - da) * morbido(p), behavior: 'instant' });
+      if (p < 1) return void requestAnimationFrame(scivola);
+      libera();
+      applica();
+    };
+    requestAnimationFrame(scivola);
   };
 
   // ---- Gesti: il primo verso il basso fa partire, poi non hanno effetto finché la pagina corre ----
@@ -399,6 +416,7 @@ export function avviaPresentazione(): void {
   addEventListener(
     'scroll',
     () => {
+      if (stato === 'salta') return;
       if (attiva && stato !== 'corre') {
         if (scrollY <= cima + 2) stato = 'attesa';
         else {
@@ -440,7 +458,7 @@ export function avviaPresentazione(): void {
       ultimaY = scrollY;
     }
     if (!attiva) libera();
-    else if (stato !== 'corre') stato = scrollY <= cima + 2 ? 'attesa' : 'libera';
+    else if (stato !== 'corre' && stato !== 'salta') stato = scrollY <= cima + 2 ? 'attesa' : 'libera';
     mostrata = -2;
     applica();
   };

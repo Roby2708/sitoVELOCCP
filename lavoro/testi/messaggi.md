@@ -13,7 +13,7 @@ Fase 1, 15/12/2026. Base per tutti i testi del sito. Le funzioni citate sono sol
 - **Problema:** con i fogli appesi, il controllo saltato si scopre quando la giornata è finita.
 - **Che cosa fa veloCCP:** elenca i controlli di oggi con locale, finestra oraria e stato.
 - **Funzioni:** Controlli di oggi, Registri, notifiche.
-- **Si vede in:** cruscotto, riquadro «Controlli di oggi: 9 su 16» e tabella «Da fare oggi» (dati di esempio).
+- **Si vede in:** cruscotto, frase «Oggi restano 11 controlli da fare» e riquadro «Controlli eseguiti: 11 su 11», cioè quelli previsti finora (dati di esempio).
 - **Parla soprattutto a:** titolare, responsabile HACCP.
 
 ### 2. Il controllo si registra dove si fa

@@ -1,127 +1,166 @@
 ---
-// Le altre funzioni in righe larghe. Ogni riga si apre da sola; su computer basta passarci sopra o arrivarci
-// con Tab, e il ritaglio compare nel riquadro accanto. Senza JavaScript si apre con un clic.
-import { ChevronDown } from '@lucide/astro';
+// Le altre funzioni: i nomi da una parte, il pezzo di programma dall'altra. Ogni 4 secondi si passa da soli alla voce
+// dopo; chi ci passa sopra o ci arriva con Tab la sceglie e ferma il giro finché resta lì, un clic lo ferma del tutto.
+// Senza JavaScript è un elenco con tutto in vista.
 import { funzioni } from '@/content/funzioni.ts';
-import attrezzature from '@/ritagli/attrezzature.webp';
 import documenti from '@/ritagli/documenti.webp';
 import ispezione from '@/ritagli/ispezione.webp';
 import lotti from '@/ritagli/lotto.webp';
 import ricette from '@/ritagli/ricette.webp';
 import scadenze from '@/ritagli/scadenze.webp';
+import attrezzature from '@/schermate/vere/verifiche.webp';
 import Icona from './Icona.astro';
 import Ritaglio from './Ritaglio.astro';
 
 const ritagli = { scadenze, lotti, ricette, documenti, attrezzature, ispezione };
-const righe = funzioni.card.flatMap((c) => (c.id in ritagli ? [{ ...c, ritaglio: ritagli[c.id as keyof typeof ritagli] }] : []));
+const voci = funzioni.card.flatMap((c) => (c.id in ritagli ? [{ ...c, ritaglio: ritagli[c.id as keyof typeof ritagli] }] : []));
 ---
 
 <section class="funzioni lastra" aria-labelledby="titolo-funzioni">
   <div class="contenitore">
     <h2 class="grande" id="titolo-funzioni">{funzioni.altreFunzioni}</h2>
-
-    <div class="righe">
-      {righe.map((r, i) => (
-        <details name="funzioni" open={i === 0}>
-          <summary>
-            <span class="nome">{r.nome}</span>
-            <span class="testo">{r.testo}</span>
-            <ChevronDown size={24} stroke-width={2} aria-hidden="true" />
-          </summary>
-          <div class="vista"><Ritaglio src={r.ritaglio} alt={r.alt} largo={480} /></div>
-        </details>
+    <ul class="voci">
+      {voci.map((v, i) => (
+        <li data-attiva={i === 0 ? '' : undefined}>
+          {/* `disabled` finché lo script non c'è: senza, il pulsante non farebbe niente */}
+          <h3><button type="button" disabled aria-current={i === 0 ? 'true' : undefined}>{v.nome}</button></h3>
+          <div class="testo"><p>{v.testo}</p></div>
+          <div class="vista"><Ritaglio src={v.ritaglio} alt={v.alt} largo={440} /></div>
+        </li>
       ))}
-    </div>
+    </ul>
+  </div>
+</section>
 
-    <div class="sempre">
-      <h3>{funzioni.sempre.titolo}</h3>
-      <ul>
-        {funzioni.sempre.voci.map((v) => <li><Icona nome={v.icona} />{v.testo}</li>)}
-      </ul>
-    </div>
+<section class="sempre lastra ghiaccio" aria-labelledby="titolo-sempre">
+  <div class="contenitore">
+    <h2 id="titolo-sempre">{funzioni.sempre.titolo}</h2>
+    <ul>
+      {funzioni.sempre.voci.map((v) => <li><Icona nome={v.icona} />{v.testo}</li>)}
+    </ul>
   </div>
 </section>
 
 <script>
-  const righe = [...document.querySelectorAll<HTMLDetailsElement>('.righe details')];
-  const affiancate = matchMedia('(min-width: 64em)');
-  for (const riga of righe) {
-    const apri = () => {
-      if (affiancate.matches) riga.open = true;
+  const PASSO = 4000;
+  const elenco = document.querySelector<HTMLElement>('.funzioni .voci')!;
+  const voci = [...elenco.querySelectorAll<HTMLElement>(':scope > li')];
+  const pulsanti = voci.map((v) => v.querySelector('button')!);
+  const menoMovimento = matchMedia('(prefers-reduced-motion: reduce)');
+  let attiva = 0;
+  let timer = 0;
+  let inVista = false;
+  /** Un clic: da lì in poi la voce la cambia solo chi guarda. */
+  let scelta = false;
+  let sopra = false;
+  let conTastiera = false;
+
+  const mostra = (n: number) => {
+    attiva = n;
+    voci.forEach((v, i) => v.toggleAttribute('data-attiva', i === n));
+    pulsanti.forEach((p, i) => (i === n ? p.setAttribute('aria-current', 'true') : p.removeAttribute('aria-current')));
+  };
+
+  const fermo = () =>
+    scelta || sopra || conTastiera || !inVista || document.hidden || menoMovimento.matches;
+
+  const riparti = () => {
+    clearTimeout(timer);
+    if (fermo()) return;
+    timer = window.setTimeout(() => {
+      if (!fermo()) mostra((attiva + 1) % voci.length);
+      riparti();
+    }, PASSO);
+  };
+
+  pulsanti.forEach((p, i) => {
+    p.disabled = false;
+    const scegli = () => {
+      mostra(i);
+      riparti();
     };
-    riga.addEventListener('pointerenter', (e) => e.pointerType === 'mouse' && apri());
-    riga.addEventListener('focusin', apri);
-    // Accanto c'è sempre un ritaglio: lì la riga aperta non si chiude, se ne apre un'altra.
-    riga.querySelector('summary')!.addEventListener('click', (e) => {
-      if (affiancate.matches && riga.open) e.preventDefault();
+    p.addEventListener('pointerenter', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      sopra = true;
+      scegli();
     });
-  }
+    p.addEventListener('pointerleave', () => {
+      sopra = false;
+      riparti();
+    });
+    p.addEventListener('focus', () => {
+      conTastiera = p.matches(':focus-visible');
+      if (conTastiera) scegli();
+    });
+    p.addEventListener('blur', () => {
+      conTastiera = false;
+      riparti();
+    });
+    p.addEventListener('click', () => {
+      scelta = true;
+      scegli();
+    });
+  });
+
+  new IntersectionObserver(
+    ([e]) => {
+      inVista = e!.isIntersecting;
+      riparti();
+    },
+    { threshold: 0.6 },
+  ).observe(elenco);
+  document.addEventListener('visibilitychange', riparti);
+  menoMovimento.addEventListener('change', riparti);
 </script>
 
 <style>
-  .righe {
-    margin-top: 28px;
-    border-bottom: 1px solid var(--bordo);
+  @media (min-width: 64em) {
+    .funzioni {
+      padding-block: 56px;
+    }
   }
 
-  details {
-    border-top: 1px solid var(--bordo);
-  }
-
-  summary {
+  .voci {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 6px 16px;
-    padding-block: 20px;
-    list-style: none;
-    cursor: pointer;
+    gap: 32px;
+    margin-top: 20px;
   }
 
-  summary::-webkit-details-marker {
-    display: none;
-  }
-
-  summary :global(svg) {
-    grid-area: 1 / 2;
-    align-self: center;
-    color: var(--primario);
-    transition: transform var(--durata) var(--andamento);
-  }
-
-  [open] summary :global(svg) {
-    transform: rotate(180deg);
-  }
-
-  .nome {
+  button {
+    padding: 0;
+    border: 0;
     font: var(--titolo-riga);
-    letter-spacing: -0.025em;
+    letter-spacing: -0.02em;
+    text-align: left;
+    color: var(--testo);
+    background: none;
   }
 
-  .testo {
-    grid-column: 1 / -1;
-    max-width: 38rem;
+  .testo p {
+    max-width: 34rem;
+    padding-top: 6px;
     color: var(--testo-secondario);
   }
 
   .vista {
     display: grid;
-    place-items: center;
-    margin-bottom: 24px;
-    padding: 8px;
+    justify-items: center;
+    margin-top: 16px;
+    padding: 20px 16px;
     border-radius: var(--raggio-pannello);
     background: var(--campo-blu);
   }
 
   .vista :global(.ritaglio) {
     width: 100%;
-    max-width: 480px;
+    max-width: 440px;
   }
 
   .sempre {
-    margin-top: 48px;
+    padding-block: 36px;
   }
 
-  .sempre h3 {
+  .sempre h2 {
     font: var(--titolo-riga);
     letter-spacing: -0.025em;
   }
@@ -129,7 +168,7 @@ const righe = funzioni.card.flatMap((c) => (c.id in ritagli ? [{ ...c, ritaglio:
   .sempre ul {
     display: grid;
     gap: 14px 32px;
-    margin-top: 20px;
+    margin-top: 18px;
   }
 
   .sempre li {
@@ -147,55 +186,176 @@ const righe = funzioni.card.flatMap((c) => (c.id in ritagli ? [{ ...c, ritaglio:
     }
   }
 
-  @media (min-width: 64em) {
-    .righe {
-      position: relative;
-      margin-top: 56px;
-      border-bottom: 0;
-    }
-
-    details {
-      width: calc(50% - 32px);
-    }
-
-    details:last-child {
-      border-bottom: 1px solid var(--bordo);
-    }
-
-    summary {
-      padding-block: 22px;
-    }
-
-    summary :global(svg) {
-      display: none;
-    }
-
-    .nome {
-      color: var(--testo-terziario);
-      transition: color var(--durata) var(--andamento);
-    }
-
-    [open] .nome {
-      color: var(--primario);
-    }
-
-    .vista {
-      position: absolute;
-      inset: 0 0 0 calc(50% + 32px);
-      margin: 0;
-      padding: 28px;
-      border-radius: var(--raggio-lastra);
-    }
-
-    .sempre {
+  @container lastra (width >= 72em) {
+    .sempre .contenitore {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      gap: 64px;
-      margin-top: 96px;
+      grid-template-columns: auto minmax(0, 1fr);
+      align-items: center;
+      gap: 56px;
     }
 
     .sempre ul {
-      margin-top: 0;
+      grid-template-columns: repeat(4, auto);
+      justify-content: space-between;
+      gap: 24px;
+      margin: 0;
+    }
+  }
+
+  /* ---- Con JavaScript: una voce alla volta ---- */
+  @media (scripting: enabled) {
+    /* telefono: immagine, nomi in due colonne, descrizione della voce attiva */
+    .voci {
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .voci > li {
+      display: contents;
+    }
+
+    .vista {
+      grid-area: 1 / 1 / 2 / -1;
+      align-content: start;
+      align-content: safe center;
+      overflow: hidden;
+      height: clamp(220px, 100svh - 36rem, 340px);
+      margin: 0 0 4px;
+      padding: 16px 16px 0;
+      background: none;
+    }
+
+    /* il campo blu è uno solo e resta fermo: cambia il pezzo di programma sopra */
+    .voci::before {
+      content: '';
+      grid-area: 1 / 1 / 2 / -1;
+      margin-bottom: 4px;
+      border-radius: var(--raggio-pannello);
+      background: var(--campo-blu);
+    }
+
+    /* tutte nella stessa cella, alta quanto la più lunga: quando la voce cambia non si sposta niente */
+    .testo {
+      grid-area: 5 / 1 / 6 / -1;
+    }
+
+    .vista,
+    .testo {
+      visibility: hidden;
+      opacity: 0;
+      transition:
+        opacity 450ms linear,
+        visibility 0s 450ms;
+    }
+
+    [data-attiva] > .vista,
+    [data-attiva] > .testo {
+      visibility: visible;
+      opacity: 1;
+      transition:
+        opacity 450ms linear,
+        visibility 0s;
+    }
+
+    .vista :global(.ritaglio) {
+      transform: translateY(14px);
+      transition: transform 600ms var(--andamento);
+    }
+
+    [data-attiva] > .vista :global(.ritaglio) {
+      transform: none;
+    }
+
+    h3 {
+      display: grid;
+      min-width: 0;
+    }
+
+    button {
+      min-height: 48px;
+      padding: 6px 12px;
+      border-radius: var(--raggio-controllo);
+      font: 600 0.9375rem / 1.25 var(--carattere);
+      letter-spacing: -0.01em;
+      color: var(--testo-secondario);
+      background: var(--superficie-tenue);
+      cursor: pointer;
+      transition:
+        color 300ms var(--andamento),
+        background-color 300ms var(--andamento);
+    }
+
+    /* azzurro e non blu: il blu pieno è dei pulsanti che portano alla demo */
+    [data-attiva] > h3 button {
+      color: var(--testo);
+      background: var(--blu-ghiaccio);
+    }
+
+    @media (min-width: 64em) {
+      /* nomi e descrizione a sinistra, immagine a destra: i nomi stanno fermi sotto il mouse */
+      .voci {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        grid-template-rows: repeat(6, auto) 1fr;
+        gap: 4px 48px;
+        margin-top: 28px;
+      }
+
+      h3 {
+        grid-column: 1;
+      }
+
+      .testo {
+        grid-area: 7 / 1;
+        padding: 8px 24px 0;
+      }
+
+      .voci::before,
+      .vista {
+        grid-area: 1 / 2 / -1 / 3;
+        height: auto;
+        margin: 0;
+        border-radius: var(--raggio-lastra);
+      }
+
+      .vista {
+        contain: size;
+        padding: 28px 28px 0;
+      }
+
+      button {
+        min-height: 3.125rem;
+        padding: 8px 24px;
+        font: var(--titolo-card);
+        letter-spacing: -0.02em;
+        background: none;
+      }
+
+      li:not([data-attiva]) button:hover {
+        color: var(--testo);
+      }
+    }
+  }
+
+  /* testo molto ingrandito su telefono: un nome per riga, senza spezzarlo */
+  @media (scripting: enabled) {
+    @container lastra (width < 16em) {
+      .voci {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .testo {
+        grid-area: 8 / 1 / 9 / -1;
+      }
+    }
+  }
+
+  @media (scripting: enabled) and (prefers-reduced-motion: reduce) {
+    .voci > li,
+    .voci button,
+    .voci > li > .testo,
+    .voci > li > .vista,
+    .vista :global(.ritaglio) {
+      transition: none;
     }
   }
 </style>

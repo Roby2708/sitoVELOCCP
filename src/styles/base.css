@@ -127,7 +127,7 @@ main {
 }
 
 .lastra.cielo {
-  background: var(--sfondo-pagina);
+  background: var(--campo-cielo);
 }
 
 .lastra.ghiaccio {
@@ -144,7 +144,7 @@ main {
 }
 
 .lastra.prima {
-  padding-top: calc(var(--altezza-barra) + var(--tra-lastre) + 44px);
+  padding-top: calc(var(--altezza-barra) + var(--tra-lastre) + 36px);
 }
 
 .gigante {
@@ -159,7 +159,7 @@ main {
 
 @media (min-width: 64em) {
   .lastra.prima {
-    padding-top: calc(var(--altezza-barra) + var(--tra-lastre) + 64px);
+    padding-top: calc(var(--altezza-barra) + var(--tra-lastre) + 44px);
   }
 }
 

@@ -1,4 +1,4 @@
-// Pezzi d'interfaccia ingranditi, ritagliati dalle schermate vere in src/schermate/.
+// Pezzi d'interfaccia ingranditi. Vengono tutti dal programma vero: src/schermate/servizi/ e src/schermate/vere/.
 // Se una schermata cambia, si ricontrollano le misure e si rilancia:  node src/ritagli/ritaglia.mjs
 import sharp from 'sharp';
 
@@ -7,6 +7,8 @@ const schermate = new URL('../schermate/', qui);
 
 /** nome: [immagine, sinistra, alto, larghezza, altezza] in pixel dell'originale. */
 const ritagli = {
+  // si ferma sopra «Andamento»
+  cruscotto: ['vere/cruscotto.webp', 0, 0, 2880, 1640],
   'da-fare': ['servizi/controlli-intero-2.webp', 36, 611, 894, 1091],
   'nei-limiti': ['servizi/controlli-intero-4.webp', 36, 628, 894, 1086],
   'fuori-limite': ['servizi/fuori-limite-intero-2.webp', 36, 628, 894, 400],
@@ -17,11 +19,7 @@ const ritagli = {
   lotti: ['servizi/lotti-etichette-telefono-1.webp', 40, 220, 896, 892],
   ricette: ['servizi/food-cost-telefono-1.webp', 0, 16, 975, 1080],
   documenti: ['servizi/documenti-telefono-1.webp', 0, 170, 975, 1230],
-  attrezzature: ['menu-computer.png', 20, 2836, 812, 530],
   ispezione: ['servizi/ispezione-telefono-4.webp', 0, 180, 975, 1090],
-  consulente: ['profilo-computer.png', 28, 238, 940, 1308],
-  'in-scadenza': ['cruscotto.png', 1990, 1066, 830, 810],
-  'da-gestire': ['cruscotto.png', 1990, 1902, 830, 556],
 };
 
 for (const [nome, [immagine, left, top, width, height]] of Object.entries(ritagli)) {

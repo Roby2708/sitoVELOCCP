@@ -15,7 +15,7 @@ const { azienda } = pieDiPagina;
       {pieDiPagina.gruppi.map((g, i) => (
         <nav aria-labelledby={`pie-${i}`}>
           <p class="nome" id={`pie-${i}`}>{g.titolo}</p>
-          <ul>{g.voci.map((v) => <li><a href={v.href}>{v.testo}</a></li>)}</ul>
+          <ul>{g.voci.map((v) => <li><a href={v.href}><span>{v.testo}</span></a></li>)}</ul>
         </nav>
       ))}
     </div>
@@ -80,9 +80,28 @@ const { azienda } = pieDiPagina;
     text-decoration: none;
   }
 
-  a:hover {
-    text-decoration: underline;
-    text-underline-offset: 4px;
+  /* la voce si schiarisce e una riga la sottolinea da sinistra, come la giornata in apertura */
+  nav span {
+    padding-bottom: 3px;
+    background: linear-gradient(currentColor, currentColor) left bottom / 0 2px no-repeat;
+    transition:
+      color var(--durata) var(--andamento),
+      background-size 320ms var(--andamento);
+  }
+
+  nav a:is(:hover, :focus-visible) span {
+    color: var(--blu-ghiaccio);
+    background-size: 100% 2px;
+  }
+
+  address a:hover {
+    color: var(--blu-ghiaccio);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    nav span {
+      transition: none;
+    }
   }
 
   .basso {

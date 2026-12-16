@@ -22,7 +22,7 @@ const etichette = voce('etichette');
       <p>{controlli.testo}</p>
     </div>
   </div>
-  <div class="campo lastra blu curva">
+  <div class="campo elenco lastra blu curva">
     <Ritaglio src={daFare} alt={controlli.alt} largo={400} class="lista" />
     <Ritaglio src={neiLimiti} largo={320} class="tastierino" />
   </div>
@@ -77,11 +77,11 @@ const etichette = voce('etichette');
   }
 
   .testi {
-    padding-block: 48px;
+    padding-block: 40px;
   }
 
   .campo {
-    height: 480px;
+    height: 456px;
     padding: 0;
   }
 
@@ -102,18 +102,27 @@ const etichette = voce('etichette');
     position: absolute;
   }
 
-  .campo :global(.lista) {
-    top: 28px;
-    left: 20px;
-    width: 80%;
+  /* Gli orari sono ciò di cui parla il testo: il tastierino sta sotto l'elenco e ne tocca appena il bordo. */
+  .elenco {
+    height: auto;
+    padding: 28px 16px 0 20px;
+  }
+
+  .elenco :global(.ritaglio) {
+    position: relative;
+  }
+
+  /* su telefono cinque righe: elenco e tastierino stanno in una schermata con il testo */
+  .elenco :global(.lista) {
+    aspect-ratio: 894 / 908;
+    width: 86%;
     max-width: 400px;
   }
 
-  .campo :global(.tastierino) {
-    right: 16px;
-    bottom: -56px;
-    width: 60%;
+  .elenco :global(.tastierino) {
+    width: 64%;
     max-width: 320px;
+    margin: -10px 0 -100px auto;
   }
 
   .campo :global(.valore) {
@@ -150,30 +159,49 @@ const etichette = voce('etichette');
   }
 
   .pezzi :global(.scheda) {
+    /* su telefono bastano due lotti: il terzo finisce sotto l'etichetta */
+    aspect-ratio: 896 / 620;
     width: 100%;
     max-width: 420px;
     margin-left: auto;
   }
 
-  @container lastra (width >= 34em) {
-    .campo :global(.lista) {
-      left: 8%;
+  /* @media e non @container: qui cambia anche l'altezza della lastra, che non può misurare se stessa */
+  @media (min-width: 37.5em) {
+    .elenco {
+      height: 480px;
+      padding: 0;
+    }
+
+    .elenco :global(.ritaglio) {
+      position: absolute;
+    }
+
+    .elenco :global(.lista) {
+      aspect-ratio: auto;
+      top: 28px;
+      left: 7%;
       width: 48%;
+      max-width: 350px;
     }
 
-    .campo :global(.tastierino) {
-      right: 8%;
+    .elenco :global(.tastierino) {
+      right: 7%;
+      bottom: -40px;
       width: 40%;
+      margin: 0;
     }
+  }
 
+  @container lastra (width >= 34em) {
     .campo :global(.valore) {
       left: 8%;
-      width: 62%;
+      width: 52%;
     }
 
     .campo :global(.azione) {
       right: 8%;
-      width: 48%;
+      width: 42%;
     }
   }
 
@@ -204,24 +232,41 @@ const etichette = voce('etichette');
 
     .campo {
       height: auto;
-      min-height: 592px;
+      min-height: 576px;
     }
 
-    .campo :global(.lista) {
-      top: 56px;
+    /* affiancati: il tastierino copre le frecce dell'elenco, mai gli orari */
+    .elenco {
+      height: auto;
+      padding: 0;
     }
 
-    .campo :global(.tastierino) {
-      bottom: 48px;
+    .elenco :global(.ritaglio) {
+      position: absolute;
+    }
+
+    .elenco :global(.lista) {
+      top: 48px;
+      left: 6%;
+      width: 52%;
+      max-width: 400px;
+    }
+
+    .elenco :global(.tastierino) {
+      right: 6%;
+      bottom: 40px;
+      width: 40%;
+      margin: 0;
     }
 
     .campo :global(.valore) {
+      width: 62%;
       top: 48px;
     }
 
     .campo :global(.azione) {
       bottom: 48px;
-      width: 46%;
+      width: max(46%, 340px);
     }
 
     .etichette .contenitore {
@@ -232,12 +277,17 @@ const etichette = voce('etichette');
     }
 
     .etichette {
-      padding-top: 72px;
+      padding-top: 48px;
     }
 
     .pezzi {
       margin-top: 0;
-      padding-bottom: 56px;
+      padding-bottom: 48px;
+    }
+
+    .pezzi :global(.scheda) {
+      aspect-ratio: auto;
+      max-width: 380px;
     }
   }
 </style>
