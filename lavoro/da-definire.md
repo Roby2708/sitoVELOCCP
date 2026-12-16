@@ -26,6 +26,10 @@ Voci che aspettano una risposta. Finché mancano, nel sito resta `[DA DEFINIRE: 
 | 15 | I dati del modulo servono solo a rispondere, senza pubblicità? | La bozza di privacy dice così |
 | 16 | Per quanto tempo si conservano le email di richiesta? C'è un DPO? | `[DA DEFINIRE]` nella privacy |
 | 17 | Dove si trova l'informativa sui cookie del programma? | `[DA DEFINIRE]` nella pagina cookie |
+| 18 | Come si svolge la demo (telefono, online, di persona) e quanto dura? | Non lo diciamo |
+| 19 | Chi imposta i controlli all'inizio e chi aiuta se qualcosa non va? | Non lo diciamo |
+| 20 | Dove sono conservati i dati del programma? | Non lo diciamo |
+| 21 | C'è una prova gratuita? Si può dare un'idea del prezzo? | Solo preventivo dopo la demo |
 
 ## Scelte da confermare
 
