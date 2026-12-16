@@ -56,3 +56,12 @@ La sezione «Ambiente» degli agenti descrive il PC dell'utente (`/mnt/c/…`, `
 ## Correzioni dell'utente alla pagina Servizi (16/12/2026)
 
 La prima versione gli va bene. Ha chiesto: via le barre di avanzamento e il pulsante Avvia; parte da sola al primo scroll e, mentre corre, scorrere non ha effetto; unico comando una freccia in basso con scritto «Salta», che porta all'invito alla demo; testi che arrivano dal basso ed escono verso l'alto. Superano le regole precedenti (Pausa, stop con scroll o tocco). Le fa `frontend`, i testi `copywriter`, le prove `qualita`.
+
+## Nuova grafica (16/12/2026, ramo `nuova-grafica`)
+
+L'utente ha chiesto una ristrutturazione grafica di tutto il sito, «per renderlo meno AI», prendendo spunto dal template Lighter (lighter-template.webflow.io) e «mantenendo lo stile del sito attuale e del software». La fa `frontend`, che ora usa Fable 5.2 (`model: fable` nella sua definizione); gli altri agenti no.
+
+- Restano: colori, Inter, logo, barra in vetro, schermate vere, testi, modulo, e il comportamento della presentazione di Servizi già approvato.
+- Dal template si prendono idee di struttura e ritmo, mai codice, immagini o testi.
+- Le foto del template sono in `~/strumenti-veloccp/riferimento-lighter/`, fuori dal repository.
+- La versione precedente è intatta nel ramo `piu-pagine`.
