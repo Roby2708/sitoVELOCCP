@@ -114,5 +114,4 @@ Anteprima sulla porta 4400: cartella `~/strumenti-veloccp/anteprima`, sul disco.
 
 - Ok dell'utente alla grafica. Home con le schermate vere, stesso aspetto. Cancellati 18 file non usati (modello `prodotto.html`, immagini ricavate, «Come funziona»): i passaggi più sopra che li citano sono superati.
 - Pagina Prezzi nuova: Base 19, Pro 39, Completo 69 € al mese; prova di 21 giorni attivata a mano; «In arrivo» solo AI. Punti aperti in `lavoro/da-definire.md`.
-- Gli appunti commerciali dell'utente sono in `~/strumenti-veloccp/riferimento-prezzi/`, fuori dal repository: riservati, non citarli qui.
 - `frontend` usa Fable.
