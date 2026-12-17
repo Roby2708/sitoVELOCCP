@@ -39,3 +39,15 @@ Voci che aspettano una risposta. Finché mancano, nel sito resta `[DA DEFINIRE: 
 | # | Scelta | Motivo |
 |---|---|---|
 | A | Barra di navigazione all'88% di bianco (linee guida: 72%), menu al 96% (linee guida: 86%) | Le voci restano leggibili anche nei browser che non disegnano la sfocatura |
+
+## Prezzi: da chiudere prima di pubblicare (17/12/2026)
+
+Piani messi in pagina su indicazione dell'utente: Base 19 €, Pro 39 €, Completo 69 € al mese. Prezzi da confermare un'ultima volta.
+
+1. **Limiti del programma diversi dai piani.** Oggi applica 1 sede, 5 sedi e nessun limite, con 5 GB, 25 GB e nessun limite. La pagina dice 1, 2 e 5 sedi e 5, 25 e 100 GB. La sede in più non è ancora prevista dal programma.
+2. **Funzioni del Pro aperte anche nel Base** nel programma: allergeni ed etichette, qualifica fornitori.
+3. **Attivazione a mano:** non ci sono abbonamento, pagamento né prova a tempo. Chi attiva il piano, e in quanto tempo?
+4. **Prova gratuita: 21 giorni**, decisa dall'utente il 17/12, piano Pro, senza carta. Il programma non la gestisce: va attivata e chiusa a mano. Da decidere che cosa succede ai dati dopo la prova.
+5. **Annuale: nessun rimborso** se il cliente smette prima, deciso dall'utente il 17/12. Da inserire nei termini di servizio, con verifica legale. Da decidere il prezzo annuale della sede in più e se c'è rinnovo automatico.
+6. **Intelligenza artificiale:** non esiste ancora nel programma, in pagina è «In arrivo» (confermata dall'utente). API, accesso aziendale (SSO) e marchio proprio: da decidere, non sono in pagina.
+7. **Schermate:** il programma è cambiato la sera del 16/12. Quelle del sito vanno rifatte poco prima di pubblicare.

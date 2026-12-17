@@ -40,11 +40,11 @@ export const meta = {
     },
   },
   prezzi: {
-    titolo: 'Prezzi del software HACCP veloCCP: preventivo con la demo',
-    descrizione: 'Quanto costa il software HACCP veloCCP: ci dici che attività hai e quante sedi, vedi il programma e ricevi un preventivo scritto per il tuo caso.',
+    titolo: 'Prezzi del software HACCP veloCCP: da 19 € al mese',
+    descrizione: 'Quanto costa il software HACCP veloCCP: Base 19 €, Pro 39 € e Completo 69 € al mese, IVA esclusa. Prova gratuita di 21 giorni, senza carta.',
     condivisione: {
-      titolo: 'Quanto costa veloCCP: il preventivo arriva con la demo',
-      testo: 'Prima vedi il programma, poi ricevi un prezzo scritto per la tua attività.',
+      titolo: 'veloCCP: tre piani, da 19 € al mese',
+      testo: 'Prova gratuita di 21 giorni, senza carta. Utenti illimitati in ogni piano. Prezzi IVA esclusa.',
     },
   },
   domande: {
@@ -57,12 +57,12 @@ export const meta = {
     },
   },
   demo: {
-    titolo: 'Richiedi una demo e un preventivo | veloCCP',
+    titolo: 'Richiedi una demo del software HACCP veloCCP',
     descrizione:
-      'Indica che attività hai e quante sedi: vedi veloCCP, il software per i registri e i documenti HACCP, e ricevi il preventivo per il tuo caso.',
+      'Ti mostriamo veloCCP, il software per i registri e i documenti HACCP, e rispondiamo alle tue domande. Puoi chiedere anche la prova gratuita di 21 giorni.',
     condivisione: {
       titolo: 'Richiedi una demo di veloCCP',
-      testo: 'Vedi il programma, fai le tue domande e ricevi il preventivo per la tua attività.',
+      testo: 'Vedi il programma, fai le tue domande e scegli il piano per la tua attività.',
     },
   },
   ricevuta: {

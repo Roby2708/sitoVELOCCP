@@ -60,12 +60,12 @@ Su desktop tutte stanno nei limiti chiesti. Su telefono il testo supera le 3 rig
 
 ## Testi di contorno della prima schermata (proposta 1)
 
-Scritti da `frontend`, rivisti il 15/12/2026.
+Scritti da `frontend`, rivisti il 15/12/2026. Numeri aggiornati il 16/12/2026 sulle schermate rifatte dal software.
 
-- **Fila dei controlli:** «9 controlli fatti» e «7 da fare dalle 23:00»
+- **Fila dei controlli:** «11 controlli fatti» e «11 da fare»
 - **Nota sotto le schermate:** Giornata, dati e valori di esempio. Limiti e frequenze si definiscono con il consulente.
 - **Menu:** Funzioni, Come funziona, Per chi è, Prezzi, Domande, Accedi, Richiedi una demo
-- **Testo alternativo del cruscotto:** Cruscotto di veloCCP sul computer, con dati di esempio: 9 controlli fatti su 16, 10 non conformità aperte, 2 valori fuori limite e le prossime scadenze.
-- **Testo alternativo del telefono:** veloCCP sul telefono, con dati di esempio: 7 controlli da fare, le azioni rapide e l'elenco «Da fare oggi».
+- **Testo alternativo del cruscotto:** Cruscotto di veloCCP sul computer, con dati di esempio: 11 controlli eseguiti su 11 previsti finora e 11 ancora da fare oggi, 9 non conformità aperte, 1 valore fuori limite e 6 scadenze, di cui 2 già passate.
+- **Testo alternativo del telefono:** Cruscotto di veloCCP sul telefono, con dati di esempio: 11 controlli ancora da fare oggi, le azioni rapide, 11 controlli eseguiti e 9 non conformità aperte.
 - **Title:** veloCCP: software HACCP per ristoranti, bar e laboratori
 - **Description:** veloCCP elenca i controlli del giorno e li registri dal telefono. Se un valore è fuori limite, la non conformità si apre da sola. Richiedi una demo.

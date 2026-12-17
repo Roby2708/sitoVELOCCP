@@ -7,8 +7,6 @@ const schermate = new URL('../schermate/', qui);
 
 /** nome: [immagine, sinistra, alto, larghezza, altezza] in pixel dell'originale. */
 const ritagli = {
-  // si ferma sopra «Andamento»
-  cruscotto: ['vere/cruscotto.webp', 0, 0, 2880, 1640],
   'da-fare': ['servizi/controlli-intero-2.webp', 36, 611, 894, 1091],
   'nei-limiti': ['servizi/controlli-intero-4.webp', 36, 628, 894, 1086],
   'fuori-limite': ['servizi/fuori-limite-intero-2.webp', 36, 628, 894, 400],

@@ -109,3 +109,10 @@ In attesa dell'utente:
 Da fare dopo l'ok: `DESIGN.md` con `impeccable-documenter`, unione in `main`, `dist/`.
 
 Anteprima sulla porta 4400: cartella `~/strumenti-veloccp/anteprima`, sul disco. Per riaprirla: `HOST=127.0.0.1 PORT=4400 npm start`. Le copie di prova vanno in `~/strumenti-veloccp/`, non in `/tmp`, che si era riempita.
+
+## Punto della situazione, 17/12/2026
+
+- Ok dell'utente alla grafica. Home con le schermate vere, stesso aspetto. Cancellati 18 file non usati (modello `prodotto.html`, immagini ricavate, «Come funziona»): i passaggi più sopra che li citano sono superati.
+- Pagina Prezzi nuova: Base 19, Pro 39, Completo 69 € al mese; prova di 21 giorni attivata a mano; «In arrivo» solo AI. Punti aperti in `lavoro/da-definire.md`.
+- Gli appunti commerciali dell'utente sono in `~/strumenti-veloccp/riferimento-prezzi/`, fuori dal repository: riservati, non citarli qui.
+- `frontend` usa Fable.

@@ -57,10 +57,11 @@ test.describe('computer', () => {
       for (let i = 0; i < 80; i++) {
         const e = await page.evaluate(() => {
           const a = document.activeElement!;
-          const s = getComputedStyle(a);
+          // Un campo nascosto dentro la sua etichetta mostra il contorno sull'etichetta.
+          const s = getComputedStyle(a.matches('input[type=radio]') ? (a.closest('label') ?? a) : a);
           return {
             fine: a === document.body,
-            nome: (a.textContent?.trim() || a.ariaLabel || a.tagName).slice(0, 40),
+            nome: (a.textContent?.trim() || a.ariaLabel || a.closest('label')?.textContent?.trim() || a.tagName).slice(0, 40),
             contorno: s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) >= 2,
           };
         });
@@ -198,7 +199,7 @@ test.describe('telefono', () => {
             .filter((e) => e.checkVisibility({ visibilityProperty: true }) && !e.closest('[aria-hidden=true]'))
             // I collegamenti dentro una frase sono esclusi, come nelle WCAG.
             .filter((e) => !(e.matches('a') && getComputedStyle(e).display === 'inline'))
-            .map((e) => ({ n: (e.textContent?.trim() || e.ariaLabel || e.getAttribute('name') || '').slice(0, 30), h: e.getBoundingClientRect().height }))
+            .map((e) => ({ n: (e.textContent?.trim() || e.ariaLabel || e.getAttribute('name') || '').slice(0, 30), h: (e.matches('input[type=radio]') ? (e.closest('label') ?? e) : e).getBoundingClientRect().height }))
             .filter((x) => x.h > 0 && x.h < 47.5)
             .map((x) => `${location.pathname} ${x.n}: ${Math.round(x.h)}px`),
         )),

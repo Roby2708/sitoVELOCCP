@@ -110,3 +110,54 @@ Il testo attuale del sito («la misura e la registra una persona») è giusto.
 2. L'uso senza connessione sarà compreso in tutti i piani o solo in alcuni? (voce 9)
 3. Chi fa completare e controllare da un legale la pagina `/privacy` del programma? (voce 17)
 4. Possiamo parlare sul sito del pacchetto ZIP, del link per l'ispettore e dell'uso senza connessione? Nell'anteprima si vede solo il pulsante «Ispezione in corso», e il mandato limita il sito alle funzioni che ci sono lì.
+
+## Funzioni dei piani: che cosa esiste davvero (17/12/2026)
+
+Letto nel ramo `origin/HEAD` di `~/softwarehaccp`, versione `abc19b35` del 16/12/2026. Percorsi e righe valgono per quella versione.
+
+**Come l'ho verificato:** ho letto schermate, parte server, menu e prove automatiche. Non ho lanciato le prove e non ho usato la demo. «C'è» vuol dire: il codice è completo e un cliente ci arriva dall'interfaccia.
+
+«Solo con piano» vuol dire che il programma la mostra solo alle aziende con il piano giusto. Vedi «Come si attivano i piani», sotto.
+
+| Voce | Esito | Che cosa c'è e che cosa manca | File che lo prova |
+|---|---|---|---|
+| Registri | C'è | Compilazione, storico, correzioni | `apps/web/src/pagine/registri/PaginaRegistri.tsx`, `apps/api/src/registri/registrazioni.ts` |
+| QR | C'è | Scansione con la fotocamera: apre il controllo o la scheda del lotto | `apps/web/src/pagine/qr/PaginaScansiona.tsx`, `apps/api/src/registri/qr.ts` |
+| Uso offline, base | C'è | I controlli si salvano sul dispositivo e partono al ritorno della rete | `apps/web/src/offline/coda.ts`, `e2e/test/offline.spec.ts` |
+| Uso offline, completo | In parte | Ci sono dati scaricati in anticipo e pagina di sincronizzazione. Vale solo per i controlli, non per foto, documenti, non conformità o lotti. Oggi è uguale per tutti i piani: il codice non lo limita | `apps/web/src/offline/riferimenti.ts`, `apps/web/src/pagine/PaginaSincronizzazione.tsx` |
+| Non conformità | C'è | Automatiche e manuali, con verifica e storico | `apps/web/src/pagine/nc/`, `apps/api/src/nc/rotte.ts` |
+| Documenti | C'è | Versioni, scadenze, approvazione | `apps/web/src/pagine/documenti/`, `apps/api/src/documenti/rotte.ts` |
+| Formazione | C'è | Con scadenze | `apps/web/src/pagine/formazione/PaginaFormazione.tsx`, `apps/api/src/formazione/rotte.ts` |
+| Piano HACCP con revisioni | C'è | Approvazione con firma, confronto tra versioni | `apps/api/src/piano/revisioni.ts`, `apps/web/src/pagine/piano/Revisioni.tsx` |
+| PDF | C'è | Registri, piano, non conformità, manuale e altri | `packages/shared/src/export.ts:13-45`, `apps/worker/src/export.ts` |
+| Pacchetto ispezione | C'è | Un file ZIP per sede e periodo | `apps/worker/src/export-pacchetto.ts`, `apps/web/src/pagine/export/PaginaEsportazioni.tsx` |
+| Registro delle attività | C'è | Consultazione, CSV e controllo di integrità. Il database blocca modifiche e cancellazioni | `apps/web/src/pagine/audit/PaginaAudit.tsx`, `apps/api/src/audit/rotte.ts`, `packages/db/migrations/0007_audit_log.sql:65-80` |
+| Assistente della guida | Non c'è | Solo una proposta scritta. Esistono la guida «Per iniziare» e gli aiuti «?» nelle pagine: non rispondono a domande | `docs/assistente-ai.md`, `apps/web/src/pagine/cruscotto/GuidaInizio.tsx` |
+| Notifiche push | C'è, solo con piano | Si attivano dal profilo. Servono le chiavi sul server: senza, la pagina dice che non sono configurate. Le prove usano un servizio finto | `apps/web/src/pagine/push/NotifichePush.tsx`, `apps/worker/src/push/notifiche-push.ts` |
+| Calendario | C'è, solo con piano | Calendario delle attività. Nessun collegamento a Google o Outlook | `apps/web/src/pagine/calendario/PaginaCalendario.tsx`, `apps/api/src/calendario/rotte.ts:70` |
+| Audit interni | C'è, solo con piano | Verifiche con checklist e PDF | `apps/web/src/pagine/verifiche/`, `apps/api/src/verifiche/rotte.ts` |
+| Report e confronto sedi | C'è, solo con piano | Confronto tra sedi e tra periodi, CSV e PDF. Le statistiche semplici ci sono per tutti | `apps/web/src/pagine/report/PaginaReport.tsx`, `apps/api/src/report/rotte.ts:91` |
+| Allergeni ed etichette | C'è | Matrice, menu e cartelli, etichette dei prodotti e interne. Oggi per tutti i piani | `apps/web/src/pagine/allergeni/`, `apps/web/src/pagine/etichette/`, `apps/web/src/pagine/etichette-interne/` |
+| Qualifica fornitori | C'è | Spenta all'inizio: la attiva l'azienda dalle impostazioni. Oggi per tutti i piani | `apps/web/src/pagine/qualifica-fornitori/`, `apps/api/src/qualifica-fornitori/rotte.ts` |
+| Lettura DDT e fatture con AI | Non c'è | C'è solo l'archivio dei DDT fotografati: i dati si scrivono a mano | `apps/web/src/pagine/lotti/PaginaDdt.tsx`; `FEATURES.md:1227` la segna da fare |
+| Assistente sui dati | Non c'è | Nessun servizio AI tra le dipendenze o nel codice | `apps/*/package.json`, `docs/assistente-ai.md` |
+| Bozze con AI | Non c'è | La bozza del piano nasce da un questionario, con regole fisse e senza AI | `apps/web/src/pagine/piano/QuestionarioPiano.tsx`, `apps/api/src/piano/questionario.ts` |
+| Traduzioni con AI | Non c'è | I testi delle etichette si traducono a mano in inglese, tedesco, francese e spagnolo. Il programma è solo in italiano | `apps/web/src/pagine/etichette/PaginaTraduzioniEtichetta.tsx`, `apps/web/src/i18n/index.ts` |
+| Crediti AI | Non c'è | Nessun conteggio e nessun acquisto | Nessun file trovato |
+| White-label | Non c'è | Solo un nome nell'elenco delle funzioni, mai usato | `packages/shared/src/piani.ts:20`; `FEATURES.md:1540` |
+| Logo sugli export | C'è | Logo dell'azienda nell'intestazione dei PDF. Oggi per tutti i piani. Il logo dello studio di consulenza non c'è | `apps/web/src/pagine/azienda/PaginaAzienda.tsx`, `apps/worker/src/export.ts:247-261`, `packages/pdf-templates/src/documento.ts:115-120` |
+| Vista aggregata | In parte | Ci sono il riepilogo di tutte le sedi e l'elenco «I miei clienti» del consulente, con lo stato di ogni azienda. Oggi per tutti i piani. La vista di uno studio con più consulenti non c'è | `apps/web/src/pagine/TutteLeSedi.tsx`, `apps/web/src/pagine/clienti/PaginaClienti.tsx` |
+| API per i clienti | Non c'è | Il programma ha un'API interna, senza chiavi di accesso per i clienti | `apps/api/src/schemi.ts`, `packages/shared/src/piani.ts:22` |
+| SSO | Non c'è | Si entra con email e password. SSO è solo un nome nell'elenco | `apps/api/src/auth/rotte.ts`, `packages/shared/src/piani.ts:21` |
+| Auditor a scadenza | C'è | Si invita con una data di fine: dopo, l'accesso si chiude da solo | `apps/web/src/pagine/persone/ModuliPersone.tsx`, `packages/db/src/accessi.ts:48` |
+| Limite di sedi | C'è | Il server blocca la sede oltre il limite del piano. Non si può comprare una sede in più | `apps/api/src/sedi/rotte.ts:102-111` |
+| Limite di spazio | C'è | Il server blocca i file oltre il limite. Il menu mostra lo spazio usato | `apps/api/src/file/rotte.ts:166-181` e `216` |
+| Utenti illimitati | C'è | Non ho trovato nessun limite al numero di persone | `apps/api/src/persone/rotte.ts` |
+| Prova gratuita a tempo | Non c'è | Ci si può registrare e creare un'azienda da soli, ma nasce con il piano di partenza e senza scadenza | `apps/web/src/pagine/accesso/PaginaRegistrati.tsx`, `packages/db/src/schema.ts:64`; `FEATURES.md:1340` |
+| Abbonamento e pagamento | Non c'è | Nessun pagamento, rinnovo o cambio di piano dall'interfaccia | `FEATURES.md:1519`; nessun file trovato |
+
+### Come si attivano i piani
+
+- Ogni azienda nuova nasce con il piano `base`. Nel programma non ho trovato nessun comando per cambiarlo: oggi lo cambia chi gestisce il servizio, nel database. La demo fa così: `demo/dati/haccp.ts:52`.
+- Solo quattro funzioni della tabella dipendono davvero dal piano: notifiche push, calendario, audit interni, report e confronto sedi.
+- I limiti di sedi e spazio scritti in `packages/shared/src/piani.ts:52-66` sono segnati come esempio: vanno allineati ai piani definitivi.

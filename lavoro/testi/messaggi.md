@@ -13,7 +13,7 @@ Fase 1, 15/12/2026. Base per tutti i testi del sito. Le funzioni citate sono sol
 - **Problema:** con i fogli appesi, il controllo saltato si scopre quando la giornata è finita.
 - **Che cosa fa veloCCP:** elenca i controlli di oggi con locale, finestra oraria e stato.
 - **Funzioni:** Controlli di oggi, Registri, notifiche.
-- **Si vede in:** cruscotto, riquadro «Controlli di oggi: 9 su 16» e tabella «Da fare oggi» (dati di esempio).
+- **Si vede in:** cruscotto, frase «Oggi restano 11 controlli da fare» e riquadro «Controlli eseguiti: 11 su 11», cioè quelli previsti finora (dati di esempio).
 - **Parla soprattutto a:** titolare, responsabile HACCP.
 
 ### 2. Il controllo si registra dove si fa
@@ -46,14 +46,14 @@ Fase 1, 15/12/2026. Base per tutti i testi del sito. Le funzioni citate sono sol
 |---|---|---|
 | «Non ho tempo di imparare un altro programma.» | All'apertura trovi i controlli di oggi: parti da quelli. Le altre sezioni le apri quando ti servono. | Tempi di avvio e formazione: nessuna durata finché non la sappiamo |
 | «I ragazzi in cucina non lo useranno.» | Usano il telefono e vedono le voci del loro ruolo. In demo fai provare un controllo a chi lo farà ogni giorno. | — |
-| «Quanto costa?» | Dipende dalla tua attività e dalle sedi: il preventivo si chiede con la demo. | Piani e prezzi |
+| «Quanto costa?» | Da 19 € al mese per una sede, IVA esclusa. Pro 39 € con 2 sedi, Completo 69 € con 5 sedi. Utenti illimitati. Prova gratuita di 21 giorni del piano Pro, senza carta: la attiviamo noi su richiesta. | — |
 | «Ho già un consulente.» | Continua a seguirti lui. veloCCP ha un accesso per il consulente, che può gestire più aziende. | — |
 | «Ho già il manuale e i documenti.» | Li carichi in Documenti, con versione e scadenza. | Importazione dei registri passati |
 | «Mi basta la carta.» | La carta conserva il dato. veloCCP ti dice anche quale controllo manca e quale valore è fuori limite. | — |
 | «Così sono in regola?» | No, nessun programma può prometterlo. veloCCP supporta il lavoro dell'azienda e del consulente; non è «certificato HACCP» e non garantisce la conformità normativa. Limiti e frequenze si definiscono con il consulente. | — |
 | «E se arriva un controllo?» | Registri, documenti e non conformità sono nello stesso posto, e c'è una sezione per preparare il controllo. | Che cosa si stampa o si esporta |
 | «Il frigo si misura da solo?» | La temperatura la registri tu. Il confronto con il limite lo fa veloCCP. | Eventuale collegamento a sonde |
-| «E se in cucina non c'è rete?» | I controlli si registrano anche senza rete e partono quando torna. Serve aver già aperto veloCCP con la connessione; foto e altre sezioni richiedono la rete. | In quali piani: per ora tutti, da rivedere |
+| «E se in cucina non c'è rete?» | I controlli si registrano anche senza rete e partono quando torna. Serve aver già aperto veloCCP con la connessione; foto e altre sezioni richiedono la rete. | — |
 
 ## Limiti da rispettare
 
@@ -70,7 +70,7 @@ Da `lavoro/qualita/concorrenti.md`, da applicare dopo l'ok dell'utente.
 - Le funzioni partono dalla giornata di lavoro, poi raccontano la sequenza: controllo, valore fuori limite, non conformità.
 - L'ispezione si nomina con calma: registri e documenti si trovano subito.
 - Il consulente ha un blocco suo in home: più aziende, documenti, scadenze.
-- Vicino a ogni invito alla demo si dice che cosa succede dopo, senza promettere durata, tempi di risposta o prove gratuite.
+- Vicino a ogni invito alla demo si dice che cosa succede dopo, senza promettere durata o tempi di risposta. La prova gratuita di 21 giorni si può citare (utente, 17/12/2026).
 - Le domande frequenti rispondono su prezzo, dispositivi e «sostituisce il piano o il consulente?».
 
 ## Dove stanno i testi definitivi

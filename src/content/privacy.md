@@ -28,7 +28,7 @@ Responsabile della protezione dei dati: [DA DEFINIRE: nominato o non previsto].
 
 | Finalità | Dati | Base giuridica |
 |---|---|---|
-| Rispondere alla richiesta, organizzare la demo, preparare il preventivo | Dati del modulo | Misure precontrattuali prese su tua richiesta, art. 6, par. 1, lett. b) GDPR |
+| Rispondere alla richiesta, organizzare la demo, proporre il piano adatto, attivare la prova gratuita se la chiedi | Dati del modulo | Misure precontrattuali prese su tua richiesta, art. 6, par. 1, lett. b) GDPR |
 | Proteggere il modulo da spam e abusi | Indirizzo IP, email, tempo sulla pagina | Legittimo interesse a tenere sicuro il sito, art. 6, par. 1, lett. f) GDPR |
 
 Non usiamo questi dati per inviarti pubblicità e non prendiamo decisioni basate solo su trattamenti automatizzati che abbiano effetti giuridici su di te.

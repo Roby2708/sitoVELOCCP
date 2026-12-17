@@ -4,9 +4,9 @@ export const domande = {
   voci: [
     {
       id: 'costo',
-      domanda: 'Quanto costa veloCCP?',
+      domanda: 'Quanto costa veloCCP? Posso provarlo prima?',
       risposta:
-        'Il prezzo lo trovi nel preventivo che ricevi con la demo. Nel modulo ti chiediamo il tipo di attività e il numero di sedi, così il preventivo riguarda il tuo caso.',
+        'Da 19 € al mese per una sede. Il piano Pro costa 39 € e comprende 2 sedi, il piano Completo 69 € e ne comprende 5. Gli utenti sono illimitati, i prezzi sono IVA esclusa. Prima puoi provare il piano Pro gratis per 21 giorni, senza carta: chiedilo nel modulo e lo attiviamo noi.',
     },
     {
       id: 'tempo',

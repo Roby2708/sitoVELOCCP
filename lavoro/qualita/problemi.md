@@ -16,6 +16,15 @@ Un problema si chiude solo dopo averlo riprovato.
 | 2 | Grave | frontend | Servizi: se lo script non si carica, le sei scene restano vuote | Chiuso: riprovato nei tre browser |
 | 3 | Minore | frontend | Servizi: il codice QR nelle schermate porta a `localhost:5173` | Chiuso: riletto nelle sei schermate, ora contiene «Etichetta di esempio» |
 
+## Giro 6, pagina Prezzi e schermate vere in Home: DA ESEGUIRE
+
+Parte quando il coordinatore comunica il numero del commit. Il 17 dicembre 2026 le prove sono state solo scritte: tipi ed elenco delle prove senza errori, **nessuna ancora eseguita nel browser**.
+
+- Nuovo `tests/sito/prezzi.spec.ts`: 25 prove per browser, compresa la prova gratuita di 21 giorni.
+- `testi.spec.ts`: nessun «preventivo» rimasto; in Home i controlli disegnati sono quanti dicono i testi.
+- `navigazione.spec.ts`: contorno e altezza della scelta mensile/annuale si misurano sull'etichetta, perché il campo può essere nascosto alla vista.
+- Da fare a mano: confronto con il riferimento grafico, axe, contrasti, Lighthouse, testo al 200%, testi alternativi delle nuove schermate.
+
 ## Giro 5, versione finale: CONCLUSO il 16 dicembre 2026
 
 Commit `e44e3e3`. Nessun problema aperto. La Home è quella di `02d2728`, tranne «Nello stesso menu trovi anche» e «Sempre a portata di mano».

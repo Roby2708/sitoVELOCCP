@@ -1,8 +1,7 @@
 /** Nome, parole vietate e voci da completare, in ogni pagina e nei file compilati. */
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import type { Page } from '@playwright/test';
-import { expect, test } from './aiuti';
+import { brani, expect, pulisci, test } from './aiuti';
 import { PAGINA_ASSENTE, PAGINE, PAGINE_LEGALI } from './indirizzi';
 
 const FRASE = "veloCCP supporta il lavoro dell'azienda e del consulente; non è «certificato HACCP» e non garantisce la conformità normativa.";
@@ -11,47 +10,6 @@ const VECCHIO_NOME = /registri(?:\s|&nbsp;|&#160;|[-_./])*haccp/i;
 const VIETATE = [/\bcertificat[oaie]\b/i, /(?<!\bnon )\bconform(?:e|i|ità)\b/i, /\ba norma\b/i, /\bgaranti(?:sce|sci|amo|scono|re|to|ta|ti|te)\b|\bgaranzi[ae]\b/i];
 const NEGAZIONE = /\b(?:non|nessun\w*|né|mai)\b/i;
 const FRASI_FATTE = /soluzione innovativa|a 360 gradi|rivoluziona|semplice e intuitiv|partner ideale|era digitale|non solo\b.*\bma anche/i;
-
-interface Brano {
-  testo: string;
-  zona: 'corpo' | 'piede' | 'domande' | 'dati';
-  nascosto: boolean;
-}
-
-const pulisci = (t: string) => t.replace(/[’‘]/g, "'").replace(/\s+/g, ' ').trim();
-
-/** Tutti i testi: visibili, nascosti, attributi, meta e dati strutturati. */
-async function brani(page: Page): Promise<Brano[]> {
-  const grezzi = await page.evaluate(() => {
-    const r: { testo: string; zona: 'corpo' | 'piede' | 'domande' | 'dati'; nascosto: boolean }[] = [];
-    const zona = (e: Element) => (e.closest('footer') ? 'piede' : e.closest('main details') ? 'domande' : 'corpo');
-    const blocchi = new Map<Element, string>();
-    const giro = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-    while (giro.nextNode()) {
-      const n = giro.currentNode;
-      let e = n.parentElement!;
-      if (!n.textContent?.trim() || e.closest('script,style,template')) continue;
-      while (e.parentElement && /^(inline|contents)$/.test(getComputedStyle(e).display)) e = e.parentElement;
-      blocchi.set(e, (blocchi.get(e) ?? '') + n.textContent);
-    }
-    for (const [e, testo] of blocchi) r.push({ testo, zona: zona(e), nascosto: !e.checkVisibility() });
-    for (const e of document.querySelectorAll('[alt],[title],[aria-label],[placeholder]')) {
-      for (const a of ['alt', 'title', 'aria-label', 'placeholder']) {
-        const v = e.getAttribute(a);
-        if (v) r.push({ testo: v, zona: zona(e), nascosto: false });
-      }
-    }
-    r.push({ testo: document.title, zona: 'corpo', nascosto: false });
-    for (const m of document.querySelectorAll('meta[content]')) r.push({ testo: m.getAttribute('content')!, zona: 'corpo', nascosto: false });
-    const valori = (v: unknown): string[] =>
-      typeof v === 'string' ? [v] : v && typeof v === 'object' ? Object.values(v).flatMap(valori) : [];
-    for (const s of document.querySelectorAll('script[type="application/ld+json"]')) {
-      for (const testo of valori(JSON.parse(s.textContent ?? 'null'))) r.push({ testo, zona: 'dati', nascosto: false });
-    }
-    return r;
-  });
-  return grezzi.map((b) => ({ ...b, testo: pulisci(b.testo) }));
-}
 
 for (const percorso of [...PAGINE, PAGINA_ASSENTE]) {
   test.describe(percorso, () => {
@@ -118,4 +76,30 @@ test('il vecchio nome manca anche nei file compilati e nei loro nomi', () => {
     if (/\.(html|css|js|svg|json|xml|txt|webmanifest)$/.test(f.name) && VECCHIO_NOME.test(readFileSync(nome, 'utf8'))) colpe.push(nome);
   }
   expect(colpe).toEqual([]);
+});
+
+test('nessuna pagina parla ancora di preventivo: i prezzi sono pubblici', async ({ page }) => {
+  const colpe: string[] = [];
+  for (const percorso of [...PAGINE, PAGINA_ASSENTE]) {
+    await page.goto(percorso);
+    for (const b of await brani(page)) if (/preventiv/i.test(b.testo)) colpe.push(`${percorso} ${b.testo.slice(0, 90)}`);
+  }
+  expect(colpe).toEqual([]);
+});
+
+test('Home: i controlli disegnati nella giornata sono quanti dice il testo, e gli stessi della schermata', async ({ page }) => {
+  await page.goto('/');
+  const giornata = page.locator('main [role=img]').filter({ hasText: /controlli fatti/ });
+  await expect(giornata).toHaveCount(1);
+  const gruppi = await giornata.locator('.gruppo').evaluateAll((g) =>
+    g.map((e) => ({ scritti: Number(e.querySelector('.etichetta')?.textContent?.match(/\d+/)?.[0]), disegnati: e.querySelectorAll('.segno').length })),
+  );
+  expect(gruppi).toHaveLength(2);
+  for (const g of gruppi) expect(g.disegnati).toBe(g.scritti);
+  const etichetta = (await giornata.getAttribute('aria-label')) ?? '';
+  const cruscotto = (await page.locator('main img[alt^="Cruscotto di veloCCP sul computer"]').first().getAttribute('alt')) ?? '';
+  for (const { scritti } of gruppi) {
+    expect(etichetta).toMatch(new RegExp(`\\b${scritti}\\b`));
+    expect(cruscotto).toMatch(new RegExp(`\\b${scritti}\\b`));
+  }
 });

@@ -76,6 +76,10 @@
     radial-gradient(60% 70% at 100% 0%, rgb(114 176 209 / 0.6), transparent 70%),
     linear-gradient(165deg, #1f4372 0%, #275186 45%, #3a6999 100%);
   --campo-ghiaccio: linear-gradient(170deg, #97dff7, #84c7e4);
+  /* scheda del piano consigliato: il blu del programma con una luce ghiaccio dall'alto */
+  --campo-consigliato:
+    radial-gradient(64% 9rem at 50% -2rem, rgb(151 223 247 / 0.5), transparent 100%),
+    linear-gradient(180deg, #275186, #1f4372);
   --campo-notte: radial-gradient(70% 90% at 100% 0%, rgb(39 81 134 / 0.55), transparent 70%), linear-gradient(180deg, #0d1a2e, #0d1a2e);
   --sfumatura-banner: linear-gradient(112deg, #275186 0%, #2d5a90 45%, #3a6999 100%);
   --sfumatura-laterale: linear-gradient(180deg, rgb(39 81 134 / 0.95), rgb(47 93 145 / 0.95) 58%, rgb(58 105 153 / 0.95));
@@ -110,6 +114,9 @@
   --segno-dito: rgb(39 81 134 / 0.34);
   --ombra-pannello-tenue: 0 16px 32px -20px rgb(16 41 74 / 0.5);
   --ombra-banner: inset 0 1px 0 rgb(255 255 255 / 0.25), 0 20px 38px -20px rgb(39 81 134 / 0.85);
+  --ombra-consigliato: inset 0 1.5px 0 rgb(255 255 255 / 0.5), inset 0 0 0 1px rgb(255 255 255 / 0.14), 0 28px 48px -20px rgb(16 41 74 / 0.6);
+  --divisore-blu: rgb(255 255 255 / 0.28);
+  --pastiglia-blu: rgb(13 26 46 / 0.42);
   --ombra-primario: inset 0 1px 0 rgb(255 255 255 / 0.28), 0 8px 16px -10px rgb(39 81 134 / 0.9);
   --ombra-secondario: inset 0 0 0 1px var(--bordo-secondario), inset 0 1px 0 var(--superficie);
 
@@ -135,6 +142,7 @@
   --titolo-scena: 750 1.5rem / 1.1667 var(--carattere);
   --titolo-sezione: 750 1.75rem / 1.2143 var(--carattere);
   --titolo-card: 700 1.25rem / 1.4 var(--carattere);
+  --titolo-prezzo: 680 min(3.25rem, 15vw) / 1 var(--carattere);
   --testo-introduttivo: 450 1.0625rem / 1.5883 var(--carattere);
   --testo-corrente: 400 1rem / 1.625 var(--carattere);
   --testo-nota: 400 0.875rem / 1.5715 var(--carattere);

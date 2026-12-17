@@ -11,7 +11,7 @@ export const richiediDemo = {
     passi: [
       "La richiesta arriva a noi. Di solito ricevi anche un'email di conferma.",
       "Ti scriviamo per metterci d'accordo sulla demo.",
-      'Vedi il programma, fai le tue domande e ricevi il preventivo.',
+      'Vedi il programma, fai le tue domande e, se vuoi, parti con la prova gratuita di 21 giorni: la attiviamo noi.',
     ],
     nota: 'Chiedere la demo non ti impegna a comprare.',
   },
@@ -24,7 +24,7 @@ export const richiediDemo = {
       telefono: { etichetta: 'Telefono', aiuto: 'Se preferisci una telefonata.' },
       attivita: { etichetta: 'Tipo di attività', vuoto: "Scegli dall'elenco" },
       sedi: { etichetta: 'Numero di sedi', aiuto: 'Se sei un consulente, scrivi quante aziende segui.' },
-      messaggio: { etichetta: 'Messaggio', aiuto: 'Per esempio: come tieni i registri oggi, che cosa vuoi vedere nella demo.' },
+      messaggio: { etichetta: 'Messaggio', aiuto: 'Per esempio: come tieni i registri oggi, che cosa vuoi vedere nella demo, se vuoi la prova gratuita.' },
     } satisfies Record<CampoVisibile, { etichetta: string; aiuto?: string; vuoto?: string }>,
     /** Testo della casella: prima + collegamento + dopo. */
     privacy: { prima: "Ho letto l'", collegamento: { testo: 'informativa sulla privacy', href: '/privacy/' }, dopo: '.' },
