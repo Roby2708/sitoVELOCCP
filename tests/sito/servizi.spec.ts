@@ -25,11 +25,31 @@ async function spostamento(page: Page, ms: number) {
   return (await y(page)) - prima;
 }
 
-/** Finito lo scorrimento dolce (quello di «Salta» ed Esc dura più di un secondo), la pagina resta ferma. */
+/**
+ * Finito lo scorrimento dolce (quello di «Salta» ed Esc dura più di un secondo), la pagina resta ferma.
+ * Si contano i fotogrammi, non solo il tempo: WebKit di prova, sotto carico, ne disegna 4 al secondo
+ * e tra l'uno e l'altro la pagina sembra ferma anche mentre scorre.
+ */
 async function resta(page: Page, ms = 4_000) {
-  await expect
-    .poll(async () => Math.abs(await spostamento(page, 300)), { message: 'la pagina non si ferma', timeout: 4_000 })
-    .toBeLessThanOrEqual(1);
+  const ferma = await page.evaluate(
+    () =>
+      new Promise<boolean>((fatto) => {
+        const inizio = performance.now();
+        let prima = scrollY;
+        let da = inizio;
+        let fotogrammi = 0;
+        const guarda = () => {
+          const ora = performance.now();
+          if (Math.abs(scrollY - prima) > 1) [prima, da, fotogrammi] = [scrollY, ora, 0];
+          else fotogrammi++;
+          if (fotogrammi >= 8 && ora - da >= 600) fatto(true);
+          else if (ora - inizio > 12_000) fatto(false);
+          else requestAnimationFrame(guarda);
+        };
+        requestAnimationFrame(guarda);
+      }),
+  );
+  expect(ferma, 'la pagina non si ferma').toBe(true);
   expect(Math.abs(await spostamento(page, ms)), 'la pagina si muove da sola').toBeLessThanOrEqual(1);
 }
 

@@ -59,6 +59,30 @@ for (const percorso of TUTTE) {
   });
 }
 
+for (const percorso of PAGINE) {
+  for (const width of [390, 1440]) {
+    test(`${percorso} a ${width} px: le immagini hanno già il loro spazio, la pagina non si allunga quando arrivano`, async ({ page }) => {
+      let arrivano = () => {};
+      const attesa = new Promise<void>((r) => (arrivano = r));
+      await page.route(/\.(avif|webp|png|jpe?g)(\?|$)/, async (r) => {
+        await attesa;
+        await r.continue().catch(() => {});
+      });
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await page.setViewportSize({ width, height: 800 });
+      await page.goto(percorso, { waitUntil: 'domcontentloaded' });
+      const alta = () => page.evaluate(() => document.documentElement.scrollHeight);
+      // Non `fonts.ready`: in WebKit aspetta anche le immagini trattenute.
+      await page.waitForTimeout(800);
+      const prima = await alta();
+      arrivano();
+      await scorri(page);
+      await page.waitForLoadState('networkidle');
+      expect(Math.abs((await alta()) - prima), 'la pagina cambia altezza').toBeLessThanOrEqual(4);
+    });
+  }
+}
+
 /** Scorrimento di lato, e testi o comandi che finiscono fuori anche quando la pagina li taglia. */
 const sbordi = (page: Page) =>
   page.evaluate(() => {

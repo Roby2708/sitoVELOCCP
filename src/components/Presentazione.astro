@@ -167,8 +167,13 @@ const elenco = servizi.scene.map((s) => {
       gap: 48px;
     }
 
-    .software {
-      justify-self: center;
+    /* Il riquadro è largo quanto la colonna, non quanto l'immagine: così lo spazio c'è prima che arrivi. */
+    .software :global(.cornice) {
+      margin-inline: auto;
+    }
+
+    .software :global(.cornice:not(.verticale)) {
+      max-width: 796px;
     }
   }
 

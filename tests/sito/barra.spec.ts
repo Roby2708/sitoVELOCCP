@@ -99,10 +99,14 @@ async function misura(page: Page, browser: Browser, percorso: string) {
   });
   const foglio = await (await browser.newContext()).newPage();
   const larga = page.viewportSize()!.width;
-  const alto = await page.evaluate(() => document.documentElement.scrollHeight - innerHeight);
+  // Riletta a ogni passo: se la pagina si allunga, il fondo si raggiunge lo stesso.
+  const fondo = () => page.evaluate(() => document.documentElement.scrollHeight - innerHeight);
   const passati = new Set<string>();
   const peggiori = new Map<string, { minimo: number; y: number }>();
-  for (let y = 0; y <= alto; y = y === alto ? alto + 1 : Math.min(alto, y + 90)) {
+  for (let y = 0, fatto = false; !fatto; y += 90) {
+    const alto = await fondo();
+    fatto = y >= alto;
+    y = Math.min(y, alto);
     await page.evaluate((v) => scrollTo({ top: v, behavior: 'instant' }), y);
     await ferma(page);
     for (const s of await sottoLaBarra(page)) passati.add(s);
