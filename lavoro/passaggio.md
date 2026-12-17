@@ -115,3 +115,11 @@ Anteprima sulla porta 4400: cartella `~/strumenti-veloccp/anteprima`, sul disco.
 - Ok dell'utente alla grafica. Home con le schermate vere, stesso aspetto. Cancellati 18 file non usati (modello `prodotto.html`, immagini ricavate, «Come funziona»): i passaggi più sopra che li citano sono superati.
 - Pagina Prezzi nuova: Base 19, Pro 39, Completo 69 € al mese; prova di 21 giorni attivata a mano; «In arrivo» solo AI. Punti aperti in `lavoro/da-definire.md`.
 - `frontend` usa Fable.
+
+### Aggiornamento, 17/12/2026 ore 10:20
+
+- L'utente ha approvato grafica e pagina Prezzi e ha chiesto di fermare le prove: «va bene così per ora, faremo poi un check finale».
+- `nuova-grafica` unita in `main`. Il lavoro riparte da `main`, sito non pubblicato.
+- Controllo finale prima di pubblicare: elenco nel «Giro 6» di `lavoro/qualita/problemi.md`.
+- Da fare da parte nostra: schermate rifatte dal programma aggiornato, `DESIGN.md`, controllo finale.
+- Dall'utente: dati aziendali, email e servizio di invio, dominio e hosting, indirizzo di «Accedi», verifica legale, conferma dei prezzi (`lavoro/da-definire.md`).

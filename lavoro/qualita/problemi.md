@@ -5,6 +5,8 @@ Un problema si chiude solo dopo averlo riprovato.
 
 | # | Gravità | A chi | Problema | Stato |
 |---|---|---|---|---|
+| 12 | Minore | copywriter | Home: il testo alternativo di «Documenti» descrive la schermata di prima | Chiuso in `cdfeedc`: riconfrontato con la schermata |
+| 11 | Minore | frontend | Servizi ferma, da circa 1024 px: le schermate non hanno lo spazio riservato e la pagina si allunga quando arrivano | Corretto in `51006a1`: riprovato in Chromium e Firefox, **manca WebKit** |
 | 10 | Minore | copywriter, con frontend per il posto | Per chi è: non c'è scritto in pagina che dati e valori sono di esempio | Chiuso in `e44e3e3`: riprovato, la nota si vede |
 | 9 | Grave | frontend | Per chi è: tra i clienti della schermata c'è «Zafferano Bistrot», che sembra un locale vero | Chiuso in `e44e3e3`: riprovato, ora «Bar di Esempio» |
 | 8 | Minore | copywriter | Home e Per chi è: testi alternativi che descrivono parti tagliate delle schermate | Chiuso in `e44e3e3`: riconfrontati testi alternativi e schermate |
@@ -16,14 +18,50 @@ Un problema si chiude solo dopo averlo riprovato.
 | 2 | Grave | frontend | Servizi: se lo script non si carica, le sei scene restano vuote | Chiuso: riprovato nei tre browser |
 | 3 | Minore | frontend | Servizi: il codice QR nelle schermate porta a `localhost:5173` | Chiuso: riletto nelle sei schermate, ora contiene «Etichetta di esempio» |
 
-## Giro 6, pagina Prezzi e schermate vere in Home: DA ESEGUIRE
+## Giro 6, pagina Prezzi e schermate vere in Home: 17 dicembre 2026, commit `279d586`: FERMATO su richiesta dell'utente
 
-Parte quando il coordinatore comunica il numero del commit. Il 17 dicembre 2026 le prove sono state solo scritte: tipi ed elenco delle prove senza errori, **nessuna ancora eseguita nel browser**.
+Le misure su `279d586` sono complete. Due problemi nuovi, tutti e due minori: 11 e 12, già corretti. La riprova su `cdfeedc`, che contiene le correzioni, si è fermata a metà.
 
-- Nuovo `tests/sito/prezzi.spec.ts`: 25 prove per browser, compresa la prova gratuita di 21 giorni.
-- `testi.spec.ts`: nessun «preventivo» rimasto; in Home i controlli disegnati sono quanti dicono i testi.
-- `navigazione.spec.ts`: contorno e altezza della scelta mensile/annuale si misurano sull'etichetta, perché il campo può essere nascosto alla vista.
-- Da fare a mano: confronto con il riferimento grafico, axe, contrasti, Lighthouse, testo al 200%, testi alternativi delle nuove schermate.
+| Prova | Esito |
+|---|---|
+| Build, `astro check`, prove API | Senza errori; 90 su 90 |
+| Prove del sito, tre browser in un giro solo | 672 superate, 8 saltate perché possibili solo in Chromium, 1 fallita: barra su /servizi/ a 1440 px in WebKit, spiegata sotto |
+| Prove di Servizi in WebKit, 20 volte, una alla volta, senza altro in parallelo | «Tornati in cima» 20 su 20; barra a 1440 px 20 su 20 |
+| Prezzi a occhio e in console, da 360 a 1920 px | Nessuno sbordo, nessun errore. Le tre schede stanno in una schermata a 1440×900 |
+| Tabella di confronto | Una tabella, 4 intestazioni di colonna, 31 di riga e di gruppo, 81 celle tutte con un testo, a 360 e 1440 px. Intestazioni fisse sotto la barra per tutta la tabella, poi escono con lei |
+| axe | Nessuna violazione in 129 controlli: dieci pagine, tre larghezze, tre browser, più prezzo annuale, domande aperte, errori del modulo e menu |
+| Contrasto dei testi sui pixel, Prezzi, Home e Domande, tre browser | Minimo 4,62:1, «Tutto quello che c'è in Base, più» a 768 px |
+| Testo al 200% in Prezzi | Nessun testo tagliato. A 360 e 390 px «Illimitati» e «Completo» vanno a capo sull'ultima lettera |
+| Home rispetto a `7b8f54e` | Altezza di ogni sezione identica alle sette larghezze |
+| Termini riservati | Niente nel sito compilato |
+| Lighthouse su telefono, tre misure per pagina, otto pagine | Home 99, Servizi 99, le altre sei 100; accessibilità, buone pratiche e SEO sempre 100 |
+| Riprova su `cdfeedc`: Servizi, barra, pagine e testi | Build senza errori. Chromium e Firefox: 304 superate, nessuna fallita, fino all'interruzione. WebKit: non iniziata |
+
+### Da fare nel controllo finale, prima di pubblicare
+
+1. Prove complete nei tre browser sulla versione da pubblicare, in un giro solo e senza altro in esecuzione.
+2. Problema 11 in WebKit. `frontend` l'ha provato nei tre browser prima del commit; qui manca la riprova.
+3. Lighthouse, axe, contrasti e altezza delle sezioni sulla versione finale: le misure sopra sono di `279d586`.
+4. Ricerca dei termini riservati sul sito compilato e nei file pubblicati.
+5. `[DA DEFINIRE]` rimasti: azienda nel piè di pagina, privacy, cookie, indirizzo di «Accedi».
+6. Se cambiano le schermate: riconfrontarle con i testi alternativi e con i numeri della giornata in Home.
+7. Mai provato: Safari, Firefox e telefoni veri, lettori di schermo veri, email vere, sito pubblicato.
+
+Da valutare, non sono difetti bloccanti: in Prezzi, con il testo al 200% a 360 e 390 px, «Illimitati» e «Completo» vanno a capo sull'ultima lettera.
+
+### Problema 11
+
+`/servizi/` a 1440×800 con «meno movimento», o senza JavaScript: finché l'immagine non arriva, il riquadro della schermata è alto 16 px; poi 334–606. In tutto la pagina passa da 2989 a 5441 px, nei tre browser, e sposta ciò che si sta leggendo. A 390 e 768 px è a posto. C'era già prima di questo commit. Atteso: stessa altezza prima e dopo. Prova: `pagine.spec.ts`, «le immagini hanno già il loro spazio».
+
+### Problema 12
+
+`funzioni.ts`, `altDocumenti`: cita l'avviso di un contratto e i documenti modificati di recente, che nella schermata vera non ci sono. Atteso: 9 documenti divisi per tipo e l'elenco «In scadenza o scaduti» con 6 voci.
+
+### Le due prove di Servizi che fallivano ogni tanto in WebKit
+
+- **Barra a 1440 px** (1 fallita nel giro completo, 0 su 20 da sola): la prova leggeva l'altezza della pagina prima che arrivasse l'ultima immagine, e non raggiungeva il piè di pagina. La causa è il problema 11. Ora la prova rilegge l'altezza a ogni passo.
+- **«Tornati in cima»:** errore della prova. Con la macchina carica WebKit disegna 4–5 fotogrammi al secondo e la prova prendeva per ferma la pagina tra due fotogrammi di «Salta». Riprodotto con il carico: 4 volte su 16. Rifatta contando i fotogrammi: 20 su 20 con lo stesso carico. La nuova versione è passata anche nel giro di Servizi nei tre browser su `279d586`.
+- **Chi usa Safari:** in queste prove la presentazione è sempre partita al primo scroll, anche sotto carico, e «Salta» è sempre arrivato all'invito, a 390 e 1440 px, anche con immagini lente, meno movimento e senza JavaScript. Su un Safari vero non è stato provato.
 
 ## Giro 5, versione finale: CONCLUSO il 16 dicembre 2026
 
